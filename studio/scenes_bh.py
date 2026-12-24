@@ -3,6 +3,8 @@ Keep content above y≈900 (captions live below)."""
 import math
 import random
 
+import cairocffi as cairo
+
 from .draw import (AMBER, CYAN, ORANGE, RED, W, H, WHITE, arrow, astronaut, black_hole, book, bubble, clock,
                    dashed_circle, dish, earth, galaxy, glow_ball, label_box, lerp, moon, noodle, orbit, pop_text,
                    qmark, ruler, seg, ship, sun, text, wave)
@@ -945,14 +947,43 @@ def x_subscribe_end(ctx, u, t, ln):
 
 
 # ------------------------------------------------------------------ THUMBNAIL
+def _diver(ctx, x, y, tx, ty, s, stretch):
+    """explorer seen from behind, stretched head-first toward (tx,ty), with a light trail behind his feet"""
+    ang = math.atan2(ty - y, tx - x)
+    ux, uy = math.cos(ang), math.sin(ang)
+    L = s * stretch * 1.15
+    for k in range(7):                                      # streaks trailing behind the feet
+        off = (k - 3) * s * 0.16
+        bx, by = x - ux * L * 0.75 - uy * off, y - uy * L * 0.75 + ux * off
+        ln = s * (2.6 - abs(k - 3) * 0.45)
+        g = cairo.LinearGradient(bx, by, bx - ux * ln, by - uy * ln)
+        g.add_color_stop_rgba(0, 1, 0.85, 0.6, 0.55)
+        g.add_color_stop_rgba(1, 1, 0.5, 0.2, 0.0)
+        ctx.set_source(g); ctx.set_line_width(s * 0.07); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(bx, by); ctx.line_to(bx - ux * ln, by - uy * ln); ctx.stroke()
+    # glow around him from the disk light
+    rg = cairo.RadialGradient(x, y, 0, x, y, s * 3.2)
+    rg.add_color_stop_rgba(0, 1, 0.6, 0.25, 0.35); rg.add_color_stop_rgba(1, 1, 0.5, 0.2, 0)
+    ctx.set_source(rg); ctx.arc(x, y, s * 3.2, 0, 2 * math.pi); ctx.fill()
+    astronaut(ctx, x, y, s, 0.0, rot=ang + math.pi / 2, stretch=stretch, squeeze=0.78,
+              tint=(1.0, 0.93, 0.88), back=True)
+
+
 @scene
 def thumb_bh(ctx, th):
-    black_hole(ctx, 1420, 540, 300, 2.0)
-    astronaut(ctx, 960, 690, 95, 1.0, rot=1.0, stretch=1.9, squeeze=0.72)
-    for i in range(4):                                     # motion streaks behind him
-        ctx.set_source_rgba(1, 1, 1, 0.35 - i * 0.07); ctx.set_line_width(8)
-        ctx.move_to(700 - i * 40, 600 + i * 30); ctx.line_to(820 - i * 30, 650 + i * 25); ctx.stroke()
-    text(ctx, "WHAT IF", 70, 270, 160, WHITE, 1, glow=AMBER)
-    text(ctx, "YOU FELL", 70, 440, 160, AMBER, 1, glow=ORANGE)
-    text(ctx, "IN?", 70, 610, 160, AMBER, 1, glow=ORANGE)
-    label_box(ctx, "WHAT REALLY HAPPENS", 420, 800, 52, RED, 1.0)
+    """thumbnail A: words left, hole right, explorer diving in from behind"""
+    black_hole(ctx, 1450, 520, 320, 2.0)
+    _diver(ctx, 1080, 610, 1450, 520, 118, 1.75)
+    text(ctx, "WHAT IF", 70, 290, 170, WHITE, 1, glow=AMBER)
+    text(ctx, "YOU FELL IN", 70, 480, 150, AMBER, 1, glow=ORANGE, max_w=900)
+    text(ctx, "A BLACK", 70, 700, 165, WHITE, 1, glow=RED)
+    text(ctx, "HOLE?", 70, 880, 165, RED, 1, glow=ORANGE)
+
+
+@scene
+def thumb_bh_b(ctx, th):
+    """thumbnail B: hole in the middle, big words top and bottom, explorer pulled in from the lower left"""
+    black_hole(ctx, 1080, 540, 300, 3.1, tilt=0.24)
+    _diver(ctx, 720, 660, 1080, 540, 125, 1.8)
+    text(ctx, "WHAT IF YOU FELL IN", 960, 175, 140, WHITE, 1, anchor="c", glow=AMBER, max_w=1820)
+    text(ctx, "A BLACK HOLE?", 960, 1020, 170, AMBER, 1, anchor="c", glow=ORANGE, max_w=1820)

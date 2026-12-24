@@ -177,7 +177,7 @@ def dashed_circle(ctx, cx, cy, r, col=CYAN, alpha=1.0, t=0.0, w=4):
 
 # ---------------------------------------------------------------- astronaut puppet
 def astronaut(ctx, x, y, s, t, rot=0.0, stretch=1.0, squeeze=1.0, tint=(1, 1, 1), alpha=1.0,
-              wave=0.0, kick=1.0, visor=AMBER):
+              wave=0.0, kick=1.0, visor=AMBER, back=False):
     """The MR Y explorer: chubby suit, round helmet, amber visor. (x,y) = body centre, s = size (~ body height/2).
     stretch/squeeze deform him (spaghettification); tint reddens him (redshift); wave = arm wave 0..1."""
     ctx.save()
@@ -221,9 +221,13 @@ def astronaut(ctx, x, y, s, t, rot=0.0, stretch=1.0, squeeze=1.0, tint=(1, 1, 1)
     # legs
     limb(-s * 0.28, s * 0.55, math.pi / 2 + 0.15 * sw * kick, s * 0.55, s * 0.36)
     limb(s * 0.28, s * 0.55, math.pi / 2 - 0.15 * sw * kick, s * 0.55, s * 0.36)
+    if back:                                           # seen from behind, arms stretched ahead of the head
+        limb(-s * 0.42, -s * 0.25, -math.pi / 2 - 0.7, s * 0.95, s * 0.3)
+        limb(s * 0.42, -s * 0.25, -math.pi / 2 + 0.7, s * 0.95, s * 0.3)
     # arms (left arm can wave)
-    limb(-s * 0.48, -s * 0.15, math.pi * 0.78 + 0.25 * sw - wave * (1.6 + 0.4 * math.sin(t * 9)), s * 0.55, s * 0.3)
-    limb(s * 0.48, -s * 0.15, math.pi * 0.22 - 0.25 * sw, s * 0.55, s * 0.3)
+    if not back:
+      limb(-s * 0.48, -s * 0.15, math.pi * 0.78 + 0.25 * sw - wave * (1.6 + 0.4 * math.sin(t * 9)), s * 0.55, s * 0.3)
+      limb(s * 0.48, -s * 0.15, math.pi * 0.22 - 0.25 * sw, s * 0.55, s * 0.3)
     # body
     def body():
         ctx.new_sub_path()
@@ -234,6 +238,12 @@ def astronaut(ctx, x, y, s, t, rot=0.0, stretch=1.0, squeeze=1.0, tint=(1, 1, 1)
         ctx.arc(-s * 0.1, s * 0.35, rr, 0.5 * math.pi, math.pi)
         ctx.close_path()
     fill_shaded(body)
+    if back:
+        _astro_back(ctx, s, suit, shade, fill_shaded, stretch, squeeze)
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(alpha)
+        ctx.restore()
+        return
     # chest panel with a little Y
     ctx.set_source_rgb(*tuple(c * k for c, k in zip((0.18, 0.2, 0.32), tint)))
     ctx.rectangle(-s * 0.22, s * 0.05, s * 0.44, s * 0.26)
@@ -267,6 +277,39 @@ def astronaut(ctx, x, y, s, t, rot=0.0, stretch=1.0, squeeze=1.0, tint=(1, 1, 1)
     ctx.fill()
     ctx.pop_group_to_source()
     ctx.paint_with_alpha(alpha)
+    ctx.restore()
+
+
+def _astro_back(ctx, s, suit, shade, fill_shaded, stretch=1.0, squeeze=1.0):
+    """backpack (life-support pack) + back of the helmet"""
+    def pk():
+        x0, y0, w, h, r = -s * 0.5, -s * 0.45, s * 1.0, s * 0.95, s * 0.14
+        ctx.new_sub_path()
+        ctx.arc(x0 + w - r, y0 + r, r, -math.pi / 2, 0); ctx.arc(x0 + w - r, y0 + h - r, r, 0, math.pi / 2)
+        ctx.arc(x0 + r, y0 + h - r, r, math.pi / 2, math.pi); ctx.arc(x0 + r, y0 + r, r, math.pi, 1.5 * math.pi)
+        ctx.close_path()
+    fill_shaded(pk, tuple(c * 0.9 for c in suit), shade)
+    ctx.set_source_rgba(0.16, 0.18, 0.3, 0.9)
+    for i in range(3):                                   # vents
+        ctx.rectangle(-s * 0.3, -s * 0.25 + i * s * 0.16, s * 0.6, s * 0.07); ctx.fill()
+    ctx.set_source_rgb(*AMBER); ctx.arc(s * 0.3, s * 0.35, s * 0.06, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgb(0.3, 0.9, 1.0); ctx.arc(s * 0.12, s * 0.35, s * 0.06, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgb(0.25, 0.28, 0.42)                 # neck ring
+    ctx.rectangle(-s * 0.3, -s * 0.42, s * 0.6, s * 0.12); ctx.fill()
+    # helmet stays ROUND (not stretched) so he still reads as an astronaut
+    ctx.save()
+    ctx.translate(0, -s * 0.8)
+    ctx.scale(1.0 / squeeze, 1.0 / stretch)
+    def helmet():
+        ctx.arc(0, -s * 0.18, s * 0.56, 0, 2 * math.pi)
+    fill_shaded(helmet)
+    ctx.set_source_rgb(*AMBER)                           # edges of the gold visor peeking out on both sides
+    ctx.set_line_width(s * 0.1)
+    ctx.arc(0, -s * 0.18, s * 0.5, math.pi * 1.66, math.pi * 1.9); ctx.stroke()
+    ctx.arc(0, -s * 0.18, s * 0.5, math.pi * 1.1, math.pi * 1.34); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, 0.7)                    # shine
+    ctx.set_line_width(s * 0.06)
+    ctx.arc(0, -s * 0.18, s * 0.4, math.pi * 0.95, math.pi * 1.25); ctx.stroke()
     ctx.restore()
 
 

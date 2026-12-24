@@ -19,16 +19,22 @@ def ts(sec, srt=False):
 
 
 def thumbnail(vdir, video, field):
-    th = video.get("thumbnail", {})
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1280, 720)
-    ctx = cairo.Context(surf)
-    ctx.scale(1280 / D.W, 720 / D.H)
-    D.paint_background(ctx, field, 3.0)
-    SCENES[th.get("scene", "thumb_default")](ctx, th)
-    surf.flush()
-    a = np.ndarray((720, surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :1280]
+    """High quality: drawn at 3840x2160, scaled down to 1920x1080 (16:9, under YouTube's 2 MB).
+    "thumbnail": {"scene": ..., "alts": [...]} -> thumbnail.jpg, thumbnail_2.jpg, ..."""
     from PIL import Image
-    Image.fromarray(a[:, :, [2, 1, 0]].copy()).save(vdir / "out" / "thumbnail.jpg", quality=94)
+    th = video.get("thumbnail", {})
+    names = [th.get("scene", "thumb_default")] + list(th.get("alts", []))
+    SW, SH = 3840, 2160
+    for k, name in enumerate(names):
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, SW, SH)
+        ctx = cairo.Context(surf)
+        ctx.scale(SW / D.W, SH / D.H)
+        D.paint_background(ctx, field, 3.0)
+        SCENES[name](ctx, th)
+        surf.flush()
+        a = np.ndarray((SH, surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :SW]
+        im = Image.fromarray(a[:, :, [2, 1, 0]].copy()).resize((1920, 1080), Image.LANCZOS)
+        im.save(vdir / "out" / ("thumbnail.jpg" if k == 0 else f"thumbnail_{k + 1}.jpg"), quality=93)
 
 
 def write_extras(vdir, video, lines, total, field):
