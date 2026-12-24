@@ -37,7 +37,16 @@ def synth(voice, text, out_wav, speed=1.0):
                     elif ch["type"] == "WordBoundary":
                         words.append([ch["text"], ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7])
             return words
-        words = asyncio.run(run())
+        import time
+        for attempt in range(6):                  # the service sometimes drops a connection: retry with backoff
+            try:
+                words = asyncio.run(run())
+                break
+            except Exception as e:
+                if attempt == 5:
+                    raise
+                print(f"  retry {attempt + 1} after: {type(e).__name__}", flush=True)
+                time.sleep(5 * (attempt + 1))
         # word timings (seconds from the start of the line) -> captions + animation cues stay in sync
         Path(str(out_wav).replace(".wav", ".words.json")).write_text(json.dumps(words))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), str(raw)], check=True)
