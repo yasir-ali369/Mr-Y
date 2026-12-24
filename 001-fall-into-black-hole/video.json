@@ -17,7 +17,12 @@
     "Center for Astrophysics Harvard - Gaia BH1 progenitor at least 20 Suns: https://cfa.harvard.edu/index.php/news/astronomers-discover-closest-black-hole-earth",
     "Stephen Hawking, A Brief History of Time (1988) - 'spaghettification'"
   ],
-  "thumbnail": {"scene": "thumb_bh"},
+  "thumbnail": {
+    "scene": "thumb_bh",
+    "alts": [
+      "thumb_bh_b"
+    ]
+  },
   "youtube": {
     "titles": [
       "What If You Fell Into a Black Hole? (What Really Happens, Step by Step)",
@@ -25,70 +30,255 @@
       "Falling Into a Black Hole: What You Would See and Feel | MR Y"
     ],
     "description": "What would really happen if you fell into a black hole? In this animated science journey, MR Y takes you step by step from the glowing accretion disk to the event horizon - the point of no return - and beyond.\n\nYou'll find out why your friend would see you freeze in time, why gravity would stretch you like spaghetti (yes, scientists really call it spaghettification), why small black holes are more dangerous than giant ones, and how close the nearest black hole to Earth actually is. Every fact in this video comes from NASA, the Event Horizon Telescope team and other trusted sources (listed below).\n\nWould you pick the giant black hole or the small one? Tell us in the comments, and subscribe to MR Y for a new What If science video every week.",
-    "tags": ["what if you fell into a black hole", "falling into a black hole", "black hole", "black holes explained", "spaghettification", "event horizon", "time dilation", "what happens inside a black hole", "supermassive black hole", "sagittarius a*", "gaia bh1", "closest black hole to earth", "space documentary", "what if", "science explained", "astronomy for beginners", "nasa black hole simulation", "MR Y"],
-    "hashtags": ["#BlackHole", "#WhatIf", "#Space", "#Science", "#MRY"]
+    "tags": [
+      "what if you fell into a black hole",
+      "falling into a black hole",
+      "black hole",
+      "black holes explained",
+      "spaghettification",
+      "event horizon",
+      "time dilation",
+      "what happens inside a black hole",
+      "supermassive black hole",
+      "sagittarius a*",
+      "gaia bh1",
+      "closest black hole to earth",
+      "space documentary",
+      "what if",
+      "science explained",
+      "astronomy for beginners",
+      "nasa black hole simulation",
+      "MR Y"
+    ],
+    "hashtags": [
+      "#BlackHole",
+      "#WhatIf",
+      "#Space",
+      "#Science",
+      "#MRY"
+    ]
   },
   "lines": [
-    {"scene": "x_hook_float", "chapter": "Intro", "say": "Imagine floating in deep space. And right in front of you is a black hole."},
-    {"scene": "x_hook_see", "say": "What would you see as you drifted closer?"},
-    {"scene": "x_hook_time", "say": "Would time still feel normal? And could anything of you survive the fall?"},
-    {"scene": "x_hook_trip", "say": "Today we're taking that trip, step by step, and finding out what science really says."},
-
-    {"scene": "x_star_giant", "chapter": "What Is a Black Hole?", "say": "So first, what is a black hole? It usually starts with a giant star, at least twenty times heavier than our Sun."},
-    {"scene": "x_star_collapse", "say": "When a star like that runs out of fuel, its core collapses under its own weight."},
-    {"scene": "x_squeeze", "say": "All that mass gets squeezed into a tiny space. Its gravity becomes so strong that nothing can escape. Not even light."},
-    {"scene": "x_sun_crush", "say": "To turn our Sun into a black hole, you'd have to crush it into a ball less than four miles across."},
-    {"scene": "x_sizes", "say": "Black holes come in different sizes. Some are tens of times heavier than the Sun. Others are billions of times heavier."},
-    {"scene": "x_sun_orbit", "say": "And here's a surprise. If the Sun became a black hole with the same mass, Earth would keep orbiting just like before."},
-    {"scene": "x_no_vacuum", "say": "So black holes aren't cosmic vacuum cleaners. They only grab things that get too close."},
-
-    {"scene": "x_leave_ship", "chapter": "The Journey Begins", "say": "So let's get close. You put on your space suit, and you leave your friend safely behind in the spaceship."},
-    {"scene": "x_disk_see", "say": "As you drift closer, you see a glowing ring spinning around a dark center. This is the accretion disk."},
-    {"scene": "x_disk_explain", "say": "That's just a fancy name for a ring of gas and dust, heated to extreme temperatures as it swirls around."},
-    {"scene": "x_lens_wrong", "say": "But something looks wrong. You can see the back of the disk too, curving over the top and under the bottom."},
-    {"scene": "x_lens_why", "say": "That's because the black hole's gravity bends light like a giant lens, so light from behind gets bent toward your eyes."},
-    {"scene": "x_photon_ring", "say": "Very close in, some light even circles the black hole before escaping, making a thin glowing ring called a photon ring."},
-    {"scene": "x_bright_ahead", "say": "And as you fall faster and faster, the light ahead of you looks brighter and whiter, like a race car sounding higher as it rushes toward you."},
-
-    {"scene": "x_horizon_reach", "chapter": "The Event Horizon", "say": "Now you reach the most famous part of a black hole. The event horizon."},
-    {"scene": "x_waterfall", "say": "Think of it like the edge of a waterfall. Before the edge, a strong boat can still turn back. After it, nothing can."},
-    {"scene": "x_horizon_size", "say": "For a giant black hole like the one at the center of our galaxy, this edge is about sixteen million miles across."},
-    {"scene": "x_cross_calm", "say": "And here's the strange part. When you cross it, you might not feel anything special at all."},
-    {"scene": "x_rocket_fail", "say": "But from that moment on, even if you fired your rocket at full power, you could never get back out."},
-    {"scene": "x_faster_light", "say": "To escape, you'd have to travel faster than light. And nothing in the universe can do that."},
-
-    {"scene": "x_friend_watch", "chapter": "Frozen in Time", "say": "Now let's switch to your friend, still watching from the spaceship far away."},
-    {"scene": "x_watch_slow", "say": "To your friend, your watch seems to tick slower and slower as you get near the edge."},
-    {"scene": "x_time_dilation", "say": "Scientists call this time dilation. Strong gravity really does slow down time, compared to someone far away."},
-    {"scene": "x_red_dim", "say": "Your friend also sees you turn redder and dimmer, because your light gets stretched as it climbs away from the black hole."},
-    {"scene": "x_freeze_fade", "say": "In the end, you seem to freeze at the edge and slowly fade away. Your friend never actually sees you fall in."},
-    {"scene": "x_your_watch", "say": "But for you, nothing slows down. Your watch ticks normally, and you just keep falling."},
-    {"scene": "x_both_right", "say": "So who's right? Both of you. That's Einstein's theory of relativity. How fast time passes depends on where you are."},
-
-    {"scene": "x_hurt_warn", "chapter": "Spaghettification", "say": "And now comes the part that could really hurt."},
-    {"scene": "x_feet_first", "say": "If you fall feet first, gravity pulls on your feet much harder than on your head, because your feet are closer."},
-    {"scene": "x_tides", "say": "That difference in pull is called a tidal force. It's the same kind of force the Moon uses to make ocean tides on Earth."},
-    {"scene": "x_stretch", "say": "But near a black hole, it becomes extreme. Your body gets stretched longer and thinner."},
-    {"scene": "x_spaghetti_book", "say": "Scientists really call this spaghettification. Stephen Hawking described it in his famous book, A Brief History of Time."},
-    {"scene": "x_small_danger", "say": "Here's the twist. Smaller black holes, around ten to thirty times the mass of the Sun, are actually the most dangerous."},
-    {"scene": "x_small_rip", "say": "Their pull changes so sharply that you'd be ripped apart before you even reached the event horizon."},
-    {"scene": "x_big_safe", "say": "But a supermassive black hole, millions of times heavier than the Sun, is so huge that you could cross the edge in one piece."},
-    {"scene": "x_nasa_sim", "say": "In a NASA computer simulation of a black hole like the one in our galaxy, a falling camera crossed the edge safely."},
-    {"scene": "x_thirteen_sec", "say": "But after crossing, it had only about thirteen seconds before spaghettification destroyed it."},
-    {"scene": "x_pick_big", "say": "So if you ever get the choice, the NASA scientist behind it has simple advice. Pick the supermassive one."},
-
-    {"scene": "x_inside_paths", "chapter": "What's Inside?", "say": "So what's inside? Once you're past the horizon, every possible path leads in one direction. Toward the center."},
-    {"scene": "x_singularity", "say": "At the very center, scientists expect a point called the singularity, where everything is crushed into an incredibly tiny space."},
-    {"scene": "x_unknown", "say": "Here our best theories stop working. Honestly, nobody knows exactly what happens there yet."},
-
-    {"scene": "x_sgr_a", "chapter": "Should We Worry?", "say": "The giant black hole at the center of our Milky Way is called Sagittarius A star. It's about four million times heavier than the Sun."},
-    {"scene": "x_light_year", "say": "It's about twenty seven thousand light years away. One light year is how far light travels in a year. That's about six trillion miles."},
-    {"scene": "x_eht_image", "say": "In twenty twenty two, scientists released the first ever image of it, using radio telescopes all around the world working together."},
-    {"scene": "x_gaia_bh1", "say": "The closest black hole we know of is called Gaia B H one. It's about ten times heavier than the Sun, and around fifteen hundred sixty light years away."},
-    {"scene": "x_safe_earth", "say": "That's incredibly far. So no, a black hole is not coming for Earth anytime soon."},
-
-    {"scene": "x_recap", "chapter": "Your Choice", "say": "So if you fell into a black hole, you'd see a glowing bent sky. Your friend would see you freeze. And you might end up as cosmic spaghetti."},
-    {"scene": "x_question", "say": "Now here's my question for you. Would you choose the giant black hole or the small one? Tell me in the comments."},
-    {"scene": "x_subscribe_end", "say": "And if you love these What If journeys, subscribe to MR Y. See you on the next adventure."}
+    {
+      "scene": "x_hook_float",
+      "chapter": "Intro",
+      "say": "Imagine floating in deep space. And right in front of you is a black hole."
+    },
+    {
+      "scene": "x_hook_see",
+      "say": "What would you see as you drifted closer?"
+    },
+    {
+      "scene": "x_hook_time",
+      "say": "Would time still feel normal? And could anything of you survive the fall?"
+    },
+    {
+      "scene": "x_hook_trip",
+      "say": "Today we're taking that trip, step by step, and finding out what science really says."
+    },
+    {
+      "scene": "x_star_giant",
+      "chapter": "What Is a Black Hole?",
+      "say": "So first, what is a black hole? It usually starts with a giant star, at least twenty times heavier than our Sun."
+    },
+    {
+      "scene": "x_star_collapse",
+      "say": "When a star like that runs out of fuel, its core collapses under its own weight."
+    },
+    {
+      "scene": "x_squeeze",
+      "say": "All that mass gets squeezed into a tiny space. Its gravity becomes so strong that nothing can escape. Not even light."
+    },
+    {
+      "scene": "x_sun_crush",
+      "say": "To turn our Sun into a black hole, you'd have to crush it into a ball less than four miles across."
+    },
+    {
+      "scene": "x_sizes",
+      "say": "Black holes come in different sizes. Some are tens of times heavier than the Sun. Others are billions of times heavier."
+    },
+    {
+      "scene": "x_sun_orbit",
+      "say": "And here's a surprise. If the Sun became a black hole with the same mass, Earth would keep orbiting just like before."
+    },
+    {
+      "scene": "x_no_vacuum",
+      "say": "So black holes aren't cosmic vacuum cleaners. They only grab things that get too close."
+    },
+    {
+      "scene": "x_leave_ship",
+      "chapter": "The Journey Begins",
+      "say": "So let's get close. You put on your space suit, and you leave your friend safely behind in the spaceship."
+    },
+    {
+      "scene": "x_disk_see",
+      "say": "As you drift closer, you see a glowing ring spinning around a dark center. This is the accretion disk."
+    },
+    {
+      "scene": "x_disk_explain",
+      "say": "That's just a fancy name for a ring of gas and dust, heated to extreme temperatures as it swirls around."
+    },
+    {
+      "scene": "x_lens_wrong",
+      "say": "But something looks wrong. You can see the back of the disk too, curving over the top and under the bottom."
+    },
+    {
+      "scene": "x_lens_why",
+      "say": "That's because the black hole's gravity bends light like a giant lens, so light from behind gets bent toward your eyes."
+    },
+    {
+      "scene": "x_photon_ring",
+      "say": "Very close in, some light even circles the black hole before escaping, making a thin glowing ring called a photon ring."
+    },
+    {
+      "scene": "x_bright_ahead",
+      "say": "And as you fall faster and faster, the light ahead of you looks brighter and whiter, like a race car sounding higher as it rushes toward you."
+    },
+    {
+      "scene": "x_horizon_reach",
+      "chapter": "The Event Horizon",
+      "say": "Now you reach the most famous part of a black hole. The event horizon."
+    },
+    {
+      "scene": "x_waterfall",
+      "say": "Think of it like the edge of a waterfall. Before the edge, a strong boat can still turn back. After it, nothing can."
+    },
+    {
+      "scene": "x_horizon_size",
+      "say": "For a giant black hole like the one at the center of our galaxy, this edge is about sixteen million miles across."
+    },
+    {
+      "scene": "x_cross_calm",
+      "say": "And here's the strange part. When you cross it, you might not feel anything special at all."
+    },
+    {
+      "scene": "x_rocket_fail",
+      "say": "But from that moment on, even if you fired your rocket at full power, you could never get back out."
+    },
+    {
+      "scene": "x_faster_light",
+      "say": "To escape, you'd have to travel faster than light. And nothing in the universe can do that."
+    },
+    {
+      "scene": "x_friend_watch",
+      "chapter": "Frozen in Time",
+      "say": "Now let's switch to your friend, still watching from the spaceship far away."
+    },
+    {
+      "scene": "x_watch_slow",
+      "say": "To your friend, your watch seems to tick slower and slower as you get near the edge."
+    },
+    {
+      "scene": "x_time_dilation",
+      "say": "Scientists call this time dilation. Strong gravity really does slow down time, compared to someone far away."
+    },
+    {
+      "scene": "x_red_dim",
+      "say": "Your friend also sees you turn redder and dimmer, because your light gets stretched as it climbs away from the black hole."
+    },
+    {
+      "scene": "x_freeze_fade",
+      "say": "In the end, you seem to freeze at the edge and slowly fade away. Your friend never actually sees you fall in."
+    },
+    {
+      "scene": "x_your_watch",
+      "say": "But for you, nothing slows down. Your watch ticks normally, and you just keep falling."
+    },
+    {
+      "scene": "x_both_right",
+      "say": "So who's right? Both of you. That's Einstein's theory of relativity. How fast time passes depends on where you are."
+    },
+    {
+      "scene": "x_hurt_warn",
+      "chapter": "Spaghettification",
+      "say": "And now comes the part that could really hurt."
+    },
+    {
+      "scene": "x_feet_first",
+      "say": "If you fall feet first, gravity pulls on your feet much harder than on your head, because your feet are closer."
+    },
+    {
+      "scene": "x_tides",
+      "say": "That difference in pull is called a tidal force. It's the same kind of force the Moon uses to make ocean tides on Earth."
+    },
+    {
+      "scene": "x_stretch",
+      "say": "But near a black hole, it becomes extreme. Your body gets stretched longer and thinner."
+    },
+    {
+      "scene": "x_spaghetti_book",
+      "say": "Scientists really call this spaghettification. Stephen Hawking described it in his famous book, A Brief History of Time."
+    },
+    {
+      "scene": "x_small_danger",
+      "say": "Here's the twist. Smaller black holes, around ten to thirty times the mass of the Sun, are actually the most dangerous."
+    },
+    {
+      "scene": "x_small_rip",
+      "say": "Their pull changes so sharply that you'd be ripped apart before you even reached the event horizon."
+    },
+    {
+      "scene": "x_big_safe",
+      "say": "But a supermassive black hole, millions of times heavier than the Sun, is so huge that you could cross the edge in one piece."
+    },
+    {
+      "scene": "x_nasa_sim",
+      "say": "In a NASA computer simulation of a black hole like the one in our galaxy, a falling camera crossed the edge safely."
+    },
+    {
+      "scene": "x_thirteen_sec",
+      "say": "But after crossing, it had only about thirteen seconds before spaghettification destroyed it."
+    },
+    {
+      "scene": "x_pick_big",
+      "say": "So if you ever get the choice, the NASA scientist behind it has simple advice. Pick the supermassive one."
+    },
+    {
+      "scene": "x_inside_paths",
+      "chapter": "What's Inside?",
+      "say": "So what's inside? Once you're past the horizon, every possible path leads in one direction. Toward the center."
+    },
+    {
+      "scene": "x_singularity",
+      "say": "At the very center, scientists expect a point called the singularity, where everything is crushed into an incredibly tiny space."
+    },
+    {
+      "scene": "x_unknown",
+      "say": "Here our best theories stop working. Honestly, nobody knows exactly what happens there yet."
+    },
+    {
+      "scene": "x_sgr_a",
+      "chapter": "Should We Worry?",
+      "say": "The giant black hole at the center of our Milky Way is called Sagittarius A star. It's about four million times heavier than the Sun."
+    },
+    {
+      "scene": "x_light_year",
+      "say": "It's about twenty seven thousand light years away. One light year is how far light travels in a year. That's about six trillion miles."
+    },
+    {
+      "scene": "x_eht_image",
+      "say": "In twenty twenty two, scientists released the first ever image of it, using radio telescopes all around the world working together."
+    },
+    {
+      "scene": "x_gaia_bh1",
+      "say": "The closest black hole we know of is called Gaia B H one. It's about ten times heavier than the Sun, and around fifteen hundred sixty light years away."
+    },
+    {
+      "scene": "x_safe_earth",
+      "say": "That's incredibly far. So no, a black hole is not coming for Earth anytime soon."
+    },
+    {
+      "scene": "x_recap",
+      "chapter": "Your Choice",
+      "say": "So if you fell into a black hole, you'd see a glowing bent sky. Your friend would see you freeze. And you might end up as cosmic spaghetti."
+    },
+    {
+      "scene": "x_question",
+      "say": "Now here's my question for you. Would you choose the giant black hole or the small one? Tell me in the comments."
+    },
+    {
+      "scene": "x_subscribe_end",
+      "say": "And if you love these What If journeys, subscribe to MR Y. See you on the next adventure."
+    }
   ]
 }

@@ -30,18 +30,6 @@ Chapters:
 4:44 Should We Worry?
 5:23 Your Choice
 
-Sources:
-- NASA - Black hole basics: https://science.nasa.gov/universe/black-holes/
-- NASA - What happens when something gets too close to a black hole: https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole
-- NASA - New black hole visualization takes viewers beyond the brink (2024): https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/
-- PBS NOVA - You didn't get sucked into a black hole: https://www.pbs.org/wgbh/nova/article/supermassive-black-hole-powehi-accretion-disc-singularity
-- UC Berkeley Astro 10 - Event horizon, Rs = 3 km x (M/Msun), no vacuum-cleaner effect: https://w.astro.berkeley.edu/~basri/astro10-03/Ppt/NS-BH_files/slide0021.htm
-- Chandra / EHT - Sagittarius A* image, May 12, 2022: https://chandra.si.edu/photo/2022/sgra/
-- EHT Collaboration (2022), First Sgr A* results, ~4 million solar masses: https://research.chalmers.se/en/publication/534136
-- Science News - Closest known black hole Gaia BH1, 1,560 light-years, ~10 Suns: https://www.sciencenews.org/article/closest-known-black-hole-to-earth
-- Center for Astrophysics Harvard - Gaia BH1 progenitor at least 20 Suns: https://cfa.harvard.edu/index.php/news/astronomers-discover-closest-black-hole-earth
-- Stephen Hawking, A Brief History of Time (1988) - 'spaghettification'
-
 #BlackHole #WhatIf #Space #Science #MRY
 ```
 
