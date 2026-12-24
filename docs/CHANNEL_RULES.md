@@ -13,7 +13,9 @@
   exactly what the narration says (stretching, clocks slowing, etc.).
 - Every animation is relevant to the line and **unique** — no repeated scene/pose/layout across lines or videos
   (YouTube demonetises template-like, repetitive channels — "inauthentic content").
-- Recurring host character: the MR Y explorer (white suit, amber visor, Y on the chest) = channel identity.
+- The MR Y explorer (astronaut: white suit, amber visor, Y on the chest) appears ONLY in space topics.
+  **Owner rule 2026-12-24 (permanent): every character must fit the script.** Earth / human-body / everyday topics use
+  ordinary people (a person in pajamas for sleep, townsfolk for Earth, etc.), never the astronaut. Check every scene for this in preqa.
 - Burned-in word-by-word English captions; small MR Y watermark; 1920x1080, 24 fps.
 
 ## Same basic rules as Infinite Uplift (adapted)

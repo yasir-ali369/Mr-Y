@@ -7,7 +7,7 @@ import random
 import cairocffi as cairo
 
 from .draw import W, H, lerp, seg, _rr, astronaut, subscribe_button
-from .bodykit import (CYAN2, GLASS, GOLD, LIME, NIGHT, PINK, SKIN, SNOW, VIOLET, bed, brain_shape, clock_digital,
+from .bodykit import (human, CYAN2, GLASS, GOLD, LIME, NIGHT, PINK, SKIN, SNOW, VIOLET, bed, brain_shape, clock_digital,
                       counter, font, gfill, glow, head, hourglass, molecule, moon_window, mug, neon_text, neuron,
                       night_bg, pop, shield, tag, virus, wave_line, zzz)
 from .scenes import cue, scene
@@ -154,9 +154,9 @@ def sl_hook_days(ctx, u, t, line):
 
 @scene
 def sl_hook_record(ctx, u, t, line):
-    """MR Y holds a stopwatch and starts it; hour and day counters spin; a big neon 'DON'T TRY THIS' sign flickers."""
+    """A person holds a stopwatch and starts it; hour and day counters spin; a big neon 'DON'T TRY THIS' sign flickers."""
     night_bg(ctx, t)
-    astronaut(ctx, 420, 560, 110, t, wave=0.0, rot=0.05 * math.sin(t))
+    human(ctx, 420, 560, 120, t, rot=0.05 * math.sin(t))
     circ(ctx, 560, 420, 70, LIME, 4)
     ks = cue(line, "awake", 0.2)
     a = -math.pi / 2 + max(0, u - ks) * 30
@@ -1082,13 +1082,13 @@ def sl_memory(ctx, u, t, line):
 
 @scene
 def sl_mid_sub(ctx, u, t, line):
-    """MR Y sits up in bed sipping cocoa, gives a thumbs-up; then a neon 'just kidding' sign and he dives under the blanket."""
+    """A person sits up in bed sipping cocoa, gives a thumbs-up; then a neon 'just kidding' sign and he dives under the blanket."""
     night_bg(ctx, t, grid=False)
     moon_window(ctx, 1400, 140, 320, 240, t)
     bed(ctx, 760, 720, 360)
     kk = cue(line, "kidding", 0.8)
     down = seg(u, kk, kk + 0.1)
-    astronaut(ctx, 560, 560 + 80 * down, 70, t, rot=-0.2 + 1.2 * down)
+    human(ctx, 560, 560 + 80 * down, 75, t, rot=-0.2 + 1.2 * down, wave=seg(u, 0.2, 0.35) * (1 - down), sleepy=down)
     ctx.new_path()
     ctx.move_to(480, 640 - 60 * down)
     ctx.curve_to(700, 590, 950, 590, 1110, 640)
@@ -1834,11 +1834,11 @@ def sl_end_q(ctx, u, t, line):
 
 @scene
 def sl_end_sub(ctx, u, t, line):
-    """MR Y tucks himself into a neon bed and waves good night; the subscribe button lands; lights dim to a moon."""
+    """A person tucks in into a neon bed and waves good night; the subscribe button lands; lights dim to a moon."""
     night_bg(ctx, t, grid=False)
     moon_window(ctx, 1450, 160, 320, 240, t)
     bed(ctx, 960, 760, 380)
-    astronaut(ctx, 760, 640, 70, t, rot=-0.4, wave=seg(u, 0.55, 0.75))
+    human(ctx, 760, 640, 75, t, rot=-0.4, wave=seg(u, 0.55, 0.75))
     ks = cue(line, "subscribe", 0.1)
     if u > ks:
         subscribe_button(ctx, W / 2, 260, seg(u, ks, ks + 0.45))

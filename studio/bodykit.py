@@ -459,3 +459,70 @@ def zzz(ctx, x, y, t, col=VIOLET, alpha=1.0, size=40):
     for i in range(3):
         q = (t * 0.4 + i / 3) % 1
         neon_text(ctx, "Z", x + q * 70, y - q * 160, size * (0.6 + q * 0.8), col, alpha * (1 - q))
+
+
+def human(ctx, x, y, s, t, rot=0.0, wave=0.0, col=CYAN2, pj=VIOLET, alpha=1.0, sleepy=0.0):
+    """an ordinary person in pajamas (neon style) — used instead of the astronaut on non-space topics.
+    (x, y) = body centre, s = size (~ half body height)."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(rot)
+    sw = math.sin(t * 2.4)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for sx in (-1, 1):                                    # legs
+        ctx.new_path()
+        ctx.move_to(sx * s * 0.2, s * 0.45)
+        ctx.line_to(sx * s * 0.25 + sx * 0.05 * s * sw, s * 1.05)
+        ctx.set_source_rgba(*pj, alpha)
+        ctx.set_line_width(s * 0.26)
+        ctx.stroke()
+    ctx.new_path()                                        # left arm
+    ctx.move_to(-s * 0.38, -s * 0.25)
+    ctx.line_to(-s * 0.62, s * 0.25 + 0.05 * s * sw)
+    ctx.set_source_rgba(*SKIN, alpha)
+    ctx.set_line_width(s * 0.2)
+    ctx.stroke()
+    ctx.new_path()                                        # pajama body
+    _rr(ctx, -s * 0.42, -s * 0.45, s * 0.84, s * 1.0, s * 0.3)
+    ctx.set_source_rgba(*pj, alpha)
+    ctx.fill_preserve()
+    glow(ctx, col, max(2, s * 0.04), alpha, core=False)
+    for i in range(3):                                    # pajama buttons
+        ctx.arc(0, -s * 0.2 + i * s * 0.25, s * 0.05, 0, 2 * math.pi)
+        ctx.set_source_rgba(*SNOW, 0.8 * alpha)
+        ctx.fill()
+    wa = lerp(1.15, -1.0, wave) + 0.35 * math.sin(t * 9) * wave
+    ctx.new_path()                                        # right arm (waves)
+    ctx.move_to(s * 0.38, -s * 0.25)
+    ctx.line_to(s * 0.38 + s * 0.55 * math.cos(wa), -s * 0.25 + s * 0.55 * math.sin(wa))
+    ctx.set_source_rgba(*SKIN, alpha)
+    ctx.set_line_width(s * 0.2)
+    ctx.stroke()
+    ctx.new_path()                                        # head
+    ctx.arc(0, -s * 0.85, s * 0.42, 0, 2 * math.pi)
+    ctx.set_source_rgba(*SKIN, alpha)
+    ctx.fill_preserve()
+    glow(ctx, col, max(2, s * 0.035), alpha, core=False)
+    ctx.new_path()                                        # hair
+    ctx.arc(0, -s * 0.9, s * 0.44, math.pi * 1.05, math.pi * 1.95)
+    ctx.close_path()
+    ctx.set_source_rgba(0.25, 0.15, 0.1, alpha)
+    ctx.fill()
+    op = 1 - sleepy
+    for ex in (-s * 0.15, s * 0.15):                      # eyes
+        if op > 0.3:
+            ctx.arc(ex, -s * 0.82, s * 0.06, 0, 2 * math.pi)
+            ctx.set_source_rgba(*NIGHT, alpha)
+            ctx.fill()
+        else:
+            ctx.move_to(ex - s * 0.07, -s * 0.82)
+            ctx.line_to(ex + s * 0.07, -s * 0.82)
+            ctx.set_source_rgba(*NIGHT, alpha)
+            ctx.set_line_width(3)
+            ctx.stroke()
+    ctx.new_path()
+    ctx.arc(0, -s * 0.68, s * 0.12, 0.3, math.pi - 0.3)
+    ctx.set_source_rgba(*NIGHT, alpha)
+    ctx.set_line_width(3)
+    ctx.stroke()
+    ctx.restore()
