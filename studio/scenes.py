@@ -174,3 +174,21 @@ def bh_outro(ctx, u, t, line):
         text(ctx, "Tell me in the comments", 1400, 800, 38, AMBER, seg(u, 0.3, 0.4), anchor="c")
     if u > 0.5:
         subscribe_button(ctx, 640, 790, seg(u, 0.5, 1.0))
+
+
+def cue(line, word, default=0.5):
+    """Fraction of the line (0..1) at which `word` is spoken -> animation lands exactly on the word.
+    Uses the real voice timings (tools/tts.py words.json) when present, otherwise the text position."""
+    d = line.get("_d") or 1.0
+    key = word.lower()
+    for w in line.get("_words") or []:
+        if w[0].lower().strip(".,?!:;\"'").startswith(key):
+            return min(0.98, w[1] / d)
+    say = line.get("say", "").lower()
+    i = say.find(key)
+    if i < 0:
+        return default
+    return min(0.98, (i / max(1, len(say))) * (line.get("_voice", d) / d))
+
+
+from . import scenes_bh  # noqa: E402,F401  (video 001 scenes)

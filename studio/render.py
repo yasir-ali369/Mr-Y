@@ -36,6 +36,9 @@ def build_timeline(vdir, video):
         if wavp.exists():
             d = wav_len(wavp)
             ln["_wav"] = str(wavp)
+            wj = vdir / "voice" / f"{i:03d}.words.json"
+            if wj.exists():
+                ln["_words"] = json.loads(wj.read_text())
         else:
             d = len(ln["say"].split()) / 2.55 + 0.3       # estimate (silent preview)
         ln["_start"], ln["_voice"] = t, d
@@ -44,14 +47,26 @@ def build_timeline(vdir, video):
     return t + 1.2
 
 
-def caption_chunks(say, start, dur):
+def caption_chunks(say, start, dur, wt=None):
     words = say.split()
-    weights = [len(w) + 2 for w in words]
-    tot = sum(weights)
-    times, acc = [], 0
-    for wgt in weights:
-        times.append(start + dur * acc / tot)
-        acc += wgt
+    if wt and len(wt) == len(words):
+        times = [start + w[1] for w in wt]
+    else:
+        weights = [len(w) + 2 for w in words]
+        tot = sum(weights)
+        times, acc = [], 0
+        for wgt in weights:
+            times.append(start + dur * acc / tot)
+            acc += wgt
+        if wt:                                   # different tokenisation: map by order of appearance
+            j = 0
+            for i, w in enumerate(words):
+                key = w.strip(".,?!:;\"'").lower()
+                for k in range(j, len(wt)):
+                    if wt[k][0].lower().strip(".,?!:;\"'") == key:
+                        times[i] = start + wt[k][1]
+                        j = k + 1
+                        break
     chunks, cur = [], []
     for i, w in enumerate(words):
         cur.append(i)
@@ -63,7 +78,7 @@ def caption_chunks(say, start, dur):
     return words, times, chunks
 
 
-def music(total, path, seed=1, bpm=96):
+def music(total, path, seed=1, bpm=96, mood="space"):
     """Original CURIOUS score (owner rule 2026-12-24: curious background music in every video, all the way through):
     a soft plucked arpeggio (marimba-like) over a warm pad and sub, playful-mysterious chords.
     The seed (video slug) changes key, chord order and rhythm, so every video gets its own track."""
@@ -73,9 +88,15 @@ def music(total, path, seed=1, bpm=96):
     rng = np.random.default_rng(seed)
     key = 220.0 * 2 ** (rng.integers(-3, 4) / 12)
     prog = [[0, 3, 7, 10], [-4, 0, 3, 7], [-7, -3, 0, 5], [-2, 2, 5, 9]]   # i7 - VI - iv(add) - VII: curious
+    if mood == "earth":                                   # warmer, open, major-ish wonder
+        prog = [[0, 4, 7, 11], [5, 9, 12, 16], [-3, 0, 4, 7], [7, 11, 14, 17]]
+        bpm = 100
+    elif mood == "body":                                  # light, playful, pulse-like
+        prog = [[0, 4, 7, 9], [-3, 0, 4, 7], [5, 9, 12, 14], [7, 11, 14, 16]]
+        bpm = 108
+    beat = 60.0 / bpm
     order = rng.permutation(len(prog)).tolist()
     out = np.zeros(n, dtype=np.float32)
-    beat = 60.0 / bpm
     bar = beat * 4
     step = beat / 2                                          # 8th-note plucks
     pattern = [0, 2, 1, 3, 2, 1, 3, 2] if rng.random() < 0.5 else [0, 1, 2, 3, 2, 3, 1, 2]
@@ -104,6 +125,10 @@ def music(total, path, seed=1, bpm=96):
             fpad = key / 2 * 2 ** (semi / 12)
             out[a:e] += (0.045 * env * (np.sin(2 * np.pi * fpad * tb) + 0.3 * np.sin(2 * np.pi * 2.005 * fpad * tb))).astype(np.float32)
         out[a:e] += (0.08 * env * np.sin(2 * np.pi * key / 4 * 2 ** (ch[0] / 12) * tb)).astype(np.float32)
+    if mood == "space":                                   # airy high shimmer = cosmic feel
+        sh = rng.standard_normal(n).astype(np.float32)
+        sh = np.convolve(sh, np.ones(8) / 8, mode="same")
+        out += (0.012 * sh * (0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * t))).astype(np.float32)
     out /= max(1e-6, np.abs(out).max()) / 0.5
     out *= (np.clip(t / 2, 0, 1) * np.clip((total - t) / 2.5, 0, 1)).astype(np.float32)
     with wave.open(str(path), "w") as w:
@@ -135,7 +160,7 @@ def frame_at(T, lines, field, scale, cap):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(D.W * scale), int(D.H * scale))
     ctx = cairo.Context(surf)
     ctx.scale(scale, scale)
-    D.paint_stars(ctx, field, T)
+    D.paint_background(ctx, field, T)
     # which line(s)
     idx = 0
     for i, ln in enumerate(lines):
@@ -162,6 +187,13 @@ def frame_at(T, lines, field, scale, cap):
     else:
         draw_line(idx, 1.0)
     D.watermark(ctx)
+    mid = getattr(frame_at, "mid", None)               # mid-video subscribe popup, bottom-right (channel rule)
+    if mid and mid <= T <= mid + 4.5:
+        ctx.save()
+        ctx.translate(D.W - 260, D.H - 330)
+        ctx.scale(0.62, 0.62)
+        D.subscribe_button(ctx, 0, 0, (T - mid) / 4.5)
+        ctx.restore()
     # captions
     for words, times, chunks, end in cap:
         if times[0] - 0.05 <= T <= end:
@@ -181,9 +213,13 @@ def main():
     for ln in lines:
         assert ln["scene"] in SCENES, f"unknown scene {ln['scene']}"
     total = build_timeline(vdir, video)
-    cap = [caption_chunks(ln["say"], ln["_start"], ln["_voice"]) + (ln["_start"] + ln["_voice"] + 0.25,)
+    cap = [caption_chunks(ln["say"], ln["_start"], ln["_voice"], ln.get("_words")) + (ln["_start"] + ln["_voice"] + 0.25,)
            for ln in lines]
+    D.set_theme(video.get("theme", "space"))
     field = D.make_starfield(seed=sum(map(ord, vdir.name)))
+    # mid-video subscribe: at the line boundary closest to the middle
+    mids = [ln["_start"] for ln in lines]
+    frame_at.mid = min(mids, key=lambda x: abs(x - total / 2)) + 0.8 if len(lines) > 6 else None
     preview = os.environ.get("STUDIO_PREVIEW") == "1"
     scale = 0.5 if preview else 1.0
     out = vdir / "out"
@@ -197,7 +233,7 @@ def main():
         return
     print(f"{vdir.name}: {len(lines)} lines, {total:.1f}s")
     mpath, vpath = out / "music.wav", out / "voice.wav"
-    music(total, mpath, seed=sum(map(ord, vdir.name)))
+    music(total, mpath, seed=sum(map(ord, vdir.name)), mood=video.get("music", "space"))
     has_voice = voice_track(lines, total, vpath)
     w, h = int(D.W * scale), int(D.H * scale)
     silent = out / "silent.mp4"
@@ -214,7 +250,7 @@ def main():
     p.wait()
     final = out / f"{vdir.name}.mp4"
     if has_voice:
-        flt = ("[1:a]volume=0.30[m];[2:a]asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.05:ratio=2:release=500[md];"
+        flt = ("[1:a]volume=0.42[m];[2:a]asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.06:ratio=1.8:release=500[md];"
                "[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(mpath), "-i", str(vpath),
                "-filter_complex", flt, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
@@ -224,7 +260,11 @@ def main():
                "-af", "volume=0.5", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final)]
     subprocess.run(cmd, check=True)
     silent.unlink()
+    from .publish import write_extras, video_qa
+    write_extras(vdir, video, lines, total, field)
     print("done ->", final, "(voice)" if has_voice else "(no voice: preview)")
+    if has_voice:
+        video_qa(final, total, lines)
 
 
 if __name__ == "__main__":

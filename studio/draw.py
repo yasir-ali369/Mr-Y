@@ -18,6 +18,23 @@ SPACE_TOP = (0.02, 0.03, 0.09)
 SPACE_BOT = (0.05, 0.02, 0.10)
 
 
+_CMAP = None
+MISSING = set()          # characters the font can't draw -> tools/preqa.py reports them (no tofu boxes on screen)
+
+
+def _chk(s):
+    global _CMAP
+    if _CMAP is None:
+        try:
+            from pathlib import Path
+            from fontTools.ttLib import TTFont
+            _CMAP = TTFont(str(Path(__file__).resolve().parents[1] / "assets/fonts/Poppins-Bold.ttf")).getBestCmap()
+        except Exception:
+            _CMAP = {}
+    if _CMAP:
+        MISSING.update(ch for ch in s if ord(ch) not in _CMAP and not ch.isspace())
+
+
 def ease(u):
     u = min(1.0, max(0.0, u))
     return u * u * (3 - 2 * u)
@@ -32,26 +49,44 @@ def lerp(a, b, t):
 
 
 # ---------------------------------------------------------------- background
+THEMES = {
+    # per-category look (owner rule: every video's colours/style fit its topic)
+    "space": dict(top=(0.02, 0.03, 0.09), bot=(0.05, 0.02, 0.10), neb=[(0.35, 0.15, 0.6), (0.1, 0.25, 0.55), (0.55, 0.15, 0.35)], stars=900),
+    "earth": dict(top=(0.02, 0.10, 0.16), bot=(0.03, 0.16, 0.14), neb=[(0.1, 0.45, 0.5), (0.15, 0.4, 0.25), (0.2, 0.3, 0.6)], stars=120),
+    "body": dict(top=(0.14, 0.03, 0.07), bot=(0.20, 0.06, 0.10), neb=[(0.7, 0.2, 0.3), (0.6, 0.3, 0.2), (0.5, 0.15, 0.45)], stars=0),
+}
+_THEME = THEMES["space"]
+
+
+def set_theme(name):
+    global _THEME
+    _THEME = THEMES.get(name, THEMES["space"])
+
+
+def paint_background(ctx, field, t):
+    paint_stars(ctx, field, t)
+
+
 def make_starfield(seed=7, w=W + 400, h=H + 300):
     """Pre-drawn stars + soft nebula clouds (drawn once, then panned)."""
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
     c = cairo.Context(s)
     g = cairo.LinearGradient(0, 0, 0, h)
-    g.add_color_stop_rgb(0, *SPACE_TOP)
-    g.add_color_stop_rgb(1, *SPACE_BOT)
+    g.add_color_stop_rgb(0, *_THEME["top"])
+    g.add_color_stop_rgb(1, *_THEME["bot"])
     c.set_source(g)
     c.paint()
     rnd = random.Random(seed)
     for _ in range(6):                     # nebula clouds
         x, y, r = rnd.uniform(0, w), rnd.uniform(0, h), rnd.uniform(250, 600)
-        col = rnd.choice([(0.35, 0.15, 0.6), (0.1, 0.25, 0.55), (0.55, 0.15, 0.35)])
+        col = rnd.choice(_THEME["neb"])
         rg = cairo.RadialGradient(x, y, 0, x, y, r)
         rg.add_color_stop_rgba(0, *col, 0.22)
         rg.add_color_stop_rgba(1, *col, 0.0)
         c.set_source(rg)
         c.arc(x, y, r, 0, 2 * math.pi)
         c.fill()
-    for _ in range(900):                   # stars
+    for _ in range(_THEME["stars"]):       # stars
         x, y = rnd.uniform(0, w), rnd.uniform(0, h)
         r = rnd.choice([0.6, 0.8, 1.0, 1.2, 1.6, 2.2])
         a = rnd.uniform(0.35, 1.0)
@@ -308,6 +343,7 @@ def arrow(ctx, x0, y0, x1, y1, col=RED, w=10, alpha=1.0, head=26):
 
 # ---------------------------------------------------------------- text
 def text(ctx, s, x, y, size, col=WHITE, alpha=1.0, anchor="l", bold=True, glow=None, spacing=1.0, max_w=None):
+    _chk(s)
     ctx.save()
     ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
     ctx.set_font_size(size)
@@ -347,6 +383,7 @@ def pop_text(ctx, s, x, y, size, u, col=WHITE, glow=AMBER, anchor="c"):
 
 
 def label_box(ctx, s, x, y, size=30, col=AMBER, alpha=1.0):
+    _chk(s)
     ctx.save()
     ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     ctx.set_font_size(size)
@@ -436,3 +473,194 @@ def subscribe_button(ctx, x, y, u):
         ctx.rectangle(fx - 26, fy, 52, 46)
         ctx.fill()
         ctx.restore()
+
+
+# ---------------------------------------------------------------- more props
+def glow_ball(ctx, x, y, r, col, core=(1, 1, 0.92), alpha=1.0, glow=3.2):
+    rg = cairo.RadialGradient(x, y, r * 0.2, x, y, r * glow)
+    rg.add_color_stop_rgba(0, *col, 0.55 * alpha)
+    rg.add_color_stop_rgba(1, *col, 0)
+    ctx.set_source(rg)
+    ctx.arc(x, y, r * glow, 0, 2 * math.pi)
+    ctx.fill()
+    rg = cairo.RadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r)
+    rg.add_color_stop_rgba(0, *core, alpha)
+    rg.add_color_stop_rgba(1, *col, alpha)
+    ctx.set_source(rg)
+    ctx.arc(x, y, r, 0, 2 * math.pi)
+    ctx.fill()
+
+
+def sun(ctx, x, y, r, t, alpha=1.0, col=(1.0, 0.68, 0.15)):
+    for i in range(16):                                   # flickering rays
+        a = i * math.pi / 8 + t * 0.2
+        L = r * (1.25 + 0.12 * math.sin(t * 3 + i * 1.7))
+        ctx.set_source_rgba(*col, 0.35 * alpha)
+        ctx.set_line_width(r * 0.08)
+        ctx.move_to(x + r * 1.05 * math.cos(a), y + r * 1.05 * math.sin(a))
+        ctx.line_to(x + L * math.cos(a), y + L * math.sin(a))
+        ctx.stroke()
+    glow_ball(ctx, x, y, r, col, alpha=alpha, glow=2.2)
+
+
+def earth(ctx, x, y, r, t, alpha=1.0):
+    ctx.save()
+    ctx.push_group()
+    g = cairo.RadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r)
+    g.add_color_stop_rgb(0, 0.35, 0.7, 1.0)
+    g.add_color_stop_rgb(1, 0.05, 0.25, 0.6)
+    ctx.set_source(g)
+    ctx.arc(x, y, r, 0, 2 * math.pi)
+    ctx.fill()
+    ctx.arc(x, y, r, 0, 2 * math.pi)
+    ctx.clip()
+    rnd = random.Random(11)
+    off = (t * r * 0.15) % (r * 4)
+    for k in range(9):                                    # continents drifting (rotation)
+        cx0 = rnd.uniform(-2 * r, 2 * r)
+        cy0 = rnd.uniform(-0.8 * r, 0.8 * r)
+        for rep in (-4, 0, 4):
+            cx = x + ((cx0 + off + rep * r) % (4 * r)) - 2 * r
+            ctx.set_source_rgba(0.2, 0.62, 0.3, 0.95)
+            ctx.save()
+            ctx.translate(cx, y + cy0)
+            ctx.scale(1, 0.6)
+            ctx.arc(0, 0, r * rnd.uniform(0.18, 0.35), 0, 2 * math.pi)
+            ctx.restore()
+            ctx.fill()
+    sh = cairo.LinearGradient(x - r, 0, x + r, 0)         # night side
+    sh.add_color_stop_rgba(0.55, 0, 0, 0.05, 0)
+    sh.add_color_stop_rgba(1, 0, 0, 0.05, 0.6)
+    ctx.set_source(sh)
+    ctx.paint()
+    ctx.pop_group_to_source()
+    ctx.paint_with_alpha(alpha)
+    ctx.restore()
+    ctx.set_source_rgba(0.5, 0.8, 1, 0.35 * alpha)        # atmosphere
+    ctx.set_line_width(r * 0.06)
+    ctx.arc(x, y, r * 1.03, 0, 2 * math.pi)
+    ctx.stroke()
+
+
+def orbit(ctx, cx, cy, rx, ry, col=(1, 1, 1), alpha=0.35, dash=True, w=3):
+    ctx.save()
+    if dash:
+        ctx.set_dash([10, 10])
+    ctx.set_source_rgba(*col, alpha)
+    ctx.set_line_width(w)
+    ctx.translate(cx, cy)
+    ctx.scale(1, ry / rx)
+    ctx.arc(0, 0, rx, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.stroke()
+
+
+def moon(ctx, x, y, r, alpha=1.0):
+    glow_ball(ctx, x, y, r, (0.75, 0.76, 0.8), core=(0.95, 0.95, 0.97), alpha=alpha, glow=1.6)
+    for dx, dy, rr in ((-0.3, -0.2, 0.18), (0.25, 0.1, 0.22), (-0.05, 0.4, 0.12)):
+        ctx.set_source_rgba(0.55, 0.56, 0.62, alpha)
+        ctx.arc(x + dx * r, y + dy * r, rr * r, 0, 2 * math.pi)
+        ctx.fill()
+
+
+def galaxy(ctx, cx, cy, r, t, alpha=1.0, arms=4):
+    rnd = random.Random(5)
+    glow_ball(ctx, cx, cy, r * 0.12, (1, 0.85, 0.55), alpha=alpha, glow=4)
+    for i in range(1400):
+        arm = i % arms
+        k = rnd.random()
+        ang = arm * 2 * math.pi / arms + k * 4.2 + t * 0.05 + rnd.gauss(0, 0.25)
+        rad = r * k
+        x = cx + rad * math.cos(ang)
+        y = cy + rad * math.sin(ang) * 0.45
+        ctx.set_source_rgba(0.75 + 0.25 * (1 - k), 0.75, 1, (0.85 - 0.6 * k) * alpha)
+        ctx.arc(x, y, 1.2 + 1.5 * (1 - k), 0, 2 * math.pi)
+        ctx.fill()
+
+
+def wave(ctx, x0, x1, y, amp, freq, t, col=(0.3, 0.7, 1.0), w=5, alpha=1.0):
+    ctx.save()
+    ctx.set_source_rgba(*col, alpha)
+    ctx.set_line_width(w)
+    n = 120
+    for i in range(n + 1):
+        x = lerp(x0, x1, i / n)
+        yy = y + amp * math.sin((x - x0) * freq - t * 4)
+        (ctx.move_to if i == 0 else ctx.line_to)(x, yy)
+    ctx.stroke()
+    ctx.restore()
+
+
+def qmark(ctx, x, y, size, u, col=AMBER):
+    k = seg(u, 0, 0.3)
+    ctx.save()
+    ctx.translate(x, y - 20 * math.sin(u * 6))
+    ctx.rotate(0.15 * math.sin(u * 8))
+    text(ctx, "?", 0, 0, size, col, k, anchor="c", glow=col)
+    ctx.restore()
+
+
+def bubble(ctx, x, y, w, h, s, col=WHITE, alpha=1.0, size=34):
+    ctx.save()
+    ctx.set_source_rgba(1, 1, 1, 0.95 * alpha)
+    _rr(ctx, x - w / 2, y - h / 2, w, h, 26)
+    ctx.fill()
+    ctx.move_to(x - w * 0.25, y + h / 2 - 2); ctx.line_to(x - w * 0.32, y + h / 2 + 34); ctx.line_to(x - w * 0.12, y + h / 2 - 2)
+    ctx.fill()
+    ctx.restore()
+    text(ctx, s, x, y + size * 0.35, size, (0.1, 0.1, 0.2), alpha, anchor="c", max_w=w - 40)
+
+
+def ruler(ctx, x0, x1, y, label, col=CYAN, alpha=1.0):
+    ctx.save()
+    ctx.set_source_rgba(*col, alpha)
+    ctx.set_line_width(4)
+    ctx.move_to(x0, y); ctx.line_to(x1, y)
+    for x in (x0, x1):
+        ctx.move_to(x, y - 18); ctx.line_to(x, y + 18)
+    ctx.stroke()
+    ctx.restore()
+    label_box(ctx, label, (x0 + x1) / 2, y - 50, 30, col, alpha)
+
+
+def book(ctx, x, y, s, title, alpha=1.0):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.set_source_rgba(0.55, 0.12, 0.12, alpha)
+    _rr(ctx, -s * 0.7, -s, s * 1.4, s * 2, 10)
+    ctx.fill()
+    ctx.set_source_rgba(0.95, 0.9, 0.8, alpha)
+    ctx.rectangle(s * 0.62, -s * 0.94, s * 0.1, s * 1.88)
+    ctx.fill()
+    ctx.restore()
+    for i, ln in enumerate(title.split("|")):
+        text(ctx, ln, x - s * 0.05, y - s * 0.35 + i * s * 0.32, s * 0.24, AMBER, alpha, anchor="c")
+
+
+def dish(ctx, x, y, s, alpha=1.0):
+    ctx.save()
+    ctx.set_source_rgba(0.85, 0.87, 0.92, alpha)
+    ctx.move_to(x - s * 0.1, y); ctx.line_to(x + s * 0.1, y); ctx.line_to(x, y - s * 0.5)
+    ctx.close_path(); ctx.fill()
+    ctx.translate(x, y - s * 0.55)
+    ctx.rotate(-0.5)
+    ctx.scale(1, 0.45)
+    ctx.arc(0, 0, s * 0.5, math.pi, 2 * math.pi)
+    ctx.restore()
+    ctx.set_source_rgba(0.95, 0.96, 1, alpha)
+    ctx.fill()
+
+
+def noodle(ctx, x0, y0, x1, y1, t, col=(1.0, 0.86, 0.45), w=12, alpha=1.0):
+    ctx.save()
+    ctx.set_source_rgba(*col, alpha)
+    ctx.set_line_width(w)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    n = 40
+    for i in range(n + 1):
+        k = i / n
+        x = lerp(x0, x1, k) + 18 * math.sin(k * 12 + t * 3)
+        y = lerp(y0, y1, k)
+        (ctx.move_to if i == 0 else ctx.line_to)(x, y)
+    ctx.stroke()
+    ctx.restore()

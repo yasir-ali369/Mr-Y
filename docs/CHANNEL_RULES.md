@@ -36,3 +36,23 @@
 ## Music (owner, 2026-12-24)
 - **Curious background music in EVERY video, all the way through** (also under the voice, softly ducked):
   original plucked-arpeggio + pad score from `studio/render.py music()`, new key/chords/rhythm per video.
+
+## Owner rules 2026-12-24 (second message) — PERMANENT
+- **Primary audience = United States.** All titles, descriptions, tags in **US English**, SEO-friendly; US units
+  (miles, °F) in narration; trend research is done for the **US** (what Americans are searching/watching).
+- Voice: **Microsoft Andrew** (`edge:en-US-AndrewNeural`) — owner approved.
+- **Solid QA before render** (`python tools/preqa.py videos/NNN-slug` = 0 PROBLEM, then look at every contact sheet):
+  unique scenes, nothing blank, animation moving, no missing font glyphs, hook questions, end comment + subscribe.
+  After render: VIDEO QA block (loudness -14 LUFS, black frames, every line voiced).
+- **Background music**: relevant to the topic (mood `space` / `earth` / `body`), a little louder than the demo,
+  all through the video.
+- **Animation synced to words**: the voice gives word timings (tools/tts.py -> words.json); scenes use
+  `cue(line, "word")` so each animation lands on the word that is spoken. Captions use the same timings.
+- **Hook** = strong big questions; **mid-video subscribe popup** (automatic, at the line closest to the middle);
+  **end** = question for the comments + subscribe. Curious tone; 100% animated.
+- **Every video's look fits its topic**: space videos = space palette/props, Earth = earth palette, body = body
+  palette (`"theme"` in video.json); animation style never the same as an earlier video.
+- **Script**: authentic (sources), easy wording; explain every science word the moment it appears
+  ("event horizon - think of it like the edge of a waterfall").
+- **Record**: before a new topic, check `VIDEOS.md` (never repeat a topic). mp4 -> GitHub Release `<slug>`;
+  thumbnail, youtube.md, subtitles, video.json, QA -> branch `videos/<slug>/`; add a row to VIDEOS.md.

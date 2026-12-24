@@ -1,0 +1,95 @@
+"""Solid QA BEFORE render (channel rule). python tools/preqa.py videos/NNN-slug
+Checks: every line has an existing, UNIQUE scene (also not used by an earlier video), hook = questions in the
+first lines, sources present, YouTube text present, sentences easy for the voice, length, then draws every line
+at 3 moments: blank frames / no animation (frames identical) are PROBLEMS. Contact sheets -> out/qa/."""
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from studio import draw as D  # noqa: E402
+from studio import render as R  # noqa: E402
+from studio.scenes import SCENES  # noqa: E402
+
+vdir = Path(sys.argv[1])
+video = json.loads((vdir / "video.json").read_text(encoding="utf-8"))
+lines = video["lines"]
+P, Wn = [], []
+names = [ln["scene"] for ln in lines]
+for i, n in enumerate(names):
+    if n not in SCENES:
+        P.append(f"line {i}: unknown scene {n}")
+dups = {n for n in names if names.count(n) > 1}
+if dups:
+    P.append(f"scene used twice in this video: {sorted(dups)}")
+for other in sorted(vdir.parent.glob("*/video.json")):
+    if other.parent == vdir or other.parent.name.startswith("000-"):
+        continue
+    used = {ln["scene"] for ln in json.loads(other.read_text())["lines"]}
+    if used & set(names):
+        P.append(f"scenes already used in {other.parent.name}: {sorted(used & set(names))}")
+if "?" not in " ".join(ln["say"] for ln in lines[:4]):
+    P.append("hook (first 4 lines) has no question")
+if not video.get("sources"):
+    P.append("no sources")
+yt = video.get("youtube", {})
+if len(yt.get("titles", [])) < 3 or not yt.get("description") or not yt.get("tags"):
+    P.append("youtube titles/description/tags missing")
+if not any("comment" in ln["say"].lower() for ln in lines[-3:]):
+    P.append("no comment question at the end")
+if not any("subscribe" in ln["say"].lower() for ln in lines[-2:]):
+    P.append("no subscribe ask at the end")
+for i, ln in enumerate(lines):
+    for s in re.split(r"(?<=[.?!])\s+", ln["say"]):
+        if len(s.split()) > 30:
+            Wn.append(f"line {i}: long sentence ({len(s.split())} words) - split it for a natural voice")
+    if re.search(r"\d", ln["say"]):
+        Wn.append(f"line {i}: digits in narration - write numbers as words")
+total = R.build_timeline(vdir, video)
+if total < 6 * 60:
+    Wn.append(f"short for a long video: {total / 60:.1f} min")
+# draw every line at 3 moments
+D.set_theme(video.get("theme", "space"))
+field = D.make_starfield(seed=sum(map(ord, vdir.name)))
+qa = vdir / "out" / "qa"
+qa.mkdir(parents=True, exist_ok=True)
+cap = []
+thumbs = []
+for i, ln in enumerate(lines):
+    fr = []
+    for k in (0.15, 0.55, 0.92):
+        T = ln["_start"] + ln["_d"] * k
+        fr.append(R.frame_at(T, lines, field, 0.25, cap))
+    a, b, c = [f.astype(np.int16) for f in fr]
+    if np.abs(a - c).mean() < 0.8 and np.abs(a - b).mean() < 0.8:
+        P.append(f"line {i} ({ln['scene']}): no visible animation")
+    import cairocffi as cairo
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, fr[0].shape[1], fr[0].shape[0])
+    cc = cairo.Context(surf); cc.scale(0.25, 0.25); D.paint_background(cc, field, ln["_start"] + ln["_d"] * 0.15); D.watermark(cc)
+    surf.flush()
+    bg = np.ndarray((surf.get_height(), surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :surf.get_width(), [2, 1, 0]]
+    diff = np.abs(fr[0].astype(np.int16) - bg.astype(np.int16)).max(axis=2)
+    if (diff > 25).mean() < 0.004:
+        P.append(f"line {i} ({ln['scene']}): starts blank (only background at 15%)")
+    thumbs.append(fr)
+per = 8
+for s in range(0, len(thumbs), per):
+    rows = thumbs[s:s + per]
+    sheet = Image.new("RGB", (480 * 3, 270 * len(rows)))
+    for r, fr in enumerate(rows):
+        for c, f in enumerate(fr):
+            sheet.paste(Image.fromarray(f), (c * 480, r * 270))
+    sheet.save(qa / f"sheet_{s // per:02d}.png")
+if D.MISSING:
+    P.append(f"characters the font cannot draw (would show as boxes): {''.join(sorted(D.MISSING))}")
+print(f"== PRE-RENDER QA {vdir.name}: {len(lines)} lines, ~{total / 60:.1f} min, {len(P)} problems, {len(Wn)} warnings")
+for p in P:
+    print("  PROBLEM:", p)
+for w in Wn:
+    print("  warn:", w)
+print("  contact sheets:", qa)
+sys.exit(1 if P else 0)

@@ -26,7 +26,20 @@ def synth(voice, text, out_wav, speed=1.0):
         import edge_tts
         mp3 = Path(str(out_wav) + ".mp3")
         rate = f"{int(round((speed - 1) * 100)):+d}%"
-        asyncio.run(edge_tts.Communicate(text, name, rate=rate).save(str(mp3)))
+
+        async def run():
+            words = []
+            com = edge_tts.Communicate(text, name, rate=rate, boundary="WordBoundary")
+            with open(mp3, "wb") as f:
+                async for ch in com.stream():
+                    if ch["type"] == "audio":
+                        f.write(ch["data"])
+                    elif ch["type"] == "WordBoundary":
+                        words.append([ch["text"], ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7])
+            return words
+        words = asyncio.run(run())
+        # word timings (seconds from the start of the line) -> captions + animation cues stay in sync
+        Path(str(out_wav).replace(".wav", ".words.json")).write_text(json.dumps(words))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), str(raw)], check=True)
         mp3.unlink()
     else:

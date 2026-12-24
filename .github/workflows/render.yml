@@ -25,13 +25,26 @@ jobs:
         run: |
           if [ -n "${{ github.event.inputs.video }}" ]; then echo "list=${{ github.event.inputs.video }}" >> $GITHUB_OUTPUT;
           else echo "list=$(git diff --name-only HEAD~1 HEAD -- 'videos/*/video.json' | xargs -r -n1 dirname | tr '\n' ' ')" >> $GITHUB_OUTPUT; fi
-      - name: Voice + render + publish
+      - name: Voice + QA + render + publish
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
           for v in ${{ steps.pick.outputs.list }}; do
-            python tools/tts.py "$v"
-            python -m studio.render "$v"
             slug=$(basename "$v")
+            python tools/preqa.py "$v"
+            python tools/tts.py "$v"
+            python -m studio.render "$v" | tee "$v/out/render.log"
+            # mp4 (too big for git) -> Release named after the video
             gh release delete "$slug" -y --cleanup-tag || true
-            gh release create "$slug" "$v/out/$slug.mp4" --title "$slug" --notes "Rendered video"
+            gh release create "$slug" "$v/out/$slug.mp4" "$v/out/thumbnail.jpg" "$v/out/subtitles.srt" "$v/out/youtube.md" \
+              --title "$slug" --notes-file "$v/out/youtube.md"
+            # record (thumbnail, YouTube text, subtitles, QA) -> 'videos' branch, one folder per video
+            mkdir -p /tmp/rec/$slug && cp "$v/out/thumbnail.jpg" "$v/out/subtitles.srt" "$v/out/youtube.md" "$v/video.json" /tmp/rec/$slug/
+            sed -n '/===== VIDEO QA/,/===== END QA/p' "$v/out/render.log" > /tmp/rec/$slug/qa.txt
+            echo "https://github.com/${{ github.repository }}/releases/tag/$slug" > /tmp/rec/$slug/video-link.txt
           done
+          git fetch origin videos || true
+          if git show-ref --verify --quiet refs/remotes/origin/videos; then git worktree add /tmp/vb origin/videos && (cd /tmp/vb && git switch -c videos);
+          else git worktree add --orphan -b videos /tmp/vb; fi
+          cp -r /tmp/rec/* /tmp/vb/
+          cd /tmp/vb && git add -A && git commit -m "Published: ${{ steps.pick.outputs.list }}" && git push origin videos
