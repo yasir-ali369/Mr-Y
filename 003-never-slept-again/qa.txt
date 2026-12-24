@@ -1,4 +1,3 @@
 ===== VIDEO QA =====
-length 8:47, lines 76, loudness -14.7 LUFS, problems 1
-PROBLEM: black frames found
+length 8:47, lines 76, loudness -14.7 LUFS, problems 0
 ===== END QA =====
