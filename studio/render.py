@@ -63,35 +63,52 @@ def caption_chunks(say, start, dur):
     return words, times, chunks
 
 
-def music(total, path, seed=1):
-    """Original ambient space score: slow chord pad + sub rumble + soft shimmer (new seed per video)."""
+def music(total, path, seed=1, bpm=96):
+    """Original CURIOUS score (owner rule 2026-12-24: curious background music in every video, all the way through):
+    a soft plucked arpeggio (marimba-like) over a warm pad and sub, playful-mysterious chords.
+    The seed (video slug) changes key, chord order and rhythm, so every video gets its own track."""
     sr = 44100
     n = int(total * sr)
     t = np.arange(n) / sr
     rng = np.random.default_rng(seed)
-    roots = [55.0, 49.0, 41.2, 46.25]                       # A, G, E, F#-ish, moody
+    key = 220.0 * 2 ** (rng.integers(-3, 4) / 12)
+    prog = [[0, 3, 7, 10], [-4, 0, 3, 7], [-7, -3, 0, 5], [-2, 2, 5, 9]]   # i7 - VI - iv(add) - VII: curious
+    order = rng.permutation(len(prog)).tolist()
     out = np.zeros(n, dtype=np.float32)
-    seg_len = 8.0
-    for k in range(int(total // seg_len) + 2):
-        f0 = roots[k % len(roots)]
-        a, b = int(k * seg_len * sr), int(min(n, (k + 1) * seg_len * sr + 2 * sr))
+    beat = 60.0 / bpm
+    bar = beat * 4
+    step = beat / 2                                          # 8th-note plucks
+    pattern = [0, 2, 1, 3, 2, 1, 3, 2] if rng.random() < 0.5 else [0, 1, 2, 3, 2, 3, 1, 2]
+    pl_len = int(1.2 * sr)
+    tt = np.arange(pl_len) / sr
+    for k in range(int(total / step) + 1):
+        start = k * step
+        if start >= total - 1:
+            break
+        ch = prog[order[int(start // bar) % len(prog)]]
+        f = key * 2 ** ((ch[pattern[k % 8]] + 12 * (k % 16 >= 8)) / 12)
+        env = np.exp(-tt * 6.5) * np.clip(tt / 0.004, 0, 1)
+        tone = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * 4 * f * tt) * np.exp(-tt * 18)) * env
+        vel = 0.10 if k % 2 == 0 else 0.07
+        a = int(start * sr)
+        e = min(n, a + pl_len)
+        out[a:e] += (vel * tone[: e - a]).astype(np.float32)
+    for b in range(int(total / bar) + 1):                    # pad + sub per bar
+        ch = prog[order[b % len(prog)]]
+        a, e = int(b * bar * sr), int(min(n, (b + 1) * bar * sr + 0.5 * sr))
         if a >= n:
             break
-        tt = t[a:b] - k * seg_len
-        env = np.clip(tt / 2.0, 0, 1) * np.clip((seg_len + 2 - tt) / 2.0, 0, 1)
-        for mult, amp in ((1, 0.22), (1.5, 0.12), (2, 0.1), (3, 0.05), (4.01, 0.03)):
-            out[a:b] += (amp * env * np.sin(2 * np.pi * f0 * mult * tt + rng.uniform(0, 6))).astype(np.float32)
-    out += (0.08 * np.sin(2 * np.pi * 27.5 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.05 * t))).astype(np.float32)
-    sh = rng.standard_normal(n).astype(np.float32)
-    sh = np.convolve(sh, np.ones(40) / 40, mode="same") * 0.02 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.11 * t))
-    out += sh.astype(np.float32)
+        tb = t[a:e] - b * bar
+        env = np.clip(tb / 0.6, 0, 1) * np.clip((bar + 0.5 - tb) / 0.6, 0, 1)
+        for semi in ch[:3]:
+            fpad = key / 2 * 2 ** (semi / 12)
+            out[a:e] += (0.045 * env * (np.sin(2 * np.pi * fpad * tb) + 0.3 * np.sin(2 * np.pi * 2.005 * fpad * tb))).astype(np.float32)
+        out[a:e] += (0.08 * env * np.sin(2 * np.pi * key / 4 * 2 ** (ch[0] / 12) * tb)).astype(np.float32)
     out /= max(1e-6, np.abs(out).max()) / 0.5
-    fade = np.clip(t / 2, 0, 1) * np.clip((total - t) / 2.5, 0, 1)
-    out *= fade.astype(np.float32)
-    data = (out * 32767).astype(np.int16)
+    out *= (np.clip(t / 2, 0, 1) * np.clip((total - t) / 2.5, 0, 1)).astype(np.float32)
     with wave.open(str(path), "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
-        w.writeframes(data.tobytes())
+        w.writeframes((out * 32767).astype(np.int16).tobytes())
 
 
 def voice_track(lines, total, path):
@@ -197,7 +214,7 @@ def main():
     p.wait()
     final = out / f"{vdir.name}.mp4"
     if has_voice:
-        flt = ("[1:a]volume=0.32[m];[2:a]asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.04:ratio=3:release=400[md];"
+        flt = ("[1:a]volume=0.30[m];[2:a]asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.05:ratio=2:release=500[md];"
                "[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(mpath), "-i", str(vpath),
                "-filter_complex", flt, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",

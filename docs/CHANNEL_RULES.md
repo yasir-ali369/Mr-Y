@@ -32,3 +32,7 @@
 ## Voice
 - English. Owner wanted a curious, deep ("bass") voice. Samples: Actions -> "Voice samples" (Kokoro + Microsoft
   voices) -> release `voice-samples`. The owner's pick goes into `video.json` "voice".
+
+## Music (owner, 2026-12-24)
+- **Curious background music in EVERY video, all the way through** (also under the voice, softly ducked):
+  original plucked-arpeggio + pad score from `studio/render.py music()`, new key/chords/rhythm per video.
