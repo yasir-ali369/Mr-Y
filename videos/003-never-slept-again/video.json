@@ -1,0 +1,384 @@
+{
+  "title": "What If You Never Slept Again?",
+  "category": "body",
+  "theme": "body",
+  "music": "body",
+  "voice": "edge:en-US-AndrewNeural",
+  "speed": 1.0,
+  "sources": [
+    "NPR (2024) - Randy Gardner, Jan 1964, 11 days / 264 hours, San Diego science fair, Dement + Navy medic monitored, pinball/basketball: https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record",
+    "NPR Hidden Brain (2017) - Gardner's sleep problems later in life ('came back to haunt him'): https://www.npr.org/2017/12/27/573739653/the-haunting-effects-of-going-days-without-sleep",
+    "Wikipedia (citing Gulevich, Dement & Johnson 1966 and Ross) - 11 days 25 min (264.4 h); moodiness, concentration, short-term memory, paranoia, hallucinations; slept 14 h 46 min; Guinness stopped in 1997: https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment",
+    "GPB/NPR - 'very short fuse on day 11', won first place: https://www.gpb.org/node/1054101",
+    "Discovery - friends Bruce McAllister and Joe Marciano; Guinness doesn't accept sleep-deprivation records: https://discovery.com/science/What-Would-Happen-Stayed-Awake-Days",
+    "CDC/NIOSH - 17 h awake ~ BAC 0.05%, 24 h ~ BAC 0.10%: https://archive.cdc.gov/www_cdc_gov/niosh/emres/longhourstraining/impaired.html",
+    "CDC MMWR 2016 - adults 18-60 need at least 7 hours; more than a third of U.S. adults sleep <7 h: https://www.cdc.gov/mmwr/volumes/65/wr/mm6506a1.htm",
+    "CDC - How much sleep do I need? teens 13-18: 8-10 hours: https://www.cdc.gov/sleep/about/index.html",
+    "Waters et al. 2018, Frontiers in Psychiatry (review of 21 studies) - distortions/anxiety within 24-48 h, hallucinations 48-90 h, delusions after 72 h, by day 3 hallucinations in all three senses; normal sleep resolved symptoms in many cases: https://pubmed.ncbi.nlm.nih.gov/30042701/",
+    "NIH (2013) / Xie et al., Science - glymphatic system clears brain waste during sleep (mice), beta-amyloid: https://www.nih.gov/news-events/news-releases/brain-may-flush-out-toxins-during-sleep and https://pubmed.ncbi.nlm.nih.gov/24136970/",
+    "Porkka-Heiskanen / Reichert reviews - adenosine builds up during wakefulness (sleep pressure); caffeine blocks adenosine receptors: https://pmc.ncbi.nlm.nih.gov/articles/PMC3599777 and https://pubmed.ncbi.nlm.nih.gov/24549722/",
+    "Prather et al. 2015, SLEEP - <=6 h sleep ~4x more likely to catch a cold after virus exposure (nasal drops): https://www.ucsf.edu/news/2015/08/131411/short-sleepers-are-four-times-more-likely-catch-cold",
+    "Spiegel et al. 2004, Annals of Internal Medicine - sleep curtailment raises ghrelin, lowers leptin, increases hunger: https://pubmed.ncbi.nlm.nih.gov/15583226/",
+    "Everson, Bergmann & Rechtschaffen 1989, SLEEP - total sleep deprivation in rats: death within ~2-5 weeks, increased food intake with weight loss, temperature changes: https://pubmed.ncbi.nlm.nih.gov/2928622/",
+    "Sleep Foundation / NIH - sleep cycles ~90 minutes, REM = rapid eye movement, vivid dreams; REM rebound after deprivation: https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-understanding-sleep",
+    "Xie et al. 2013 abstract - sleep conserved across animal species: https://pubmed.ncbi.nlm.nih.gov/24136970/",
+    "Drowsy-driving guidance (CA OTS / NHTSA) - 15-20 minute nap: https://www.ots.ca.gov/media-and-research/campaigns/drowsy-driving/ ; 60 mph = 88 ft/s, ~4 s = ~350 ft (football field incl. end zones = 360 ft)"
+  ],
+  "thumbnail": {
+    "scene": "thumb_sl",
+    "alts": [
+      "thumb_sl_b"
+    ]
+  },
+  "youtube": {
+    "titles": [
+      "What If You Never Slept Again? (What Happens to Your Body, Day by Day)",
+      "What Happens If You Stop Sleeping? Hour by Hour, Day by Day",
+      "Never Sleeping Again... Here's What Would Happen to Your Brain | MR Y"
+    ],
+    "description": "What would really happen if you never slept again? In this animated science journey, MR Y stays awake hour by hour and day by day to show you exactly what happens to your brain and body.\n\nAfter about 17 hours awake, your reactions are like someone who has been drinking. After 24 hours, it's like a blood alcohol level of 0.10, above the legal driving limit. Then come microsleeps, crazy hunger, a weaker immune system, wobbling walls, and by day three, hallucinations. We'll explore your brain's nighttime cleaning crew (the glymphatic system), why caffeine only hides the tiredness, and the true story of Randy Gardner, the 17-year-old who stayed awake for 11 days in 1964 for a science fair. Finally, find out what happens when you finally go back to sleep, and a few simple tips for sleeping better tonight.\n\nPlease don't try this at home. This video is for learning and entertainment, not medical advice.\n\nWhat's the longest you've ever stayed awake, and what was the weirdest thing that happened? Tell us in the comments, and subscribe to MR Y for a new What If science video every week.",
+    "tags": [
+      "what if you never slept again",
+      "what happens if you don't sleep",
+      "sleep deprivation",
+      "what happens when you stay awake",
+      "randy gardner",
+      "11 days without sleep",
+      "microsleep",
+      "hallucinations from no sleep",
+      "how long can you go without sleep",
+      "sleep science",
+      "brain and sleep",
+      "glymphatic system",
+      "adenosine caffeine",
+      "rem sleep",
+      "human body",
+      "what if",
+      "science explained",
+      "MR Y"
+    ],
+    "hashtags": [
+      "#WhatIf",
+      "#Sleep",
+      "#HumanBody",
+      "#Science",
+      "#MRY"
+    ]
+  },
+  "lines": [
+    {
+      "scene": "sl_hook_eyes",
+      "chapter": "Intro",
+      "say": "What if, starting tonight, you never slept again?"
+    },
+    {
+      "scene": "sl_hook_q",
+      "say": "No bed. No dreams. Not even a quick nap. Would you have more time? Or would your brain start falling apart?"
+    },
+    {
+      "scene": "sl_hook_days",
+      "say": "How many days could a human really last? And what would you start seeing on day three?"
+    },
+    {
+      "scene": "sl_hook_record",
+      "say": "Today, we're going to stay awake, hour by hour, day by day, and find out exactly what happens. Please, don't try this at home."
+    },
+    {
+      "scene": "sl_why_sleep",
+      "chapter": "Why we need sleep",
+      "say": "First, a quick question. Why do we sleep at all? It feels like a waste of time, right?"
+    },
+    {
+      "scene": "sl_third_life",
+      "say": "If you live to be ninety, you'll spend around thirty of those years asleep."
+    },
+    {
+      "scene": "sl_all_animals",
+      "say": "And it's not just us. Scientists have found that pretty much every animal they study sleeps in some way, from dolphins to tiny fruit flies."
+    },
+    {
+      "scene": "sl_adenosine",
+      "say": "Here's what's going on. Every hour you're awake, a chemical called adenosine slowly builds up in your brain."
+    },
+    {
+      "scene": "sl_pressure",
+      "say": "Think of it like sand filling up an hourglass. The more sand, the sleepier you feel. Scientists call it sleep pressure."
+    },
+    {
+      "scene": "sl_coffee",
+      "say": "That's why coffee works. Caffeine blocks the spots where adenosine is supposed to land, so your brain doesn't notice how tired it is."
+    },
+    {
+      "scene": "sl_sleep_empties",
+      "say": "But caffeine doesn't remove the sand. Only sleep can empty the hourglass."
+    },
+    {
+      "scene": "sl_seven_hours",
+      "say": "Doctors say adults need at least seven hours of sleep a night."
+    },
+    {
+      "scene": "sl_teens",
+      "say": "Teenagers need even more, about eight to ten hours every night."
+    },
+    {
+      "scene": "sl_third_us",
+      "say": "And more than a third of American adults don't even get that. So, a lot of us are already a little sleep deprived."
+    },
+    {
+      "scene": "sl_start_clock",
+      "chapter": "Day one",
+      "say": "Now, let's start the clock. It's eight in the morning. You woke up feeling great, and you're never going back to bed."
+    },
+    {
+      "scene": "sl_evening",
+      "say": "By midnight, you're tired, but you push through. Your hourglass is overflowing."
+    },
+    {
+      "scene": "sl_17_hours",
+      "say": "Here's something wild. After about seventeen hours awake, your reactions are about as slow as someone who has been drinking."
+    },
+    {
+      "scene": "sl_bac_05",
+      "say": "Safety experts say it's like having a blood alcohol level of point zero five."
+    },
+    {
+      "scene": "sl_24_hours",
+      "say": "After twenty four hours, it's like point one zero. That's higher than the legal limit for driving in every U S state."
+    },
+    {
+      "scene": "sl_allnighter",
+      "say": "A lot of students think an all nighter makes them more productive. Science says it does the exact opposite."
+    },
+    {
+      "scene": "sl_microsleep",
+      "say": "And then, something sneaky starts to happen. Your brain begins to fall asleep for a few seconds at a time, without asking you."
+    },
+    {
+      "scene": "sl_microsleep_name",
+      "say": "These are called microsleeps. Your eyes can be open, and your brain is simply switched off for a moment."
+    },
+    {
+      "scene": "sl_driving",
+      "say": "If that happens while you're driving at sixty miles per hour, you can travel the length of a football field without really being there."
+    },
+    {
+      "scene": "sl_mood",
+      "say": "You're also getting cranky. Small things start to feel like huge problems."
+    },
+    {
+      "scene": "sl_body_clock",
+      "say": "Strangely, around sunrise you might feel a second wind. That's your body clock, a built in twenty four hour timer in your brain, telling you it's daytime again."
+    },
+    {
+      "scene": "sl_day2",
+      "chapter": "Day two",
+      "say": "Day two. You've now been awake for more than thirty six hours."
+    },
+    {
+      "scene": "sl_hungry",
+      "say": "Suddenly, you're starving. Studies show that losing sleep raises a hunger hormone called ghrelin, and lowers leptin, the hormone that tells you you're full."
+    },
+    {
+      "scene": "sl_junk_food",
+      "say": "That's why tired people crave pizza, fries, and sugar, not salads."
+    },
+    {
+      "scene": "sl_immune",
+      "say": "Your body's defense team, the immune system, is getting weaker too."
+    },
+    {
+      "scene": "sl_cold_study",
+      "say": "In one famous study, people who slept six hours or less were about four times more likely to catch a cold when scientists sprayed a cold virus into their noses."
+    },
+    {
+      "scene": "sl_clumsy",
+      "say": "You start tripping over things and dropping your phone, because your brain and your hands aren't working as a team anymore."
+    },
+    {
+      "scene": "sl_distort",
+      "say": "And your eyes start playing tricks on you. Walls seem to wobble. The floor looks like it's moving. Faces look strange."
+    },
+    {
+      "scene": "sl_time_blur",
+      "say": "Time gets blurry too. You can't tell if it's been ten minutes, or two hours."
+    },
+    {
+      "scene": "sl_day3",
+      "chapter": "Day three",
+      "say": "Day three. Seventy two hours awake. This is where things get really weird."
+    },
+    {
+      "scene": "sl_hallucinate",
+      "say": "A big review of sleep studies found that by the third day without sleep, people reported hallucinations in sight, sound, and touch."
+    },
+    {
+      "scene": "sl_see_things",
+      "say": "That means seeing things that aren't there, hearing voices that nobody said, and feeling bugs crawling on your skin when there are none."
+    },
+    {
+      "scene": "sl_emotion",
+      "say": "Your emotions go wild. One minute you're laughing, the next minute you're anxious, or angry, for no reason at all."
+    },
+    {
+      "scene": "sl_trash_brain",
+      "say": "Here's one reason why. Scientists found that while we sleep, the brain runs a cleaning system that washes away waste."
+    },
+    {
+      "scene": "sl_glymphatic",
+      "say": "It's called the glymphatic system. In studies with mice, it was far more active during sleep, flushing out junk like a dishwasher running at night."
+    },
+    {
+      "scene": "sl_amyloid",
+      "say": "One of the things it washes away is a sticky protein called beta amyloid, which scientists link to Alzheimer's disease."
+    },
+    {
+      "scene": "sl_waste_pile",
+      "say": "No sleep means the dishwasher never runs. The waste just keeps piling up."
+    },
+    {
+      "scene": "sl_memory",
+      "say": "Your memory is failing too. Sleep is when your brain files today's memories into long term storage. Without it, new memories just slip away."
+    },
+    {
+      "scene": "sl_mid_sub",
+      "say": "Quick pause. If this is blowing your mind, tap subscribe, so you can stay awake for our next What If. Just kidding. Please sleep."
+    },
+    {
+      "scene": "sl_day4",
+      "chapter": "Days four to seven",
+      "say": "Day four, and beyond. The review found that after about three days, some people also started having delusions."
+    },
+    {
+      "scene": "sl_delusion",
+      "say": "A delusion is a strong belief in something that isn't true, like being sure that everyone around you is secretly plotting against you."
+    },
+    {
+      "scene": "sl_psychosis",
+      "say": "By then, the brain looks a lot like it's in a serious mental health emergency. Doctors call it psychosis."
+    },
+    {
+      "scene": "sl_body_temp",
+      "say": "Thinking feels slow. Concentrating is almost impossible. Even simple math gets really hard."
+    },
+    {
+      "scene": "sl_good_news",
+      "say": "The good news? In many of these cases, the scary symptoms faded after the person finally got some normal sleep."
+    },
+    {
+      "scene": "sl_randy_intro",
+      "chapter": "Randy Gardner's record",
+      "say": "So has anyone actually tried this for real? Yes. Meet Randy Gardner."
+    },
+    {
+      "scene": "sl_randy_fair",
+      "say": "In nineteen sixty four, Randy was a seventeen year old high school student in San Diego, and he wanted to win the science fair."
+    },
+    {
+      "scene": "sl_randy_plan",
+      "say": "His big idea? Break the world record for staying awake."
+    },
+    {
+      "scene": "sl_dement",
+      "say": "A sleep scientist from Stanford University, Doctor William Dement, heard about it and came to help keep an eye on him."
+    },
+    {
+      "scene": "sl_randy_friends",
+      "say": "Two of his friends, Bruce and Joe, took turns watching him day and night, to make sure he never dozed off."
+    },
+    {
+      "scene": "sl_randy_games",
+      "say": "To stay awake, Randy played basketball and pinball. On day ten, he was still beating the scientist at pinball."
+    },
+    {
+      "scene": "sl_randy_effects",
+      "say": "But his brain was struggling. Researchers noticed mood swings, trouble concentrating, memory problems, paranoia, and hallucinations."
+    },
+    {
+      "scene": "sl_randy_day11",
+      "say": "By day eleven, Randy was snapping at reporters. He later admitted he had a very short fuse."
+    },
+    {
+      "scene": "sl_randy_record",
+      "say": "In the end, Randy stayed awake for eleven days and about twenty five minutes. That's two hundred sixty four hours."
+    },
+    {
+      "scene": "sl_randy_sleep",
+      "say": "And then? He slept for about fourteen hours and forty six minutes, and woke up feeling pretty normal."
+    },
+    {
+      "scene": "sl_randy_won",
+      "say": "Randy and his friends won first place at the science fair. But years later, he said his sleep troubles came back to haunt him, and warned people not to copy him."
+    },
+    {
+      "scene": "sl_guinness",
+      "say": "Today, Guinness World Records doesn't accept attempts like this anymore, because staying awake that long is just too dangerous."
+    },
+    {
+      "scene": "sl_never_q",
+      "chapter": "Could you survive?",
+      "say": "So, back to our question. What if you truly never slept again?"
+    },
+    {
+      "scene": "sl_rats",
+      "say": "Scientists can't test that on people. But in experiments in the nineteen eighties, rats that were kept from sleeping completely died within a few weeks."
+    },
+    {
+      "scene": "sl_rat_body",
+      "say": "Their bodies burned through energy, they lost weight even while eating more, and they couldn't control their body heat."
+    },
+    {
+      "scene": "sl_human_limit",
+      "say": "Nobody knows the exact limit for a human. But every sign tells us that sleep isn't optional. It's as important as food and water."
+    },
+    {
+      "scene": "sl_catch_up",
+      "chapter": "Getting it back",
+      "say": "So what happens if you stop the experiment and finally go to bed?"
+    },
+    {
+      "scene": "sl_deep_sleep",
+      "say": "Your brain goes straight into catch up mode, diving into deep sleep, the kind where your body repairs itself."
+    },
+    {
+      "scene": "sl_cycles",
+      "say": "Every night, your brain moves through cycles of light sleep, deep sleep, and dreaming, about every ninety minutes."
+    },
+    {
+      "scene": "sl_dreams",
+      "say": "Your most vivid dreams happen during R E M sleep, short for rapid eye movement, when your eyes dart around under your eyelids."
+    },
+    {
+      "scene": "sl_rem_rebound",
+      "say": "Then it makes up for lost dreams too. Scientists call this R E M rebound, when dreaming sleep comes back stronger than usual."
+    },
+    {
+      "scene": "sl_not_wasted",
+      "say": "So sleep isn't wasted time at all. It's when your brain cleans up, saves your memories, and charges your body for tomorrow."
+    },
+    {
+      "scene": "sl_nap_tips",
+      "say": "And if you want better sleep, keep the same bedtime every night, and keep screens out of the bedroom. If you're sleepy in the afternoon, a twenty minute nap can help."
+    },
+    {
+      "scene": "sl_recap1",
+      "chapter": "Recap",
+      "say": "So let's recap. One night awake, and you act like you've been drinking. Two days, and you're hungry, sick, and seeing things wrong."
+    },
+    {
+      "scene": "sl_recap2",
+      "say": "Three days, and you're hallucinating. A week, and your mind slips away from reality. Randy made it eleven days."
+    },
+    {
+      "scene": "sl_tonight",
+      "say": "So tonight, when you feel like scrolling for just five more minutes, remember what your brain is waiting to do."
+    },
+    {
+      "scene": "sl_end_q",
+      "say": "Now, here's my question for you. What's the longest you've ever stayed awake, and what was the weirdest thing that happened? Tell me in the comments."
+    },
+    {
+      "scene": "sl_end_sub",
+      "say": "And subscribe to MR Y for another wild What If next time. Now go get some sleep. Good night!"
+    }
+  ]
+}
