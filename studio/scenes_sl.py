@@ -94,7 +94,8 @@ def sl_hook_q(ctx, u, t, line):
     night_bg(ctx, t)
     icons = [("bed", 0.0), ("dreams", 0.15), ("nap", 0.3)]
     for i, (word, _) in enumerate(icons):
-        k = seg(u, cue(line, word, 0.05 + i * 0.1), cue(line, word, 0.05 + i * 0.1) + 0.05)
+        kc = seg(u, cue(line, word, 0.05 + i * 0.1), cue(line, word, 0.05 + i * 0.1) + 0.05)
+        k = 0.45 + 0.55 * kc
         x = 330 + i * 300
         if i == 0:
             bed(ctx, x, 330, 110, k)
@@ -106,7 +107,7 @@ def sl_hook_q(ctx, u, t, line):
             glow(ctx, VIOLET, 3, k)
         else:
             zzz(ctx, x - 20, 330, t, VIOLET, k)
-        line_glow(ctx, [(x - 110, 220), (x + 110, 400)], PINK, 6, k)
+        line_glow(ctx, [(x - 110, 220), (x + 110, 400)], PINK, 6, kc)
     kt = cue(line, "time", 0.55)
     if u > kt:
         k = seg(u, kt, kt + 0.08)
@@ -901,6 +902,10 @@ def sl_hallucinate(ctx, u, t, line):
 def sl_see_things(ctx, u, t, line):
     """Dark hallway: a shadow figure that isn't there, floating speech bubbles saying nothing, neon bugs on an arm."""
     night_bg(ctx, t, top=(0.06, 0.02, 0.1), grid=False)
+    line_glow(ctx, [(160, 880), (560, 560), (1360, 560), (1760, 880)], VIOLET, 3, 0.7, False)
+    line_glow(ctx, [(560, 560), (560, 140)], VIOLET, 3, 0.7, False)
+    line_glow(ctx, [(1360, 560), (1360, 140)], VIOLET, 3, 0.7, False)
+    rect_glow(ctx, 860, 300, 200, 260, VIOLET, 8, 0.6)
     ks = cue(line, "seeing", 0.15)
     k1 = seg(u, ks, ks + 0.08)
     fl = 0.5 + 0.5 * math.sin(t * 5)
@@ -1108,7 +1113,7 @@ def sl_day4(ctx, u, t, line):
     """Four, five, six, seven: neon day tiles slam down like dominoes; a warning triangle flashes."""
     night_bg(ctx, t)
     for i in range(4):
-        k = seg(u, 0.05 + i * 0.08, 0.12 + i * 0.08)
+        k = seg(u, i * 0.07, 0.06 + i * 0.07) if i else 1.0
         x = 420 + i * 360
         ctx.save()
         ctx.translate(x, 500)
@@ -1442,8 +1447,7 @@ def sl_randy_sleep(ctx, u, t, line):
 def sl_randy_won(ctx, u, t, line):
     """A first-place trophy glows; then a ghostly 'years later' timeline bends to an older Randy with a warning hand."""
     night_bg(ctx, t)
-    kf = cue(line, "first", 0.25)
-    k = pop(u, kf)
+    k = pop(u, 0.0, 0.06)
     ctx.save()
     ctx.translate(560, 470)
     ctx.scale(k, k)
@@ -1745,6 +1749,7 @@ def sl_nap_tips(ctx, u, t, line):
 def sl_recap1(ctx, u, t, line):
     """Timeline strip: 1 NIGHT (cocktail glass icon) -> 2 DAYS (pizza, virus, wobbly eye) slides in under the words."""
     night_bg(ctx, t)
+    neon_text(ctx, "RECAP", 960, 230, 110, LIME, pop(u, 0.0, 0.06))
     line_glow(ctx, [(160, 520), (1760, 520)], VIOLET, 4, 0.8)
     k1 = seg(u, cue(line, "night", 0.2), cue(line, "night", 0.2) + 0.06)
     k2 = seg(u, cue(line, "two", 0.55), cue(line, "two", 0.55) + 0.06)

@@ -24,7 +24,7 @@ def font(ctx, size, bold=True):
     ctx.set_font_size(size)
 
 
-def night_bg(ctx, t, top=(0.10, 0.04, 0.16), bot=(0.04, 0.02, 0.08), seed=1, stars=40, grid=True):
+def night_bg(ctx, t, top=(0.13, 0.06, 0.20), bot=(0.08, 0.04, 0.13), seed=1, stars=40, grid=True):
     g = cairo.LinearGradient(0, 0, 0, H)
     g.add_color_stop_rgb(0, *top)
     g.add_color_stop_rgb(1, *bot)

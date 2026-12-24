@@ -75,6 +75,15 @@ for i, ln in enumerate(lines):
     diff = np.abs(fr[0].astype(np.int16) - bg.astype(np.int16)).max(axis=2)
     if (diff > 25).mean() < 0.004:
         P.append(f"line {i} ({ln['scene']}): starts blank (only background at 15%)")
+    f0 = R.frame_at(ln["_start"] + ln["_d"] * 0.04, lines, field, 0.25, cap).astype(np.int16)
+    surf.flush()
+    if (np.abs(f0 - bg.astype(np.int16)).max(axis=2) > 25).mean() < 0.004:
+        P.append(f"line {i} ({ln['scene']}): nearly empty in its first moment (4%) - show something from the start")
+    for fr_ in fr:
+        lum = (0.2126 * fr_[..., 0] + 0.7152 * fr_[..., 1] + 0.0722 * fr_[..., 2]) / 255
+        if (lum < 0.05).mean() > 0.95:
+            P.append(f"line {i} ({ln['scene']}): frame too dark (would count as a black frame) - brighten the background")
+            break
     thumbs.append(fr)
 per = 8
 for s in range(0, len(thumbs), per):
