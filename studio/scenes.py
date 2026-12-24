@@ -192,3 +192,4 @@ def cue(line, word, default=0.5):
 
 
 from . import scenes_bh  # noqa: E402,F401  (video 001 scenes)
+from . import scenes_es  # noqa: E402,F401  (video 002 scenes)

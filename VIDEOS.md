@@ -4,3 +4,4 @@
 |---|-------|----------|----------|--------|---------|
 | 000 | Demo: What If You Fell Into a Black Hole? (54 s test) | space | - | demo only, not for upload | [000-demo-black-hole](https://github.com/yasir-ali369/Mr-Y/releases/tag/000-demo-black-hole) |
 | 001 | What If You Fell Into a Black Hole? | space | What If… Space | done 2026-12-24 (5:44), ready to upload | [001-fall-into-black-hole](https://github.com/yasir-ali369/Mr-Y/releases/tag/001-fall-into-black-hole) |
+| 002 | What If Earth Stopped Spinning? | earth | What If… Earth | rendering 2026-12-24 | [002-earth-stopped-spinning](https://github.com/yasir-ali369/Mr-Y/releases/tag/002-earth-stopped-spinning) |
