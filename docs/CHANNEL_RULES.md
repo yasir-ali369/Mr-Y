@@ -20,6 +20,7 @@
 - Approval first: never start a new video or a re-render without the owner's ok; tell him the time first.
   Exception: mistakes found in our own post-render QA are fixed and re-rendered right away.
 - Research every fact on the web; sources in video.json; if sources disagree, say so in the video.
+- **No sources in the YouTube description** of any video (owner rule 2026-12-24). Sources stay only in video.json for our record.
   Health topics: only proven facts, no fake "doctor/expert" AI persona.
 - Hook in the first 20-30 s = big curious questions, fast visual changes, no greeting. Open on the main subject.
 - Engaging narration: short punchy sentences, mini-cliffhangers, end with a question for the comments.

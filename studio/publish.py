@@ -49,8 +49,7 @@ def write_extras(vdir, video, lines, total, field):
     titles = yt.get("titles", [video["title"]])
     desc = yt.get("description", "").strip()
     desc += "\n\nChapters:\n" + "\n".join(f"{ts(t)} {c}" for t, c in chaps)
-    if video.get("sources"):
-        desc += "\n\nSources:\n" + "\n".join(f"- {s}" for s in video["sources"])
+    # owner rule 2026-12-24: NO sources in the YouTube description (sources stay only in video.json)
     desc += "\n\n" + " ".join(yt.get("hashtags", []))
     md = ["# YouTube upload — " + video["title"], "", "## Titles (pick one)"]
     for t in titles:
