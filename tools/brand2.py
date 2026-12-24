@@ -77,7 +77,7 @@ def cracks_layer(N, sc, ox, oy, seed):
         paths.append((pts, 1.0))
     groove = cairo.ImageSurface(cairo.FORMAT_A8, N[0], N[1])
     light = cairo.ImageSurface(cairo.FORMAT_A8, N[0], N[1])
-    for surf, w in ((groove, 9), (light, 3.2)):
+    for surf, w in ((groove, 6.5), (light, 2.2)):
         c = cairo.Context(surf)
         c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -93,7 +93,7 @@ def cracks_layer(N, sc, ox, oy, seed):
     return g, l
 
 
-def render_y(N, sc, ox, oy, seed=5, ring=True):
+def render_y(N, sc, ox, oy, seed=5, ring=True, soft=False):
     """Returns (rgb over black, alpha, beams_layer)."""
     W_, H_ = N
     M = mask_of(Y_PTS, N, sc, ox, oy)
@@ -109,11 +109,11 @@ def render_y(N, sc, ox, oy, seed=5, ring=True):
         alpha = np.maximum(alpha, m)
     # side edge highlight (rim where the side meets the background)
     # --- front face bevel from a height map
-    dist = cv2.distanceTransform((M > 0.5).astype(np.uint8), cv2.DIST_L2, 5)
+    dist = cv2.distanceTransform((M > 0.5).astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
     bevel = 26 * sc
     h = np.clip(dist / bevel, 0, 1)
     h = np.sin(h * math.pi / 2)
-    h = cv2.GaussianBlur(h, (0, 0), 2.4)
+    h = cv2.GaussianBlur(h, (0, 0), 1.6 * max(1.0, sc))
     gy, gx = np.gradient(h * bevel * 1.4)
     nrm = np.dstack([-gx, -gy, np.ones_like(h)])
     nrm /= np.linalg.norm(nrm, axis=2, keepdims=True)
@@ -150,8 +150,12 @@ def render_y(N, sc, ox, oy, seed=5, ring=True):
         x2, y2 = cx + 900 * sc * math.cos(ang), cy + 900 * sc * math.sin(ang)
         cv2.line(streak, (int(cx), int(cy)), (int(x2), int(y2)), float(rnd.uniform(0.3, 1.0)), int(rnd.uniform(4, 16) * sc), cv2.LINE_AA)
     streak = cv2.GaussianBlur(streak, (0, 0), 5 * sc)
-    src = rim * (0.35 + 0.9 * streak) + cv2.GaussianBlur(l, (0, 0), 2) * 1.6
-    beams = cv2.GaussianBlur(zoom_blur(src, cx, cy, 64, 1.25), (0, 0), 2.5) * 1.9
+    if soft:                                              # owner: only a little light, evenly from the whole Y
+        src = rim * 0.9 + cv2.GaussianBlur(l, (0, 0), 2 * sc) * 0.5
+        beams = cv2.GaussianBlur(zoom_blur(src, cx, cy, 48, 0.22), (0, 0), 3 * sc) * 0.55
+    else:
+        src = rim * (0.35 + 0.9 * streak) + cv2.GaussianBlur(l, (0, 0), 2) * 1.6
+        beams = cv2.GaussianBlur(zoom_blur(src, cx, cy, 64, 1.25), (0, 0), 2.5) * 1.9
     beams_rgb = beams[..., None] * (0.6 * CYAN + 0.4 * WHITE)
     return img, alpha, beams_rgb, (cx, cy)
 
@@ -174,30 +178,38 @@ def ring_layers(N, cx, cy, rx, ry, rot, width):
     return out
 
 
-def logo(N=2000):
-    S = (N, N)
-    sc = N / 1000 * 0.78
-    ox, oy = N / 2 - 500 * sc, N / 2 - 520 * sc
-    y, a, beams, (cx, cy) = render_y(S, sc, ox, oy)
-    img = np.zeros((N, N, 3), np.float32)
-    yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
-    r = np.hypot(xx - N / 2, (yy - N * 0.52) * 1.15) / N
-    img += np.clip(0.30 - r * 0.6, 0, 1)[..., None] * np.array([0.03, 0.16, 0.42], np.float32)   # soft aura
-    back, front = ring_layers(S, N / 2, N * 0.53, N * 0.44, N * 0.12, -0.32, N * 0.012)
-    img = add_glow(img, back[..., None] * GREEN * 0.75, ((0, 1.0), (6, 0.8), (24, 0.5)))
-    img = img + beams * 0.9
-    # outer blue halo hugging the letter
-    halo = cv2.GaussianBlur(a, (0, 0), N / 70)
-    img += halo[..., None] * np.array([0.05, 0.30, 0.95], np.float32) * 0.55
+def logo(N=2000, SS=2):
+    """rendered at SS x size and scaled down (clean edges, no banding)"""
+    R = N * SS
+    S = (R, R)
+    sc = R / 1000 * 0.78
+    ox, oy = R / 2 - 500 * sc, R / 2 - 520 * sc
+    y, a, beams, (cx, cy) = render_y(S, sc, ox, oy, soft=True)
+    img = np.zeros((R, R, 3), np.float32)
+    yy, xx = np.mgrid[0:R, 0:R].astype(np.float32)
+    r = np.hypot(xx - R / 2, (yy - R * 0.52) * 1.1) / R
+    img += np.clip(0.26 - r * 0.55, 0, 1)[..., None] * np.array([0.02, 0.10, 0.30], np.float32)   # faint aura
+    back, front = ring_layers(S, R / 2, R * 0.53, R * 0.43, R * 0.11, -0.30, R * 0.0075)
+    img = add_glow(img, back[..., None] * GREEN * 0.6, ((0, 1.0), (5 * SS, 0.6), (18 * SS, 0.35)))
+    img = img + beams
+    # even, soft outer glow all around the letter (same strength on every side)
+    halo1 = cv2.GaussianBlur(a, (0, 0), R / 140)
+    halo2 = cv2.GaussianBlur(a, (0, 0), R / 45)
+    img += (halo1 * 0.45 + halo2 * 0.30)[..., None] * np.array([0.10, 0.45, 1.0], np.float32)
+    # thin bright rim light on the silhouette
+    rim = np.clip(cv2.GaussianBlur(a, (0, 0), 1.5 * SS) - a * 0.98, 0, 1) * 2.2
+    img += rim[..., None] * np.array([0.6, 0.9, 1.0], np.float32)
     img = img * (1 - a[..., None]) + y * a[..., None]
-    img = add_glow(img, front[..., None] * GREEN * 0.95, ((0, 1.0), (6, 0.9), (24, 0.55)))
-    # a glowing particle riding the ring + a few sparks
-    px, py = N / 2 + N * 0.44 * math.cos(0.55) * math.cos(-0.32) - N * 0.12 * math.sin(0.55) * math.sin(-0.32), \
-        N * 0.53 + N * 0.44 * math.cos(0.55) * math.sin(-0.32) + N * 0.12 * math.sin(0.55) * math.cos(-0.32)
-    dot = np.zeros((N, N), np.float32)
-    cv2.circle(dot, (int(px), int(py)), int(N * 0.009), 1.0, -1, cv2.LINE_AA)
-    img = add_glow(img, dot[..., None] * (0.5 * WHITE + 0.5 * GREEN), ((0, 1.2), (8, 1.0), (30, 0.7)))
-    out = (np.clip(img, 0, 1) * 255).astype(np.uint8)
+    img = add_glow(img, front[..., None] * GREEN * 0.85, ((0, 1.0), (5 * SS, 0.7), (18 * SS, 0.4)))
+    ang = 0.55
+    px = R / 2 + R * 0.43 * math.cos(ang) * math.cos(-0.30) - R * 0.11 * math.sin(ang) * math.sin(-0.30)
+    py = R * 0.53 + R * 0.43 * math.cos(ang) * math.sin(-0.30) + R * 0.11 * math.sin(ang) * math.cos(-0.30)
+    dot = np.zeros((R, R), np.float32)
+    cv2.circle(dot, (int(px), int(py)), int(R * 0.007), 1.0, -1, cv2.LINE_AA)
+    img = add_glow(img, dot[..., None] * (0.6 * WHITE + 0.4 * GREEN), ((0, 1.2), (6 * SS, 0.8), (22 * SS, 0.5)))
+    img = img / (1 + 0.15 * img)                          # gentle tone-map: no blown-out whites
+    out = (np.clip(img * 1.12, 0, 1) * 255).astype(np.uint8)
+    out = cv2.resize(out, (N, N), interpolation=cv2.INTER_AREA)
     cv2.imwrite(str(OUT / f"logo_{N}.png"), out[:, :, ::-1])
     cv2.imwrite(str(OUT / "logo_800.png"), cv2.resize(out, (800, 800), interpolation=cv2.INTER_AREA)[:, :, ::-1])
 
@@ -298,7 +310,7 @@ def banner():
     N = (BW, BH)
     sc = 0.52
     ox, oy = BW / 2 - 500 * sc, 720 - 505 * sc
-    y, a, beams, (cx, cy) = render_y(N, sc, ox, oy, seed=4)
+    y, a, beams, (cx, cy) = render_y(N, sc, ox, oy, seed=4, soft=True)
     back, front = ring_layers(N, BW / 2, 735, 470, 115, -0.28, 13)
     img = add_glow(img, back[..., None] * GREEN * 0.75, ((0, 1.0), (5, 0.8), (18, 0.5)))
     # energy particles streaming out of the logo towards every icon (the "points coming out")
@@ -315,9 +327,8 @@ def banner():
                 continue
             cv2.circle(pts, (int(bx), int(by)), int(1 + 3 * (1 - k)), float(0.35 + 0.65 * (1 - k)), -1, cv2.LINE_AA)
     img = add_glow(img, pts[..., None] * (0.6 * CYAN + 0.4 * WHITE), ((0, 1.0), (3, 0.8), (10, 0.5)))
-    img = img + beams * 1.1
-    halo = cv2.GaussianBlur(a, (0, 0), 30)
-    img += halo[..., None] * np.array([0.05, 0.3, 0.95], np.float32) * 0.6
+    img = img + beams
+    img += (cv2.GaussianBlur(a, (0, 0), 10) * 0.45 + cv2.GaussianBlur(a, (0, 0), 32) * 0.3)[..., None] * np.array([0.10, 0.45, 1.0], np.float32)
     img = img * (1 - a[..., None]) + y * a[..., None]
     img = add_glow(img, front[..., None] * GREEN * 0.95, ((0, 1.0), (5, 0.9), (18, 0.55)))
     # one short line under the logo (no channel name, as the owner asked)
