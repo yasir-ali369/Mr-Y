@@ -966,7 +966,7 @@ def _diver(ctx, x, y, tx, ty, s, stretch):
     rg.add_color_stop_rgba(0, 1, 0.6, 0.25, 0.35); rg.add_color_stop_rgba(1, 1, 0.5, 0.2, 0)
     ctx.set_source(rg); ctx.arc(x, y, s * 3.2, 0, 2 * math.pi); ctx.fill()
     astronaut(ctx, x, y, s, 0.0, rot=ang + math.pi / 2, stretch=stretch, squeeze=0.78,
-              tint=(1.0, 0.93, 0.88), back=True)
+              tint=(1.0, 0.95, 0.9), round_head=True)
 
 
 @scene

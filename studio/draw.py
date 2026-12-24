@@ -177,7 +177,7 @@ def dashed_circle(ctx, cx, cy, r, col=CYAN, alpha=1.0, t=0.0, w=4):
 
 # ---------------------------------------------------------------- astronaut puppet
 def astronaut(ctx, x, y, s, t, rot=0.0, stretch=1.0, squeeze=1.0, tint=(1, 1, 1), alpha=1.0,
-              wave=0.0, kick=1.0, visor=AMBER, back=False):
+              wave=0.0, kick=1.0, visor=AMBER, back=False, round_head=False):
     """The MR Y explorer: chubby suit, round helmet, amber visor. (x,y) = body centre, s = size (~ body height/2).
     stretch/squeeze deform him (spaghettification); tint reddens him (redshift); wave = arm wave 0..1."""
     ctx.save()
@@ -254,6 +254,11 @@ def astronaut(ctx, x, y, s, t, rot=0.0, stretch=1.0, squeeze=1.0, tint=(1, 1, 1)
     ctx.move_to(0, s * 0.18); ctx.line_to(0, s * 0.27)
     ctx.stroke()
     # helmet
+    if round_head:                                     # stretched body, but the helmet + visor stay round
+        ctx.save()
+        ctx.translate(0, -s * 0.62)
+        ctx.scale(1.1 / squeeze, 1.1 / stretch)
+        ctx.translate(0, s * 0.62 - s * 0.18)
     def helmet():
         ctx.arc(0, -s * 0.78, s * 0.48, 0, 2 * math.pi)
     fill_shaded(helmet)
@@ -275,6 +280,8 @@ def astronaut(ctx, x, y, s, t, rot=0.0, stretch=1.0, squeeze=1.0, tint=(1, 1, 1)
     ctx.arc(0, 0, s * 0.09, 0, 2 * math.pi)
     ctx.restore()
     ctx.fill()
+    if round_head:
+        ctx.restore()
     ctx.pop_group_to_source()
     ctx.paint_with_alpha(alpha)
     ctx.restore()
