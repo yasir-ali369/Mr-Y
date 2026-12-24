@@ -1,0 +1,211 @@
+1
+00:00:00,600 --> 00:00:05,184
+Imagine floating in deep space. And right in front of you is a black hole.
+
+2
+00:00:05,634 --> 00:00:07,818
+What would you see as you drifted closer?
+
+3
+00:00:08,268 --> 00:00:11,964
+Would time still feel normal? And could anything of you survive the fall?
+
+4
+00:00:12,414 --> 00:00:17,646
+Today we're taking that trip, step by step, and finding out what science really says.
+
+5
+00:00:18,096 --> 00:00:25,104
+So first, what is a black hole? It usually starts with a giant star, at least twenty times heavier than our Sun.
+
+6
+00:00:25,554 --> 00:00:29,922
+When a star like that runs out of fuel, its core collapses under its own weight.
+
+7
+00:00:30,372 --> 00:00:37,836
+All that mass gets squeezed into a tiny space. Its gravity becomes so strong that nothing can escape. Not even light.
+
+8
+00:00:38,286 --> 00:00:43,734
+To turn our Sun into a black hole, you'd have to crush it into a ball less than four miles across.
+
+9
+00:00:44,184 --> 00:00:51,144
+Black holes come in different sizes. Some are tens of times heavier than the Sun. Others are billions of times heavier.
+
+10
+00:00:51,594 --> 00:00:58,458
+And here's a surprise. If the Sun became a black hole with the same mass, Earth would keep orbiting just like before.
+
+11
+00:00:58,908 --> 00:01:04,164
+So black holes aren't cosmic vacuum cleaners. They only grab things that get too close.
+
+12
+00:01:04,614 --> 00:01:10,806
+So let's get close. You put on your space suit, and you leave your friend safely behind in the spaceship.
+
+13
+00:01:11,256 --> 00:01:17,208
+As you drift closer, you see a glowing ring spinning around a dark center. This is the accretion disk.
+
+14
+00:01:17,658 --> 00:01:23,850
+That's just a fancy name for a ring of gas and dust, heated to extreme temperatures as it swirls around.
+
+15
+00:01:24,300 --> 00:01:30,012
+But something looks wrong. You can see the back of the disk too, curving over the top and under the bottom.
+
+16
+00:01:30,462 --> 00:01:36,798
+That's because the black hole's gravity bends light like a giant lens, so light from behind gets bent toward your eyes.
+
+17
+00:01:37,248 --> 00:01:44,472
+Very close in, some light even circles the black hole before escaping, making a thin glowing ring called a photon ring.
+
+18
+00:01:44,922 --> 00:01:52,842
+And as you fall faster and faster, the light ahead of you looks brighter and whiter, like a race car sounding higher as it rushes toward you.
+
+19
+00:01:53,292 --> 00:01:57,612
+Now you reach the most famous part of a black hole. The event horizon.
+
+20
+00:01:58,062 --> 00:02:05,382
+Think of it like the edge of a waterfall. Before the edge, a strong boat can still turn back. After it, nothing can.
+
+21
+00:02:05,832 --> 00:02:12,216
+For a giant black hole like the one at the center of our galaxy, this edge is about sixteen million miles across.
+
+22
+00:02:12,666 --> 00:02:17,730
+And here's the strange part. When you cross it, you might not feel anything special at all.
+
+23
+00:02:18,180 --> 00:02:23,796
+But from that moment on, even if you fired your rocket at full power, you could never get back out.
+
+24
+00:02:24,246 --> 00:02:29,550
+To escape, you'd have to travel faster than light. And nothing in the universe can do that.
+
+25
+00:02:30,000 --> 00:02:33,984
+Now let's switch to your friend, still watching from the spaceship far away.
+
+26
+00:02:34,434 --> 00:02:38,802
+To your friend, your watch seems to tick slower and slower as you get near the edge.
+
+27
+00:02:39,252 --> 00:02:45,828
+Scientists call this time dilation. Strong gravity really does slow down time, compared to someone far away.
+
+28
+00:02:46,278 --> 00:02:52,686
+Your friend also sees you turn redder and dimmer, because your light gets stretched as it climbs away from the black hole.
+
+29
+00:02:53,136 --> 00:02:59,088
+In the end, you seem to freeze at the edge and slowly fade away. Your friend never actually sees you fall in.
+
+30
+00:02:59,538 --> 00:03:04,650
+But for you, nothing slows down. Your watch ticks normally, and you just keep falling.
+
+31
+00:03:05,100 --> 00:03:12,156
+So who's right? Both of you. That's Einstein's theory of relativity. How fast time passes depends on where you are.
+
+32
+00:03:12,606 --> 00:03:15,126
+And now comes the part that could really hurt.
+
+33
+00:03:15,576 --> 00:03:21,768
+If you fall feet first, gravity pulls on your feet much harder than on your head, because your feet are closer.
+
+34
+00:03:22,218 --> 00:03:29,058
+That difference in pull is called a tidal force. It's the same kind of force the Moon uses to make ocean tides on Earth.
+
+35
+00:03:29,508 --> 00:03:34,692
+But near a black hole, it becomes extreme. Your body gets stretched longer and thinner.
+
+36
+00:03:35,142 --> 00:03:42,078
+Scientists really call this spaghettification. Stephen Hawking described it in his famous book, A Brief History of Time.
+
+37
+00:03:42,528 --> 00:03:49,752
+Here's the twist. Smaller black holes, around ten to thirty times the mass of the Sun, are actually the most dangerous.
+
+38
+00:03:50,202 --> 00:03:55,482
+Their pull changes so sharply that you'd be ripped apart before you even reached the event horizon.
+
+39
+00:03:55,932 --> 00:04:03,276
+But a supermassive black hole, millions of times heavier than the Sun, is so huge that you could cross the edge in one piece.
+
+40
+00:04:03,726 --> 00:04:10,326
+In a NASA computer simulation of a black hole like the one in our galaxy, a falling camera crossed the edge safely.
+
+41
+00:04:10,776 --> 00:04:16,176
+But after crossing, it had only about thirteen seconds before spaghettification destroyed it.
+
+42
+00:04:16,626 --> 00:04:22,890
+So if you ever get the choice, the NASA scientist behind it has simple advice. Pick the supermassive one.
+
+43
+00:04:23,340 --> 00:04:30,132
+So what's inside? Once you're past the horizon, every possible path leads in one direction. Toward the center.
+
+44
+00:04:30,582 --> 00:04:38,310
+At the very center, scientists expect a point called the singularity, where everything is crushed into an incredibly tiny space.
+
+45
+00:04:38,760 --> 00:04:44,016
+Here our best theories stop working. Honestly, nobody knows exactly what happens there yet.
+
+46
+00:04:44,466 --> 00:04:52,218
+The giant black hole at the center of our Milky Way is called Sagittarius A star. It's about four million times heavier than the Sun.
+
+47
+00:04:52,668 --> 00:05:00,132
+It's about twenty seven thousand light years away. One light year is how far light travels in a year. That's about six trillion miles.
+
+48
+00:05:00,582 --> 00:05:07,878
+In twenty twenty two, scientists released the first ever image of it, using radio telescopes all around the world working together.
+
+49
+00:05:08,328 --> 00:05:16,968
+The closest black hole we know of is called Gaia B H one. It's about ten times heavier than the Sun, and around fifteen hundred sixty light years away.
+
+50
+00:05:17,418 --> 00:05:22,914
+That's incredibly far. So no, a black hole is not coming for Earth anytime soon.
+
+51
+00:05:23,364 --> 00:05:31,212
+So if you fell into a black hole, you'd see a glowing bent sky. Your friend would see you freeze. And you might end up as cosmic spaghetti.
+
+52
+00:05:31,662 --> 00:05:37,638
+Now here's my question for you. Would you choose the giant black hole or the small one? Tell me in the comments.
+
+53
+00:05:38,088 --> 00:05:43,296
+And if you love these What If journeys, subscribe to MR Y. See you on the next adventure.
