@@ -1,0 +1,6 @@
+cairocffi
+numpy
+pillow
+edge-tts
+kokoro>=0.9
+soundfile

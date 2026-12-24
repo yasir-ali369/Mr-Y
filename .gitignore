@@ -1,0 +1,4 @@
+__pycache__/
+videos/*/out/
+videos/*/voice/
+samples/

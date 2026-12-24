@@ -1,0 +1,37 @@
+name: Render video
+on:
+  push:
+    branches: [main]
+    paths: ["videos/*/video.json"]
+  workflow_dispatch:
+    inputs:
+      video: {description: "video folder, e.g. videos/000-demo-black-hole", required: true}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng libcairo2 fonts-dejavu
+      - run: mkdir -p ~/.fonts && cp assets/fonts/*.ttf ~/.fonts/ && fc-cache -f
+      - run: pip install -r requirements.txt
+      - name: Pick the video(s)
+        id: pick
+        run: |
+          if [ -n "${{ github.event.inputs.video }}" ]; then echo "list=${{ github.event.inputs.video }}" >> $GITHUB_OUTPUT;
+          else echo "list=$(git diff --name-only HEAD~1 HEAD -- 'videos/*/video.json' | xargs -r -n1 dirname | tr '\n' ' ')" >> $GITHUB_OUTPUT; fi
+      - name: Voice + render + publish
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for v in ${{ steps.pick.outputs.list }}; do
+            python tools/tts.py "$v"
+            python -m studio.render "$v"
+            slug=$(basename "$v")
+            gh release delete "$slug" -y --cleanup-tag || true
+            gh release create "$slug" "$v/out/$slug.mp4" --title "$slug" --notes "Rendered video"
+          done

@@ -1,0 +1,20 @@
+{
+  "title": "What If You Fell Into a Black Hole?",
+  "category": "space",
+  "voice": "TBD (owner picks from samples)",
+  "sources": [
+    "https://science.nasa.gov/universe/black-holes/",
+    "https://science.nasa.gov/universe/black-holes/anatomy/",
+    "https://www.nasa.gov/universe/nasa-visualization-probes-the-doubly-warped-world-of-binary-black-holes/",
+    "Stephen Hawking, A Brief History of Time (1988) - the word 'spaghettification'"
+  ],
+  "lines": [
+    {"scene": "bh_hook", "say": "What if you fell into a black hole? What would you see, and would anything of you survive?"},
+    {"scene": "bh_horizon", "say": "First, you would cross the event horizon. This is the point of no return. Past this line, not even light can escape."},
+    {"scene": "bh_slow_clock", "say": "Now here is the strange part. To a friend watching from far away, your clock would seem to slow down. You would look redder and dimmer, until you seem to freeze."},
+    {"scene": "bh_tidal", "say": "But you would feel something very different. Gravity pulls much harder on your feet than on your head."},
+    {"scene": "bh_spaghetti", "say": "So your body gets stretched, longer and thinner, like a noodle. Scientists really call this spaghettification."},
+    {"scene": "bh_compare", "say": "For a small black hole, this happens before you even reach the horizon. But a supermassive black hole is so big, you could cross it in one piece."},
+    {"scene": "bh_outro", "say": "So, would you take the trip? Tell me in the comments, and subscribe for more what ifs with MR Y."}
+  ]
+}

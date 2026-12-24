@@ -1,0 +1,214 @@
+"""MR Y renderer: video.json -> timeline (one scene per narration line) -> cairo frames -> mp4 with voice,
+original music, burned word-by-word captions, thumbnail and upload notes.
+
+python -m studio.render videos/000-demo-black-hole            # full render (voice wavs if present)
+STUDIO_PREVIEW=1 python -m studio.render videos/...           # 0.5 scale, quick look
+python -m studio.render videos/... --frames 3,12,30           # just save a few frames (seconds) as PNG
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import cairocffi as cairo
+import numpy as np
+
+from . import draw as D
+from .scenes import SCENES
+
+FPS = 24
+XF = 0.35          # crossfade between lines (s)
+
+
+def wav_len(p):
+    with wave.open(str(p)) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def build_timeline(vdir, video):
+    lines = video["lines"]
+    t = 0.6        # a breath of picture before the first word
+    for i, ln in enumerate(lines):
+        wavp = vdir / "voice" / f"{i:03d}.wav"
+        if wavp.exists():
+            d = wav_len(wavp)
+            ln["_wav"] = str(wavp)
+        else:
+            d = len(ln["say"].split()) / 2.55 + 0.3       # estimate (silent preview)
+        ln["_start"], ln["_voice"] = t, d
+        ln["_d"] = d + ln.get("pause", 0.45)
+        t += ln["_d"]
+    return t + 1.2
+
+
+def caption_chunks(say, start, dur):
+    words = say.split()
+    weights = [len(w) + 2 for w in words]
+    tot = sum(weights)
+    times, acc = [], 0
+    for wgt in weights:
+        times.append(start + dur * acc / tot)
+        acc += wgt
+    chunks, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(i)
+        if len(cur) >= 6 or w.endswith((".", "?", "!", ",")) and len(cur) >= 3:
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    return words, times, chunks
+
+
+def music(total, path, seed=1):
+    """Original ambient space score: slow chord pad + sub rumble + soft shimmer (new seed per video)."""
+    sr = 44100
+    n = int(total * sr)
+    t = np.arange(n) / sr
+    rng = np.random.default_rng(seed)
+    roots = [55.0, 49.0, 41.2, 46.25]                       # A, G, E, F#-ish, moody
+    out = np.zeros(n, dtype=np.float32)
+    seg_len = 8.0
+    for k in range(int(total // seg_len) + 2):
+        f0 = roots[k % len(roots)]
+        a, b = int(k * seg_len * sr), int(min(n, (k + 1) * seg_len * sr + 2 * sr))
+        if a >= n:
+            break
+        tt = t[a:b] - k * seg_len
+        env = np.clip(tt / 2.0, 0, 1) * np.clip((seg_len + 2 - tt) / 2.0, 0, 1)
+        for mult, amp in ((1, 0.22), (1.5, 0.12), (2, 0.1), (3, 0.05), (4.01, 0.03)):
+            out[a:b] += (amp * env * np.sin(2 * np.pi * f0 * mult * tt + rng.uniform(0, 6))).astype(np.float32)
+    out += (0.08 * np.sin(2 * np.pi * 27.5 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.05 * t))).astype(np.float32)
+    sh = rng.standard_normal(n).astype(np.float32)
+    sh = np.convolve(sh, np.ones(40) / 40, mode="same") * 0.02 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.11 * t))
+    out += sh.astype(np.float32)
+    out /= max(1e-6, np.abs(out).max()) / 0.5
+    fade = np.clip(t / 2, 0, 1) * np.clip((total - t) / 2.5, 0, 1)
+    out *= fade.astype(np.float32)
+    data = (out * 32767).astype(np.int16)
+    with wave.open(str(path), "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(data.tobytes())
+
+
+def voice_track(lines, total, path):
+    sr = 44100
+    out = np.zeros(int(total * sr) + sr, dtype=np.float32)
+    have = False
+    for ln in lines:
+        if "_wav" not in ln:
+            continue
+        with wave.open(ln["_wav"]) as w:
+            assert w.getframerate() == sr and w.getnchannels() == 1, "voice wavs must be 44.1k mono"
+            x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32767
+        a = int(ln["_start"] * sr)
+        out[a:a + len(x)] += x[: len(out) - a]
+        have = True
+    if have:
+        with wave.open(str(path), "w") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+            w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes())
+    return have
+
+
+def frame_at(T, lines, field, scale, cap):
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(D.W * scale), int(D.H * scale))
+    ctx = cairo.Context(surf)
+    ctx.scale(scale, scale)
+    D.paint_stars(ctx, field, T)
+    # which line(s)
+    idx = 0
+    for i, ln in enumerate(lines):
+        if T >= ln["_start"] - (0.6 if i == 0 else 0):
+            idx = i
+    def draw_line(i, alpha):
+        ln = lines[i]
+        lt = max(0.0, T - ln["_start"])
+        u = min(1.0, lt / ln["_d"])
+        ctx.push_group()
+        SCENES[ln["scene"]](ctx, u, lt, ln)
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(alpha)
+    nxt = idx + 1
+    if nxt < len(lines) and T > lines[nxt]["_start"] - XF:
+        k = (T - (lines[nxt]["_start"] - XF)) / XF
+        draw_line(idx, 1 - k)
+        # next line drawn at u=0 during the crossfade
+        ln = lines[nxt]
+        ctx.push_group()
+        SCENES[ln["scene"]](ctx, 0.0, 0.0, ln)
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(k)
+    else:
+        draw_line(idx, 1.0)
+    D.watermark(ctx)
+    # captions
+    for words, times, chunks, end in cap:
+        if times[0] - 0.05 <= T <= end:
+            active = max(i for i, tm in enumerate(times) if tm <= T + 0.02) if T >= times[0] else 0
+            ch = next(c for c in chunks if active in c)
+            D.caption(ctx, [words[i] for i in ch], ch.index(active))
+            break
+    surf.flush()
+    a = np.ndarray((surf.get_height(), surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :surf.get_width()]
+    return a[:, :, [2, 1, 0]].copy()      # BGRA -> RGB
+
+
+def main():
+    vdir = Path(sys.argv[1])
+    video = json.loads((vdir / "video.json").read_text(encoding="utf-8"))
+    lines = video["lines"]
+    for ln in lines:
+        assert ln["scene"] in SCENES, f"unknown scene {ln['scene']}"
+    total = build_timeline(vdir, video)
+    cap = [caption_chunks(ln["say"], ln["_start"], ln["_voice"]) + (ln["_start"] + ln["_voice"] + 0.25,)
+           for ln in lines]
+    field = D.make_starfield(seed=sum(map(ord, vdir.name)))
+    preview = os.environ.get("STUDIO_PREVIEW") == "1"
+    scale = 0.5 if preview else 1.0
+    out = vdir / "out"
+    out.mkdir(exist_ok=True)
+    if "--frames" in sys.argv:
+        secs = [float(x) for x in sys.argv[sys.argv.index("--frames") + 1].split(",")]
+        from PIL import Image
+        for s in secs:
+            Image.fromarray(frame_at(s, lines, field, scale, cap)).save(out / f"frame_{s:05.1f}.png")
+        print("frames ->", out)
+        return
+    print(f"{vdir.name}: {len(lines)} lines, {total:.1f}s")
+    mpath, vpath = out / "music.wav", out / "voice.wav"
+    music(total, mpath, seed=sum(map(ord, vdir.name)))
+    has_voice = voice_track(lines, total, vpath)
+    w, h = int(D.W * scale), int(D.H * scale)
+    silent = out / "silent.mp4"
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                          "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
+                          "-preset", "veryfast" if preview else "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                          str(silent)], stdin=subprocess.PIPE)
+    nfr = int(total * FPS)
+    for f in range(nfr):
+        p.stdin.write(frame_at(f / FPS, lines, field, scale, cap).tobytes())
+        if f % (FPS * 10) == 0:
+            print(f"  {f / FPS:5.1f}s / {total:.1f}s", flush=True)
+    p.stdin.close()
+    p.wait()
+    final = out / f"{vdir.name}.mp4"
+    if has_voice:
+        flt = ("[1:a]volume=0.32[m];[2:a]asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.04:ratio=3:release=400[md];"
+               "[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]")
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(mpath), "-i", str(vpath),
+               "-filter_complex", flt, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+               str(final)]
+    else:
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(mpath), "-map", "0:v", "-map", "1:a",
+               "-af", "volume=0.5", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final)]
+    subprocess.run(cmd, check=True)
+    silent.unlink()
+    print("done ->", final, "(voice)" if has_voice else "(no voice: preview)")
+
+
+if __name__ == "__main__":
+    main()
