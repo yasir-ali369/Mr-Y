@@ -1,0 +1,366 @@
+{
+  "title": "What If the Moon Disappeared?",
+  "category": "space",
+  "theme": "earth",
+  "music": "mystery",
+  "voice": "edge:en-US-AndrewNeural",
+  "speed": 1.0,
+  "sources": [
+    "Live Science - What would happen if the moon disappeared tomorrow (tides, tilt is a billion-year problem, no total solar eclipses): https://www.livescience.com/55477-what-if-the-moon-disappeared.html",
+    "Astronomy.com - Moon holds Earth's 23.5-degree tilt steady; tides less than half as big; change would be gradual: https://www.astronomy.com/science/what-if-the-moon-disappeared-tomorrow-2/",
+    "Popular Science (Matt Siegler, NASA JPL) - nights significantly darker; tides about one third of current fluctuation: https://www.popsci.com/what-would-happen-if-moon-suddenly-disappeared/",
+    "The Star / DLR (Martin Knapmeyer) - Sun's tidal influence about half as strong as the Moon's: https://www.thestar.com.my/lifestyle/living/2026/07/24/what-would-happen-if-the-moon-suddenly-disappeared",
+    "ZME Science - weaker tides, slower coastal circulation; crabs, mussels, starfish, snails rely on tides: https://www.zmescience.com/space/what-would-happen-if-the-moon-actually-disappeared",
+    "Royal Museums Greenwich - animals confused, tilt could vary wildly: https://rmg.co.uk/discover/explore/what-would-happen-moon-disappeared",
+    "Laskar, Joutel & Robutel 1993, Nature - without the Moon obliquity chaotic from ~0 to ~85 degrees: https://dx.doi.org/10.1038%2F361615a0",
+    "Lissauer, Barnes & Chambers 2012 (NASA Ames) via Space.com/Phys.org - moonless variations much smaller; with Moon tilt stays ~22-24.5 degrees: https://www.space.com/24517-alien-life-exoplanet-moons-earth.html and https://phys.org/news/2015-01-earth-moon-critical-life.pdf",
+    "Laskar & Robutel 1993 - Mars obliquity chaotic 0-60 degrees: https://www.nature.com/articles/361608a0.pdf",
+    "EarthSky / Space.com - Moon recedes ~3.8 cm (1.5 in) per year, like fingernails; day lengthens ~1 s every 40,000 years; ~239,000 miles: https://earthsky.org/tonight/wayward-moon-receding-from-earth/ and https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why",
+    "UW-Madison (Meyers) via Fox News - 1.4 billion years ago a day lasted just over 18 hours: https://www.foxnews.com/science/the-moon-is-causing-days-on-earth-to-get-longer",
+    "Science in School (CERN) - Moon formed from debris of an impact ~4.5 billion years ago: https://scienceinschool.web.cern.ch/article/2013/moon-2",
+    "Phil Plait, Discover - the Sun is ~400,000 times brighter than the full Moon: https://discovermagazine.com/the-sciences/bafact-math-the-sun-is-400-000-times-brighter-than-the-full-moon",
+    "Cabinet Magazine - full moon luminance ~250 times a clear moonless night: https://cabinetmagazine.org/issues/43/brunner.php",
+    "eLife 2015 (Kaniewska et al.) - over 130 coral species on the Great Barrier Reef spawn on the same night; moonlight an important cue: https://elifesciences.org/articles/09991",
+    "PNAS 2021 (Lin et al.) - moonrise timing / darkness after full moon triggers spawning: https://pmc.ncbi.nlm.nih.gov/articles/PMC8403928",
+    "Nature 2003 (Dacke et al.) - dung beetles navigate by polarized moonlight; filter turned their path: https://www.nature.com/articles/424033a",
+    "Packer et al. 2011, PLoS ONE - lion attacks 2-4x higher in the 10 days after full moon (Tanzania): https://sciencenews.org/?p=7742 and https://doi.org/10.1371/journal.pone.0022285",
+    "NASA - Artemis II flew around the Moon April 2026, farthest humans from Earth: https://www.nasa.gov/podcasts/curious-universe/artemis-ii-circles-moon/",
+    "AP via ABC7 - Moon landing near south pole planned on Artemis IV (2028): https://abc7.com/post/artemis-ii-astronauts-race-set-new-distance-record-earth-behold-moons-far-side/18847214/",
+    "Yahoo/Space.com (Noah Petro, NASA) - few realistic astronomical events could cause the Moon to disappear: https://news.yahoo.com/happen-moon-disappeared-190001530.html",
+    "AIP Inside Science - no eclipses without the Moon: https://www.aip.org/inside-science/what-would-happen-if-there-were-no-moon"
+  ],
+  "thumbnail": {
+    "scene": "thumb_mo",
+    "alts": [
+      "thumb_mo_b"
+    ]
+  },
+  "youtube": {
+    "titles": [
+      "What If the Moon Disappeared? (What Would Really Happen to Earth)",
+      "What Happens If the Moon Vanished Tonight?",
+      "The Moon Disappears... Here's What Happens Next | MR Y"
+    ],
+    "description": "What would happen if the Moon disappeared tonight? Let's go on an adventure: you're lying on your roof, staring at a full Moon... you blink, and it's gone.\n\nIn this animated science journey, MR Y follows what happens second by second, night by night and year by year. Why you wouldn't feel a thing at first, why every night would get darker, and how the tides would shrink to less than half. We meet the coral reefs that spawn by moonlight, the dung beetles that steer by it and the night hunters that love the dark. Then we jump millions of years ahead to see how Earth's tilt could start to wobble without its steadying hand, what that would mean for the seasons, and what scientists still argue about. Plus: eclipses, calendars, Artemis II, and whether the Moon could ever really vanish.\n\nWhat would you miss the most if the Moon disappeared tonight? Tell us in the comments, and subscribe to MR Y for a new What If adventure every week.",
+    "tags": [
+      "what if the moon disappeared",
+      "what if the moon vanished",
+      "no moon",
+      "moon disappeared",
+      "what happens without the moon",
+      "tides",
+      "earth tilt",
+      "axial tilt",
+      "moon facts",
+      "solar eclipse",
+      "artemis ii",
+      "coral spawning",
+      "dung beetle moonlight",
+      "earth science",
+      "space",
+      "what if",
+      "science explained",
+      "MR Y"
+    ],
+    "hashtags": [
+      "#Moon",
+      "#Space",
+      "#Tides",
+      "#WhatIf",
+      "#MRY"
+    ]
+  },
+  "lines": [
+    {
+      "scene": "mo_hook_roof",
+      "chapter": "Intro",
+      "say": "Let's go on an adventure tonight. You climb up onto your roof, lie back, and stare at a big, bright full Moon."
+    },
+    {
+      "scene": "mo_hook_blink",
+      "say": "You blink. And when you open your eyes... it's gone. No Moon. Just an empty black sky."
+    },
+    {
+      "scene": "mo_hook_q",
+      "say": "So what happens next? Do the oceans go crazy? Does Earth start to wobble? And could you even survive on a planet without its Moon?"
+    },
+    {
+      "scene": "mo_hook_promise",
+      "say": "Let's find out, second by second, night by night, and year by year."
+    },
+    {
+      "scene": "mo_meet_size",
+      "chapter": "Meet the Moon",
+      "say": "First, meet the rock we're about to lose. The Moon is about a quarter as wide as Earth, which is huge for a moon."
+    },
+    {
+      "scene": "mo_meet_light",
+      "say": "It floats about two hundred thirty nine thousand miles away. Its light takes only about one and a third seconds to reach your eyes."
+    },
+    {
+      "scene": "mo_meet_born",
+      "say": "And it's been with us almost from the start. Scientists think a Mars sized world smashed into the young Earth about four and a half billion years ago, and the Moon formed from the debris."
+    },
+    {
+      "scene": "mo_meet_mirror",
+      "say": "Here's a fun fact. The Moon makes no light of its own. It's a giant mirror, bouncing sunlight back to us at night."
+    },
+    {
+      "scene": "mo_meet_drift",
+      "say": "It's also slowly drifting away, about one and a half inches every year. That's about as fast as your fingernails grow."
+    },
+    {
+      "scene": "mo_zero_snap",
+      "chapter": "Second zero",
+      "say": "Now, let's make it vanish. No explosion, no crash. Just poof, gone, in an instant."
+    },
+    {
+      "scene": "mo_zero_delay",
+      "say": "Here's the strange part. For about one more second, you'd still see it, because its last light is still flying toward you."
+    },
+    {
+      "scene": "mo_zero_gone",
+      "say": "Then the sky goes dark. No crash, no shaking, no sound. Earth doesn't even feel a bump."
+    },
+    {
+      "scene": "mo_zero_why",
+      "say": "Why? Because the Moon's pull on the ground under your feet is tiny compared to Earth's own gravity. You'd never feel it let go."
+    },
+    {
+      "scene": "mo_zero_orbit",
+      "say": "Earth would keep circling the Sun just like before. The only change would be a tiny monthly wiggle in our path, caused by the Moon, quietly smoothing out."
+    },
+    {
+      "scene": "mo_zero_phones",
+      "say": "But within minutes, your phone would explode with messages. Millions of people would be pointing at the same empty spot in the sky."
+    },
+    {
+      "scene": "mo_night_dark",
+      "chapter": "The first night",
+      "say": "Your first night without the Moon would be darker than you might expect, especially far away from city lights."
+    },
+    {
+      "scene": "mo_night_lux",
+      "say": "A full Moon makes the night about two hundred fifty times brighter than a clear night with no Moon. Now, every night is a dark night, forever."
+    },
+    {
+      "scene": "mo_night_stars",
+      "say": "There's a bright side, though. With no Moon glare, the stars would look sharper than ever. Astronomers might actually cheer."
+    },
+    {
+      "scene": "mo_night_sun",
+      "say": "And don't worry about the heat. The Sun is roughly four hundred thousand times brighter than the full Moon, so our temperatures stay the same."
+    },
+    {
+      "scene": "mo_night_lions",
+      "say": "But for some animals, darkness changes everything. In Tanzania, lion attacks on people were two to four times more common in the dark evenings after a full Moon."
+    },
+    {
+      "scene": "mo_night_predators",
+      "say": "Without any moonlight at all, the hunters that love the dark get an advantage every single night."
+    },
+    {
+      "scene": "mo_tide_bulge",
+      "chapter": "The tides",
+      "say": "Now, the biggest change: the oceans. The Moon's gravity pulls on Earth's water and makes two bulges, one facing the Moon and one on the far side."
+    },
+    {
+      "scene": "mo_tide_spin",
+      "say": "As Earth spins through those bulges, beaches get a high tide and a low tide, about twice a day."
+    },
+    {
+      "scene": "mo_tide_sun",
+      "say": "The Sun pulls on the oceans too, but its effect is only about half as strong as the Moon's."
+    },
+    {
+      "scene": "mo_tide_shrink",
+      "say": "So without the Moon, tides wouldn't stop. They'd just shrink, to less than half, maybe even a third of what they are now."
+    },
+    {
+      "scene": "mo_tide_pools",
+      "say": "That sounds small, but it's huge for coastlines. Tide pools, mud flats, and salt marshes depend on the water rising and falling."
+    },
+    {
+      "scene": "mo_tide_animals",
+      "say": "Crabs, mussels, starfish, and snails live by that rhythm. Many of them would lose their homes."
+    },
+    {
+      "scene": "mo_tide_birds",
+      "say": "Then the birds that feed on them would go hungry. One broken link tugs on the whole food chain."
+    },
+    {
+      "scene": "mo_tide_mix",
+      "say": "Tides also stir the water along the coasts, mixing warm and cold water, food and oxygen. Weaker tides would mean a lazier, slower ocean near the shore."
+    },
+    {
+      "scene": "mo_tide_spring",
+      "say": "Surfers and fishermen would notice too. No more extra high spring tides when the Sun and the Moon line up."
+    },
+    {
+      "scene": "mo_ani_coral",
+      "chapter": "Lost signals",
+      "say": "Some animals set their calendars by the Moon. On the Great Barrier Reef, more than one hundred thirty kinds of coral spawn on the same night."
+    },
+    {
+      "scene": "mo_ani_trigger",
+      "say": "They usually do it a few nights after a full Moon, and moonlight helps tell them when."
+    },
+    {
+      "scene": "mo_ani_confused",
+      "say": "With no Moon, that signal is gone. If corals fall out of sync, their eggs miss each other, and fewer new corals are born."
+    },
+    {
+      "scene": "mo_ani_beetle",
+      "say": "Then there's the dung beetle. In Africa, some kinds roll their dung balls in a perfectly straight line, guided by the faint glow of moonlight."
+    },
+    {
+      "scene": "mo_ani_beetle2",
+      "say": "When scientists covered them with a special filter that twisted the moonlight, the beetles turned too. Without the Moon, they'd lose one of their best compasses."
+    },
+    {
+      "scene": "mo_mid_sub",
+      "say": "Quick question while we're out here. Are you enjoying this trip? Tap subscribe, so you never miss the next What If adventure."
+    },
+    {
+      "scene": "mo_tilt_now",
+      "chapter": "The slow wobble",
+      "say": "Now let's jump way ahead. Earth spins tilted, at about twenty three and a half degrees. That tilt is why you get summer and winter."
+    },
+    {
+      "scene": "mo_tilt_steady",
+      "say": "The Moon works like a steady hand on a spinning top. Thanks to it, our tilt only rocks between about twenty two and twenty four and a half degrees."
+    },
+    {
+      "scene": "mo_tilt_wobble",
+      "say": "Take the Moon away, and the top starts to wobble. Not tomorrow, though. This takes a very, very long time."
+    },
+    {
+      "scene": "mo_tilt_extreme",
+      "say": "A famous study from nineteen ninety three found that without the Moon, Earth's tilt could swing anywhere from almost zero to about eighty five degrees."
+    },
+    {
+      "scene": "mo_tilt_zero",
+      "say": "At zero tilt, there would be no seasons at all. The same weather, all year long."
+    },
+    {
+      "scene": "mo_tilt_side",
+      "say": "Tipped far over, one half of Earth could face the Sun for months, while the other half freezes in the dark."
+    },
+    {
+      "scene": "mo_tilt_debate",
+      "say": "But scientists don't all agree. A NASA led study in twenty twelve found the wobble would be much smaller than that first study suggested."
+    },
+    {
+      "scene": "mo_tilt_safe",
+      "say": "Either way, it would take far longer than any human lifetime. Your seasons would feel normal for a very long time."
+    },
+    {
+      "scene": "mo_tilt_mars",
+      "say": "Want a hint of what a wobbly planet looks like? Look at Mars. Its tiny moons can't steady it, and its tilt has swung between zero and about sixty degrees."
+    },
+    {
+      "scene": "mo_day_brake",
+      "chapter": "Days and calendars",
+      "say": "There's one more slow change. Right now, the tides work like a brake on Earth's spin. A day gets about one second longer every forty thousand years."
+    },
+    {
+      "scene": "mo_day_stop",
+      "say": "Without the Moon, that brake mostly lets go. Our days would stay close to twenty four hours far into the future."
+    },
+    {
+      "scene": "mo_day_past",
+      "say": "And the Moon has been braking us for ages. About one point four billion years ago, a day on Earth lasted just over eighteen hours."
+    },
+    {
+      "scene": "mo_day_month",
+      "say": "Even the word month comes from the Moon. Calendars all over the world were built around its cycle."
+    },
+    {
+      "scene": "mo_day_holidays",
+      "say": "Holidays like Easter, Ramadan, and the Lunar New Year are timed by the Moon. They would all need brand new rules."
+    },
+    {
+      "scene": "mo_lose_eclipse",
+      "chapter": "What we'd lose",
+      "say": "We'd lose something beautiful, too. No Moon means no total solar eclipses, and no blood red lunar eclipses either."
+    },
+    {
+      "scene": "mo_lose_artemis",
+      "say": "And we'd lose a destination. This April, NASA's Artemis Two crew flew around the Moon and traveled farther from Earth than any humans in history."
+    },
+    {
+      "scene": "mo_lose_plans",
+      "say": "Plans to land astronauts near the Moon's south pole would vanish overnight, along with the dream of a Moon base."
+    },
+    {
+      "scene": "mo_lose_apollo",
+      "say": "Even the footprints left by the twelve Apollo moonwalkers would be gone forever."
+    },
+    {
+      "scene": "mo_lose_stories",
+      "say": "And think about every song, story, and painting about the Moon. For thousands of years, people everywhere have looked up at it and wondered."
+    },
+    {
+      "scene": "mo_real_q",
+      "chapter": "Could it really happen?",
+      "say": "So here's the big question. Could the Moon actually disappear?"
+    },
+    {
+      "scene": "mo_real_no",
+      "say": "The answer is no. There's no known force in nature that could make a whole moon vanish in an instant."
+    },
+    {
+      "scene": "mo_real_nasa",
+      "say": "Even NASA scientists say there are very few realistic events in space that could cause anything like this."
+    },
+    {
+      "scene": "mo_real_drift",
+      "say": "Yes, it's drifting away, but painfully slowly. At an inch and a half a year, it would take billions of years to get much farther."
+    },
+    {
+      "scene": "mo_real_stay",
+      "say": "Even after all that time, the Moon would still be circling Earth. It's not going to fly off into space."
+    },
+    {
+      "scene": "mo_real_keep",
+      "say": "So you can relax. The Moon is staying right where it is."
+    },
+    {
+      "scene": "mo_recap1",
+      "chapter": "Recap",
+      "say": "Let's recap our adventure. In the first second, the Moon blinks out, and nothing shakes."
+    },
+    {
+      "scene": "mo_recap2",
+      "say": "That first night, the sky goes darker, and the stars shine brighter."
+    },
+    {
+      "scene": "mo_recap3",
+      "say": "Tides shrink to a fraction of their size, and life on the coast starts to struggle."
+    },
+    {
+      "scene": "mo_recap4",
+      "say": "Corals, beetles, and night hunters lose their moonlight signal."
+    },
+    {
+      "scene": "mo_recap5",
+      "say": "And over millions of years, Earth's tilt starts to wander, bringing wilder seasons."
+    },
+    {
+      "scene": "mo_recap_lesson",
+      "say": "So the Moon isn't just a pretty light. It's a quiet guardian, steadying our planet and setting the rhythm of life."
+    },
+    {
+      "scene": "mo_end_look",
+      "say": "Next time you see the Moon, give it a little wave. It's been looking after us for about four and a half billion years."
+    },
+    {
+      "scene": "mo_end_q",
+      "say": "Now tell me in the comments: what would you miss the most if the Moon disappeared tonight?"
+    },
+    {
+      "scene": "mo_end_sub",
+      "say": "And subscribe to MR Y for a new What If adventure every week. See you on the next one!"
+    }
+  ]
+}
