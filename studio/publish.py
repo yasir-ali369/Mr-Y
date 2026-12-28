@@ -56,7 +56,9 @@ def write_extras(vdir, video, lines, total, field):
     desc = yt.get("description", "").strip()
     desc += "\n\nChapters:\n" + "\n".join(f"{ts(t)} {c}" for t, c in chaps)
     # owner rule 2026-12-24: NO sources in the YouTube description (sources stay only in video.json)
-    desc += "\n\n" + " ".join(yt.get("hashtags", []))
+    # owner rule 2026-12-28: 5 hashtags = first 3 relevant to this video's topic, last 2 always #WhatIf #MRY
+    tags = [h for h in yt.get("hashtags", []) if h.lower() not in ("#whatif", "#mry")][:3]
+    desc += "\n\n" + " ".join(tags + ["#WhatIf", "#MRY"])
     md = ["# YouTube upload — " + video["title"], "", "## Titles (pick one)"]
     for t in titles:
         md += ["```", t, "```"]

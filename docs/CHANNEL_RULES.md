@@ -73,3 +73,5 @@
   Big curious questions + "you" in the story from the first second, no greeting.
 - **Animation (owner is happy with it, keep it this way):** every second the animation moves forward exactly
   with the narration, acting out what is being said at that moment (cue() word sync). Never let it lag or stand still.
+- **Description hashtags (5)**: the first 3 must be relevant to THAT video's topic (e.g. #Volcano #VolcanicWinter
+  #RingOfFire), the last 2 are always `#WhatIf #MRY`. publish.py enforces the order.
