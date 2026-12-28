@@ -16,7 +16,8 @@
 - The MR Y explorer (astronaut: white suit, amber visor, Y on the chest) appears ONLY in space topics.
   **Owner rule 2026-12-24 (permanent): every character must fit the script.** Earth / human-body / everyday topics use
   ordinary people (a person in pajamas for sleep, townsfolk for Earth, etc.), never the astronaut. Check every scene for this in preqa.
-- Burned-in word-by-word English captions; small MR Y watermark; 1920x1080, 24 fps.
+- **No subtitles burned into the video** (owner rule 2026-12-28); subtitles.srt is still made for optional upload.
+  Watermark = **only the Y inside a circle** (no "MR"), top-left. 1920x1080, 24 fps.
 
 ## Same basic rules as Infinite Uplift (adapted)
 - Approval first: never start a new video or a re-render without the owner's ok; tell him the time first.
@@ -59,3 +60,16 @@
   ("event horizon - think of it like the edge of a waterfall").
 - **Record**: before a new topic, check `VIDEOS.md` (never repeat a topic). mp4 -> GitHub Release `<slug>`;
   thumbnail, youtube.md, subtitles, video.json, QA -> branch `videos/<slug>/`; add a row to VIDEOS.md.
+
+## Owner rules 2026-12-28 — PERMANENT
+- **Watermark/logo in the video: remove "MR", only the Y with a circle around it** (`draw.watermark`).
+- **No subtitles in the video** (`render.SHOW_CAPTIONS = False`). subtitles.srt stays in the Release (optional).
+- **Background music must fit what THAT video demands** (its mood/story), not one generic track: choose the
+  `"music"` mood per video — `space`, `earth`, `body`, `danger` (disasters: volcano, asteroid, tsunami), `mystery`
+  (unknowns: deep sea, aliens, time), `calm` (sleep, gentle nature) — and add a new mood in `render.music()`
+  whenever no existing one fits the video.
+- **Hook must be very solid, question-based and INTERACTIVE with the viewer**: talk to "you" and pull them in
+  as an adventure, e.g. "Let's go on an adventure. Suppose you're wearing this suit... now what happens?"
+  Big curious questions + "you" in the story from the first second, no greeting.
+- **Animation (owner is happy with it, keep it this way):** every second the animation moves forward exactly
+  with the narration, acting out what is being said at that moment (cue() word sync). Never let it lag or stand still.

@@ -469,8 +469,7 @@ def watermark(ctx):
     ctx.arc(80, 74, 38, 0, 2 * math.pi)
     ctx.stroke()
     ctx.restore()
-    text(ctx, "MR", 80, 70, 20, WHITE, 0.95, anchor="c")
-    text(ctx, "Y", 80, 98, 26, AMBER, 0.95, anchor="c")
+    text(ctx, "Y", 80, 88, 40, AMBER, 0.97, anchor="c")      # owner rule 2026-12-28: only the Y inside the circle
 
 
 def caption(ctx, words, active, alpha=1.0):

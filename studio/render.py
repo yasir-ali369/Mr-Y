@@ -47,6 +47,9 @@ def build_timeline(vdir, video):
     return t + 1.2
 
 
+SHOW_CAPTIONS = False   # subtitles stay only in subtitles.srt (optional upload)
+
+
 def caption_chunks(say, start, dur, wt=None):
     words = say.split()
     if wt and len(wt) == len(words):
@@ -94,6 +97,16 @@ def music(total, path, seed=1, bpm=96, mood="space"):
     elif mood == "body":                                  # light, playful, pulse-like
         prog = [[0, 4, 7, 9], [-3, 0, 4, 7], [5, 9, 12, 14], [7, 11, 14, 16]]
         bpm = 108
+    elif mood == "danger":                                # disasters (volcano, asteroid, tsunami): dark, tense, driving
+        prog = [[0, 3, 7, 12], [1, 5, 8, 13], [-2, 3, 7, 10], [0, 3, 6, 12]]
+        bpm = 112
+        key = 110.0 * 2 ** (rng.integers(-2, 3) / 12)
+    elif mood == "mystery":                               # unknowns (deep sea, aliens, time): slow, suspended
+        prog = [[0, 2, 7, 10], [-4, -1, 3, 7], [-5, 0, 2, 7], [-2, 2, 5, 10]]
+        bpm = 84
+    elif mood == "calm":                                  # gentle wonder (sleep, nature): soft and slow
+        prog = [[0, 4, 7, 14], [5, 9, 12, 16], [-5, -1, 2, 7], [-3, 0, 4, 11]]
+        bpm = 76
     beat = 60.0 / bpm
     order = rng.permutation(len(prog)).tolist()
     out = np.zeros(n, dtype=np.float32)
@@ -125,6 +138,12 @@ def music(total, path, seed=1, bpm=96, mood="space"):
             fpad = key / 2 * 2 ** (semi / 12)
             out[a:e] += (0.045 * env * (np.sin(2 * np.pi * fpad * tb) + 0.3 * np.sin(2 * np.pi * 2.005 * fpad * tb))).astype(np.float32)
         out[a:e] += (0.08 * env * np.sin(2 * np.pi * key / 4 * 2 ** (ch[0] / 12) * tb)).astype(np.float32)
+    if mood == "danger":                                  # low drum pulse on every beat = tension
+        dl = int(0.35 * sr); td = np.arange(dl) / sr
+        drum = (np.sin(2 * np.pi * (55 + 60 * np.exp(-td * 30)) * td) * np.exp(-td * 9)).astype(np.float32)
+        for k in range(int(total / beat)):
+            a = int(k * beat * sr); e = min(n, a + dl)
+            out[a:e] += 0.16 * drum[: e - a] * (1.0 if k % 4 == 0 else 0.55)
     if mood == "space":                                   # airy high shimmer = cosmic feel
         sh = rng.standard_normal(n).astype(np.float32)
         sh = np.convolve(sh, np.ones(8) / 8, mode="same")
@@ -195,7 +214,7 @@ def frame_at(T, lines, field, scale, cap):
         D.subscribe_button(ctx, 0, 0, (T - mid) / 4.5)
         ctx.restore()
     # captions
-    for words, times, chunks, end in cap:
+    for words, times, chunks, end in (cap if SHOW_CAPTIONS else []):   # owner rule 2026-12-28: no subtitles in the video
         if times[0] - 0.05 <= T <= end:
             active = max(i for i, tm in enumerate(times) if tm <= T + 0.02) if T >= times[0] else 0
             ch = next(c for c in chunks if active in c)
