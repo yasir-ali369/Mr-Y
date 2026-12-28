@@ -1,0 +1,369 @@
+{
+  "title": "What If Every Volcano Erupted at Once?",
+  "category": "earth",
+  "theme": "earth",
+  "music": "earth",
+  "voice": "edge:en-US-AndrewNeural",
+  "speed": 1.0,
+  "sources": [
+    "USGS FAQ - about 1,350 potentially active volcanoes (plus ocean-floor belts), ~500 erupted in historical time; few examples of simultaneous eruptions within ~10 km; volcanic soils among most fertile: https://www.usgs.gov/faqs/how-many-active-volcanoes-are-there-earth",
+    "Smithsonian GVP - at least 20 volcanoes probably erupting at any moment: https://volcano.si.edu/faq/Active_Volcano_Eruption_Stats.cfm",
+    "Live Science - 10-20 erupting every day; geologist Parv Sethi: ash blanket blocking sunlight, many times more powerful than a nuclear winter; all-at-once essentially impossible: https://www.livescience.com/49305-what-if-all-volcanoes-erupted.html",
+    "USGS - Ring of Fire; U.S. ranks third behind Indonesia and Japan in historically active volcanoes; ~170 potentially active U.S. volcanoes: https://www.usgs.gov/faqs/what-ring-fire and https://www.usgs.gov/faqs/where-does-united-states-rank-number-volcanoes",
+    "Wikipedia (Active volcano) - an estimated 500 million people live near active volcanoes: https://en.wikipedia.org/wiki/Active_volcano",
+    "NPS Yellowstone / Wikipedia - Krakatoa 1883 heard ~3,000 miles away on Rodrigues; loudest sound in recorded history: https://www.nps.gov/features/yell/ofvec/exhibits/eruption/volcanoes/compare2.htm",
+    "USGS - lava temperatures roughly 1,300-2,200 F (700-1,200 C); most lava flows move slowly; pyroclastic flows move fast (often >50 mph): https://www.usgs.gov/programs/VHP/lava-flows-destroy-everything-their-path and https://www.usgs.gov/programs/VHP/pyroclastic-flows-move-fast-and-destroy-everything-their-path",
+    "USGS - Mount St. Helens 18 May 1980 lateral blast devastated ~230 sq miles of forest: https://www.usgs.gov/volcanoes/mount-st.-helens/1980-cataclysmic-eruption",
+    "Oxford / Guinness / NASA - Hunga Tonga 2022 plume ~57-58 km (~36 mi), highest recorded; Pinatubo plume ~35-40 km: https://www.ox.ac.uk/node/7655056 and https://www.guinnessworldrecords.com/world-records/763274-highest-volcanic-plume-on-earth",
+    "USGS - Hunga eruption lightning: ~200,000 flashes, peaking >2,600 per minute: https://www.usgs.gov/news/science-snippet/tongas-hunga-eruption-produced-most-intense-lightning-ever-recorded",
+    "Oxford - Tonga tsunamis felt as far as Russia, U.S., Chile; deaths in Peru 10,000 km away: https://www.ox.ac.uk/node/7629962",
+    "USGS Volcanic Ash Impacts - ash = pulverized rock and glass; wet ash heavy, roof collapse; water supply, power line, health impacts; ash melts in jet engines: https://volcanoes.usgs.gov/volcanic_ash/",
+    "Wikipedia - Eyjafjallajokull 2010 air travel disruption, ~100,000 flights cancelled: https://en.wikipedia.org/wiki/Air_travel_disruption_after_the_2010_Eyjafjallaj%C3%B6kull_eruption",
+    "USGS - SO2 -> sulfate aerosols reflect sunlight and cool; ash falls out in days to weeks; aerosols last ~1-3 years: https://www.usgs.gov/programs/VHP/volcanoes-can-affect-climate",
+    "NASA Earth Observatory - Pinatubo ~15 million tons SO2; global temperature down ~1 F (0.6 C) over ~15 months: https://earthobservatory.nasa.gov/images/1510",
+    "UCAR / AAAS / Wikipedia - Tambora 1815 largest eruption in recorded history (VEI 7); 1816 Year Without a Summer, snow June 1816 in New York and Maine, crop failures; Frankenstein written in 1816: https://scied.ucar.edu/shortcontent/mount-tambora-and-year-without-summer and https://www.aaas.org/year-without-summer",
+    "USGS / NOAA climate.gov - volcanoes emit <1 billion t CO2/yr (0.13-0.44 Gt) vs humans 35+ billion t; big eruptions match human rate only for hours: https://www.usgs.gov/programs/VHP/volcanoes-can-affect-climate and https://www.climate.gov/news-features/climate-qa/which-emits-more-carbon-dioxide-volcanoes-or-human-activities",
+    "USGS Yellowstone - last super-eruption ~631,000 years ago; annual probability ~1 in 730,000: https://www.usgs.gov/observatories/yvo",
+    "USGS / NASA - volcanic outgassing helped form Earth's early atmosphere and oceans; Hawaii and Iceland built by volcanoes: https://www.usgs.gov/faqs"
+  ],
+  "thumbnail": {
+    "scene": "thumb_vo",
+    "alts": [
+      "thumb_vo_b"
+    ]
+  },
+  "youtube": {
+    "titles": [
+      "What If Every Volcano Erupted at Once? (What Would Really Happen)",
+      "What Happens If All 1,350 Volcanoes Erupt at the Same Time?",
+      "Every Volcano on Earth Erupts at Once... Here's What Would Happen | MR Y"
+    ],
+    "description": "What would happen if every volcano on Earth erupted at the exact same moment? In this animated science journey, MR Y lights the fuse on more than a thousand volcanoes and follows what happens, minute by minute and year by year.\n\nFirst come earthquakes, ear-splitting explosions, rivers of lava, pyroclastic flows, ash plumes taller than any ever recorded and skies full of volcanic lightning. Then the ash falls: sharp bits of rock and glass that collapse roofs, ground every airplane and turn noon into night. But the real danger is invisible: sulfur dioxide, which turns into tiny droplets that bounce sunlight back into space. We look at Mount Pinatubo, which cooled the whole planet, Mount Tambora and the Year Without a Summer, and what a volcanic winter a thousand times bigger could do to crops, oceans and the food chain. Finally, we bust the myth that volcanoes emit more CO2 than humans, explain why every volcano can't really erupt at once, and show how volcanoes actually help make life on Earth possible.\n\nWould you ever visit an active volcano like Kilauea in Hawaii? Tell us in the comments, and subscribe to MR Y for a new What If science video every week.",
+    "tags": [
+      "what if every volcano erupted at once",
+      "what if all volcanoes erupted",
+      "volcano",
+      "volcanic eruption",
+      "volcanic winter",
+      "ring of fire",
+      "yellowstone supervolcano",
+      "mount tambora",
+      "year without a summer",
+      "mount pinatubo",
+      "krakatoa",
+      "hunga tonga eruption",
+      "volcanic lightning",
+      "pyroclastic flow",
+      "earth science",
+      "what if",
+      "science explained",
+      "MR Y"
+    ],
+    "hashtags": [
+      "#WhatIf",
+      "#Volcano",
+      "#Earth",
+      "#Science",
+      "#MRY"
+    ]
+  },
+  "lines": [
+    {
+      "scene": "vo_hook_wake",
+      "chapter": "Intro",
+      "say": "What if, right now, every volcano on Earth erupted at the exact same moment?"
+    },
+    {
+      "scene": "vo_hook_q",
+      "say": "Would the sky turn black? Would summer disappear? Could anyone on the planet survive it?"
+    },
+    {
+      "scene": "vo_hook_count",
+      "say": "We're talking about more than a thousand volcanoes, all blowing their tops together."
+    },
+    {
+      "scene": "vo_hook_go",
+      "say": "Today, we're going to light the fuse on every single one, and follow what happens, minute by minute, and year by year."
+    },
+    {
+      "scene": "vo_what_is",
+      "chapter": "What is a volcano?",
+      "say": "First, what actually is a volcano? It's basically a crack in the Earth's crust, the thin rocky shell we live on."
+    },
+    {
+      "scene": "vo_magma",
+      "say": "Deep below, rock gets so hot that it melts. Underground, this melted rock is called magma. Once it reaches the surface, we call it lava."
+    },
+    {
+      "scene": "vo_pressure",
+      "say": "Magma is lighter than the solid rock around it, so it rises. And gas bubbles inside it build up pressure, like a soda bottle you shook too hard."
+    },
+    {
+      "scene": "vo_plates",
+      "say": "The crust is broken into giant pieces called tectonic plates. Most volcanoes sit where these plates crash together or pull apart."
+    },
+    {
+      "scene": "vo_count",
+      "say": "Scientists count about one thousand three hundred fifty potentially active volcanoes on land. Around five hundred of them have erupted in recorded history."
+    },
+    {
+      "scene": "vo_people",
+      "say": "And about five hundred million people live close enough to an active volcano to be affected when it erupts."
+    },
+    {
+      "scene": "vo_undersea",
+      "say": "And that doesn't even include the long chains of volcanoes hidden on the ocean floor."
+    },
+    {
+      "scene": "vo_daily",
+      "say": "Here's something most people don't know. On any given day, somewhere between ten and twenty volcanoes are erupting on Earth."
+    },
+    {
+      "scene": "vo_ring",
+      "say": "Many of them line the edges of the Pacific Ocean, in a giant horseshoe called the Ring of Fire."
+    },
+    {
+      "scene": "vo_usa",
+      "say": "The United States has about one hundred seventy potentially active volcanoes. Only Indonesia and Japan have more volcanoes that have erupted in written history."
+    },
+    {
+      "scene": "vo_t0",
+      "chapter": "Minute zero",
+      "say": "Now, imagine the clock hits zero, and they all go off at once."
+    },
+    {
+      "scene": "vo_quakes",
+      "say": "First, the ground shakes. Earthquakes rattle every volcanic region on the planet as magma forces its way up."
+    },
+    {
+      "scene": "vo_boom",
+      "say": "Then come the explosions. To understand how loud that could be, look at Krakatoa, in Indonesia, in eighteen eighty three."
+    },
+    {
+      "scene": "vo_krakatoa",
+      "say": "Its blast was heard about three thousand miles away. It's often called the loudest sound in recorded history."
+    },
+    {
+      "scene": "vo_lava",
+      "say": "Rivers of lava pour down the mountains. Lava can be hotter than two thousand degrees Fahrenheit, hot enough to melt many metals."
+    },
+    {
+      "scene": "vo_lava_slow",
+      "say": "The good news? Most lava flows move slowly, often at about walking speed, so people can usually get out of the way."
+    },
+    {
+      "scene": "vo_pyro",
+      "say": "But the real killer is something called a pyroclastic flow, an avalanche of scorching gas, ash, and rock that races down a volcano faster than a car on the highway."
+    },
+    {
+      "scene": "vo_st_helens",
+      "say": "When Mount Saint Helens in Washington State erupted in nineteen eighty, its sideways blast flattened about two hundred thirty square miles of forest."
+    },
+    {
+      "scene": "vo_plume",
+      "say": "Ash columns shoot straight up into the sky. In twenty twenty two, an underwater volcano near Tonga blasted a plume about thirty six miles high, the tallest ever recorded."
+    },
+    {
+      "scene": "vo_lightning",
+      "say": "Inside these clouds, ash particles rub together and make lightning. The Tonga eruption fired off more than two thousand six hundred lightning flashes every minute."
+    },
+    {
+      "scene": "vo_ocean_boil",
+      "say": "And under the sea, erupting volcanoes heat the water and push out waves. Tonga's tsunami was felt all the way across the Pacific, in places like Peru."
+    },
+    {
+      "scene": "vo_ash_fall",
+      "chapter": "The first days",
+      "say": "Within hours, ash starts falling, like a gray snowstorm that never ends."
+    },
+    {
+      "scene": "vo_ash_glass",
+      "say": "But volcanic ash isn't soft like the ash from a campfire. It's made of tiny, sharp pieces of rock and glass."
+    },
+    {
+      "scene": "vo_roofs",
+      "say": "When it piles up and gets wet from rain, it becomes heavy, like wet cement. Roofs can collapse under the weight."
+    },
+    {
+      "scene": "vo_breathe",
+      "say": "Breathing it is dangerous too. People would need masks just to step outside."
+    },
+    {
+      "scene": "vo_power",
+      "say": "Ash would also clog water supplies and short out power lines, so many cities could lose electricity."
+    },
+    {
+      "scene": "vo_planes",
+      "say": "And airplanes? Volcanic ash can melt inside a hot jet engine and make it shut down."
+    },
+    {
+      "scene": "vo_iceland",
+      "say": "In twenty ten, just one small volcano in Iceland canceled around one hundred thousand flights in Europe. Now imagine every volcano at once. Air travel around the world would simply stop."
+    },
+    {
+      "scene": "vo_darkness",
+      "say": "As the ash spreads, the daytime sky turns orange, then brown, then dark, even at noon."
+    },
+    {
+      "scene": "vo_sulfur",
+      "chapter": "The volcanic winter",
+      "say": "But the ash is not the biggest problem. The biggest problem is a gas you can't even see. It's called sulfur dioxide."
+    },
+    {
+      "scene": "vo_aerosol",
+      "say": "When it reaches high into the sky, it mixes with water and turns into tiny droplets of sulfuric acid. Scientists call them aerosols."
+    },
+    {
+      "scene": "vo_mirror",
+      "say": "These droplets act like billions of tiny mirrors, bouncing sunlight back into space before it can warm the ground."
+    },
+    {
+      "scene": "vo_pinatubo",
+      "say": "In nineteen ninety one, Mount Pinatubo in the Philippines blasted about fifteen million tons of sulfur dioxide into the sky."
+    },
+    {
+      "scene": "vo_pinatubo_cool",
+      "say": "The result? The whole planet cooled by about one degree Fahrenheit, for more than a year. And that was just one volcano."
+    },
+    {
+      "scene": "vo_tambora",
+      "say": "In eighteen fifteen, Mount Tambora in Indonesia had an even bigger eruption, the largest in recorded history."
+    },
+    {
+      "scene": "vo_no_summer",
+      "say": "The next year, eighteen sixteen, became known as the Year Without a Summer. Snow fell in New York and Maine in June."
+    },
+    {
+      "scene": "vo_crops",
+      "say": "Crops froze in the fields across North America and Europe. Food prices shot up, and many people went hungry."
+    },
+    {
+      "scene": "vo_frankenstein",
+      "say": "That cold, gloomy summer even helped inspire a famous horror story. Mary Shelley started writing Frankenstein during the dark summer of eighteen sixteen."
+    },
+    {
+      "scene": "vo_mid_sub",
+      "say": "By the way, if you want to see more wild What If scenarios like this, tap subscribe. We're just getting started."
+    },
+    {
+      "scene": "vo_all_at_once",
+      "say": "Now, take Tambora and Pinatubo, and multiply them by more than a thousand."
+    },
+    {
+      "scene": "vo_blanket",
+      "say": "One geologist predicted that a thick layer of ash and haze would blanket the Earth, blocking out most of the sunlight."
+    },
+    {
+      "scene": "vo_nuclear",
+      "say": "He said the effects could be many times more powerful than a nuclear winter."
+    },
+    {
+      "scene": "vo_freeze",
+      "say": "Temperatures would drop fast. Summer would feel like winter, and winter would be brutal."
+    },
+    {
+      "scene": "vo_plants",
+      "say": "Plants need sunlight to make food. Without it, crops would fail around the world, and forests would start to die."
+    },
+    {
+      "scene": "vo_plankton",
+      "say": "Even the oceans would suffer, because tiny ocean plants called phytoplankton need sunlight too."
+    },
+    {
+      "scene": "vo_food_chain",
+      "say": "When plants die, the animals that eat them go hungry, and so do the animals that eat those animals. The whole food chain would wobble."
+    },
+    {
+      "scene": "vo_acid_rain",
+      "say": "On top of that, the sulfur would fall back down as acid rain, burning leaves and poisoning lakes."
+    },
+    {
+      "scene": "vo_survive",
+      "chapter": "Could we survive?",
+      "say": "So, could humans survive? It would be the hardest test our species has ever faced."
+    },
+    {
+      "scene": "vo_shelter",
+      "say": "People would have to live mostly indoors, grow food under artificial lights, and depend on stored supplies for years."
+    },
+    {
+      "scene": "vo_years",
+      "say": "The good news is that the sky would slowly clear. Most of the ash falls out within days or weeks. The sulfur droplets usually fade within two or three years."
+    },
+    {
+      "scene": "vo_co2_myth",
+      "say": "And here's a myth to bust. Many people think volcanoes release more carbon dioxide than humans. They don't."
+    },
+    {
+      "scene": "vo_co2_numbers",
+      "say": "Today, all the world's volcanoes together release less than one billion tons of carbon dioxide a year. Humans release more than thirty five billion tons."
+    },
+    {
+      "scene": "vo_co2_hours",
+      "say": "Only the biggest eruptions can match human emissions, and only for a few hours."
+    },
+    {
+      "scene": "vo_possible",
+      "chapter": "Could it really happen?",
+      "say": "So, could every volcano really erupt at once? Thankfully, no."
+    },
+    {
+      "scene": "vo_separate",
+      "say": "Each volcano has its own plumbing system underground, with its own magma. They don't share a giant tank that could all blow at the same moment."
+    },
+    {
+      "scene": "vo_rare",
+      "say": "Scientists know of only a few cases where volcanoes very close to each other erupted at the same time, and even then it's hard to prove one caused the other."
+    },
+    {
+      "scene": "vo_yellowstone",
+      "say": "What about Yellowstone, America's famous supervolcano? Its last super eruption was about six hundred thirty one thousand years ago."
+    },
+    {
+      "scene": "vo_odds",
+      "say": "The U S Geological Survey puts the chance of another one in any given year at about one in seven hundred thirty thousand."
+    },
+    {
+      "scene": "vo_watch",
+      "say": "And scientists watch active volcanoes around the clock, with satellites, sensors, and cameras, so they can warn people before many eruptions."
+    },
+    {
+      "scene": "vo_good_side",
+      "chapter": "The good side",
+      "say": "And believe it or not, volcanoes also make life possible."
+    },
+    {
+      "scene": "vo_soil",
+      "say": "Over time, volcanic rock breaks down into some of the richest farm soil on Earth."
+    },
+    {
+      "scene": "vo_new_land",
+      "say": "Volcanoes build brand new land too. The islands of Hawaii and Iceland were made by volcanoes."
+    },
+    {
+      "scene": "vo_air_water",
+      "say": "And billions of years ago, gases from volcanoes helped create the air and the oceans that we have today."
+    },
+    {
+      "scene": "vo_recap1",
+      "chapter": "Recap",
+      "say": "So let's recap. If every volcano erupted at once, we'd get earthquakes, lava, ash storms, and a sky full of lightning."
+    },
+    {
+      "scene": "vo_recap2",
+      "say": "Then sulfur would dim the Sun, and the planet would slide into a volcanic winter, worse than anything in human history."
+    },
+    {
+      "scene": "vo_recap3",
+      "say": "But it's basically impossible, the skies would clear within a few years, and volcanoes are one of the reasons Earth is alive at all."
+    },
+    {
+      "scene": "vo_end_q",
+      "say": "Now, here's my question for you. Would you ever visit an active volcano, like Kilauea in Hawaii? Tell me in the comments."
+    },
+    {
+      "scene": "vo_end_sub",
+      "say": "And subscribe to MR Y, because next time, we're asking another wild What If. See you there!"
+    }
+  ]
+}
