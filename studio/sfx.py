@@ -72,7 +72,16 @@ def splash():
     return _noise(len(t), 500, 4000) * np.exp(-t * 7) * np.clip(t / 0.01, 0, 1)
 
 
-SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash)}
+def bubbles():
+    t = _t(1.1); out = np.zeros(len(t))
+    for i in range(11):                                       # rising "bloop" chirps
+        a = int((0.02 + i * 0.085 + 0.02 * np.sin(i * 5)) * SR); n = min(len(t) - a, int(0.09 * SR)); q = np.arange(n) / SR
+        f0 = 300 + 90 * ((i * 7) % 5)
+        out[a:a + n] += (0.6 + 0.4 * np.sin(i * 3)) * np.sin(2 * np.pi * (f0 * q + 3200 * q * q)) * np.exp(-q * 30) * np.clip(q / 0.004, 0, 1)
+    return out
+
+
+SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash, bubbles)}
 
 
 def track(lines, total, path, cue):
