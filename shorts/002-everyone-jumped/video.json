@@ -1,0 +1,305 @@
+{
+ "title": "What If Everyone on Earth Jumped at Once?",
+ "format": "short",
+ "category": "earth",
+ "theme": "earth",
+ "music": "adventure",
+ "voice": "edge:en-US-AndrewNeural",
+ "speed": 1.0,
+ "sources": [
+  "xkcd What If #8 'Everybody Jump' - whole population shoulder to shoulder fits Rhode Island; Earth outweighs us by over ten trillion; Earth pushed down by less than an atom's width; long drawn-out roar: https://what-if.xkcd.com/8/",
+  "Live Science / Rhett Allain - spread out: pushes cancel to zero net force; one place: Earth moves about a hundredth of a hydrogen atom's radius, then moves back: https://www.livescience.com/33383-everyone-on-earth-jumping-at-once.html",
+  "HowStuffWorks - Earth moves less than the width of a hydrogen atom and returns to the same spot: https://science.howstuffworks.com/science-vs-myth/what-if/what-if-everyone-on-earth-jumped-at-same-time.htm",
+  "CBC - Taylor Swift concert at Lumen Field, Seattle (July 2023): ground shook with the equivalent of a magnitude 2.3 earthquake (seismologist Jackie Caplan-Auerbach; crowd or sound system, not certain): https://amp.cbc.ca/lite/story/1.6921705",
+  "Own calculation: a 30 cm (1 ft) jump keeps you in the air 2*sqrt(2h/g) = 0.49 s"
+ ],
+ "thumbnail": {
+  "scene": "thumb_sh2",
+  "alts": []
+ },
+ "youtube": {
+  "titles": [
+   "What If Everyone on Earth Jumped at Once? #whatif",
+   "What If Everyone Jumped at the Same Time? #whatif",
+   "8 Billion People Jump at Once. Does Earth Move? #whatif"
+  ],
+  "description": "What if everyone on Earth jumped at once? Eight billion people pack into Rhode Island and jump at the exact same second. Would Earth move, would there be an earthquake, and what happens when we all land?\n\nWould you jump with us? Tell us in the comments!",
+  "tags": [
+   "what if everyone jumped at once",
+   "what if everyone on earth jumped at once",
+   "what if everyone jumped at the same time",
+   "what if everyone on earth jumped at the same time",
+   "what if everyone jumped",
+   "what if 8 billion people jumped at once",
+   "would earth move",
+   "what if",
+   "earth facts",
+   "science facts",
+   "mind blowing facts",
+   "physics",
+   "science shorts",
+   "earthquake"
+  ],
+  "hashtags": [
+   "#Earth",
+   "#EveryoneJumped",
+   "#Physics"
+  ],
+  "settings": "Short • Audience: not made for kids • Category: Science & Technology • Language: English (United States) • Altered content: No"
+ },
+ "lines": [
+  {
+   "scene": "sh2_hook",
+   "say": "You, and every human on Earth, jump at the same second. Does the planet move?",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ],
+    [
+     "tick",
+     "human"
+    ],
+    [
+     "tick",
+     "human",
+     0.25
+    ],
+    [
+     "whoosh",
+     "jump"
+    ],
+    [
+     "thud",
+     "jump",
+     0.95
+    ],
+    [
+     "riser",
+     "does",
+     -0.3
+    ],
+    [
+     "boom",
+     "move"
+    ]
+   ]
+  },
+  {
+   "scene": "sh2_spread",
+   "say": "First, spread out. Three, two, one, jump! And, nothing. Every push cancels out.",
+   "sfx": [
+    [
+     "pop",
+     "spread"
+    ],
+    [
+     "tick",
+     "three"
+    ],
+    [
+     "tick",
+     "two"
+    ],
+    [
+     "tick",
+     "one"
+    ],
+    [
+     "whoosh",
+     "jump"
+    ],
+    [
+     "thud",
+     "nothing"
+    ],
+    [
+     "pop",
+     "cancels"
+    ]
+   ]
+  },
+  {
+   "scene": "sh2_pack",
+   "say": "So pack all eight billion people shoulder to shoulder. We'd fill Rhode Island!",
+   "sfx": [
+    [
+     "whoosh",
+     "pack"
+    ],
+    [
+     "pop",
+     "eight"
+    ],
+    [
+     "pop",
+     "billion"
+    ],
+    [
+     "ding",
+     "rhode"
+    ]
+   ]
+  },
+  {
+   "scene": "sh2_air",
+   "say": "Now, everybody jump! For half a second, all of humanity hangs in midair.",
+   "sfx": [
+    [
+     "whoosh",
+     "jump"
+    ],
+    [
+     "tick",
+     "half"
+    ],
+    [
+     "tick",
+     "half",
+     0.4
+    ],
+    [
+     "tick",
+     "half",
+     0.8
+    ],
+    [
+     "ding",
+     "hangs"
+    ]
+   ]
+  },
+  {
+   "scene": "sh2_atom",
+   "say": "And Earth? It moves! But by less than the width of an atom.",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ],
+    [
+     "boom",
+     "move"
+    ],
+    [
+     "whoosh",
+     "less"
+    ],
+    [
+     "ding",
+     "atom"
+    ]
+   ]
+  },
+  {
+   "scene": "sh2_scale",
+   "say": "Why so little? The planet outweighs us over ten trillion times.",
+   "sfx": [
+    [
+     "whoosh",
+     "planet"
+    ],
+    [
+     "boom",
+     "outweighs"
+    ],
+    [
+     "ding",
+     "trillion"
+    ]
+   ]
+  },
+  {
+   "scene": "sh2_land",
+   "say": "Then we land. A deep roar rolls by, and Earth slides right back.",
+   "sfx": [
+    [
+     "boom",
+     "land"
+    ],
+    [
+     "boom",
+     "roar"
+    ],
+    [
+     "whoosh",
+     "slides"
+    ],
+    [
+     "ding",
+     "back"
+    ]
+   ]
+  },
+  {
+   "scene": "sh2_concert",
+   "say": "But one Taylor Swift concert in Seattle shook the ground like a magnitude two point three quake!",
+   "sfx": [
+    [
+     "thud",
+     0.2
+    ],
+    [
+     "pop",
+     "taylor"
+    ],
+    [
+     "boom",
+     "shook"
+    ],
+    [
+     "thud",
+     "ground"
+    ],
+    [
+     "ding",
+     "point"
+    ]
+   ]
+  },
+  {
+   "scene": "sh2_jam",
+   "say": "The scariest part? Getting home. Eight billion people, one giant traffic jam.",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ],
+    [
+     "pop",
+     "getting"
+    ],
+    [
+     "whoosh",
+     "eight"
+    ],
+    [
+     "boom",
+     "traffic"
+    ]
+   ]
+  },
+  {
+   "scene": "sh2_end",
+   "say": "Would you jump with us? Tell me in the comments, and subscribe for more!",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ],
+    [
+     "whoosh",
+     "jump"
+    ],
+    [
+     "pop",
+     "tell"
+    ],
+    [
+     "ding",
+     "subscribe"
+    ]
+   ]
+  }
+ ]
+}
