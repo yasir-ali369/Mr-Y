@@ -1,0 +1,311 @@
+{
+ "title": "What If You Went Swimming on the Moon?",
+ "format": "short",
+ "category": "space",
+ "theme": "space",
+ "music": "space",
+ "voice": "edge:en-US-AndrewNeural",
+ "speed": 1.0,
+ "sources": [
+  "xkcd What If #124 'Lunar Swimming' - floating feels the same; normal swimmer could launch a full meter out of the water (about 20 cm on Earth); champion finswimmer with monofin 4-5 m (13-16 ft); splashes bigger; needs a dome with air: https://what-if.xkcd.com/124/",
+  "Minetti et al. 2012, PLoS ONE 'Humans Running in Place on Water at Simulated Reduced Gravity' - harness over an inflatable wading pool, small rigid fins; at 16% g (Moon) 4 of 6 people succeeded: https://pmc.ncbi.nlm.nih.gov/articles/PMC3399875",
+  "Keele University - you can jump about six times as high on the Moon (gravity about one sixth): https://www.keele.ac.uk/about/news/2019/august/curious-kids/jump-moon.php",
+  "Big Think - in a vacuum liquid water boils almost instantly, then the vapor freezes: https://bigthink.com/starts-with-a-bang/water-in-space-what-happens/",
+  "National Geographic - giraffe 14 to 19 feet: https://www.nationalgeographic.com/animals/mammals/facts/giraffe"
+ ],
+ "thumbnail": {
+  "scene": "thumb_sh3",
+  "alts": []
+ },
+ "youtube": {
+  "titles": [
+   "What If You Went Swimming on the Moon? #whatif",
+   "Could You Run on Water on the Moon? #whatif",
+   "What If There Was a Pool on the Moon? #whatif"
+  ],
+  "description": "What if you went swimming on the Moon? With one sixth of Earth's gravity you float the same, but the splash goes wild, you leap out of the pool like a dolphin, and with little fins you could even run on water.\n\nWould you dive in? Tell us in the comments!",
+  "tags": [
+   "what if you went swimming on the moon",
+   "swimming on the moon",
+   "pool on the moon",
+   "moon gravity",
+   "what if you lived on the moon",
+   "can you run on water",
+   "running on water",
+   "low gravity",
+   "life on the moon",
+   "what if",
+   "moon facts",
+   "space facts",
+   "science facts",
+   "science shorts"
+  ],
+  "hashtags": [
+   "#Moon",
+   "#Swimming",
+   "#MoonGravity"
+  ],
+  "settings": "Short • Audience: not made for kids • Category: Science & Technology • Language: English (United States) • Altered content: No"
+ },
+ "lines": [
+  {
+   "scene": "sh3_hook",
+   "say": "Grab your swimsuit. You're about to jump into a pool on the Moon! What happens?",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ],
+    [
+     "tick",
+     "swimsuit"
+    ],
+    [
+     "whoosh",
+     "jump"
+    ],
+    [
+     "ding",
+     "moon"
+    ],
+    [
+     "riser",
+     "what",
+     -0.8
+    ],
+    [
+     "boom",
+     "happens"
+    ]
+   ]
+  },
+  {
+   "scene": "sh3_dome",
+   "say": "First, you need a dome full of air. Without it, the water boils away!",
+   "sfx": [
+    [
+     "whoosh",
+     "dome"
+    ],
+    [
+     "whoosh",
+     "air"
+    ],
+    [
+     "pop",
+     "without"
+    ],
+    [
+     "bubbles",
+     "boils"
+    ],
+    [
+     "sizzle",
+     "boils"
+    ]
+   ]
+  },
+  {
+   "scene": "sh3_float",
+   "say": "Dive in, and surprise! You float exactly like at home.",
+   "sfx": [
+    [
+     "splash",
+     "dive",
+     0.25
+    ],
+    [
+     "bubbles",
+     "surprise"
+    ],
+    [
+     "pop",
+     "float"
+    ],
+    [
+     "ding",
+     "exactly"
+    ]
+   ]
+  },
+  {
+   "scene": "sh3_splash",
+   "say": "But the splash! Drops fly six times higher, and fall in slow motion.",
+   "sfx": [
+    [
+     "splash",
+     "splash"
+    ],
+    [
+     "boom",
+     "splash"
+    ],
+    [
+     "ding",
+     "six"
+    ],
+    [
+     "bubbles",
+     "slow"
+    ]
+   ]
+  },
+  {
+   "scene": "sh3_burst",
+   "say": "Now swim down, kick hard, and burst out like a dolphin!",
+   "sfx": [
+    [
+     "bubbles",
+     "down"
+    ],
+    [
+     "riser",
+     "kick",
+     -0.2
+    ],
+    [
+     "splash",
+     "burst"
+    ],
+    [
+     "whoosh",
+     "burst"
+    ],
+    [
+     "ding",
+     "dolphin"
+    ]
+   ]
+  },
+  {
+   "scene": "sh3_compare",
+   "say": "On Earth, you'd clear about eight inches. Here, over three feet!",
+   "sfx": [
+    [
+     "pop",
+     "earth"
+    ],
+    [
+     "splash",
+     "eight"
+    ],
+    [
+     "whoosh",
+     "here"
+    ],
+    [
+     "ding",
+     "three"
+    ]
+   ]
+  },
+  {
+   "scene": "sh3_giraffe",
+   "say": "With a mermaid fin, champions could leap sixteen feet. Eye to eye with a giraffe!",
+   "sfx": [
+    [
+     "bubbles",
+     "mermaid"
+    ],
+    [
+     "splash",
+     "leap"
+    ],
+    [
+     "whoosh",
+     "leap"
+    ],
+    [
+     "ding",
+     "sixteen"
+    ],
+    [
+     "pop",
+     "eye"
+    ]
+   ]
+  },
+  {
+   "scene": "sh3_run",
+   "say": "It gets weirder. With little fins, you could run on top of the water!",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ],
+    [
+     "pop",
+     "fins"
+    ],
+    [
+     "splash",
+     "run"
+    ],
+    [
+     "splash",
+     "run",
+     0.45
+    ],
+    [
+     "splash",
+     "top",
+     0.2
+    ]
+   ]
+  },
+  {
+   "scene": "sh3_lab",
+   "say": "Scientists tested it in a wading pool. In fake Moon gravity, four out of six people did it!",
+   "sfx": [
+    [
+     "pop",
+     "tested"
+    ],
+    [
+     "splash",
+     "wading"
+    ],
+    [
+     "whoosh",
+     "gravity"
+    ],
+    [
+     "tick",
+     "four"
+    ],
+    [
+     "tick",
+     "four",
+     0.15
+    ],
+    [
+     "tick",
+     "four",
+     0.3
+    ],
+    [
+     "ding",
+     "six"
+    ]
+   ]
+  },
+  {
+   "scene": "sh3_end",
+   "say": "Would you dive in? Tell me in the comments, and subscribe for more!",
+   "sfx": [
+    [
+     "bubbles",
+     0.05
+    ],
+    [
+     "pop",
+     "tell"
+    ],
+    [
+     "ding",
+     "subscribe"
+    ]
+   ]
+  }
+ ]
+}
