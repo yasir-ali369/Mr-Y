@@ -332,7 +332,7 @@ def main():
                "[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(mpath), "-i", str(vpath),
                "-filter_complex", flt, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-               str(final)]
+               "-t", f"{total:.3f}", str(final)]             # sound ends exactly with the picture
     else:
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(mpath), "-map", "0:v", "-map", "1:a",
                "-af", "volume=0.5", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final)]
