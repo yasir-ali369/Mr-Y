@@ -31,12 +31,19 @@ The automation runs from the Claude account where the owner connected vidIQ + th
 8. **YouTube text** (video.json `youtube`): title = curiosity title + `#whatif` at the end (NEVER `#shorts`);
    short description (2-3 sentences + comment question); tags; `hashtags` = 3 topic hashtags (publish.py adds
    `#WhatIf #MRY` at the end automatically).
+   **Hashtags and description must be relevant and bring the audience (owner 2026-12-30).** Hashtags = words Americans
+   really search that are truly in THIS video (big topic + special hook of the video + science field, e.g.
+   `#Earth #DeepestHole #Physics`), never generic filler. First sentence of the description = the main search phrase.
+   Tags = 12-15 real search phrases. Check with one vidIQ `vidiq_keyword_research` (country US) when credits allow.
 9. **Upload settings**: MR Y channel only · public at **18:00 Asia/Karachi** on its date · category Science &
    Technology (28) · language English (US) · not made for kids · altered/synthetic content: **No** (clearly cartoon
    drawings) · no paid promotion.
 10. **Schedule**: always keep **4 days of Shorts scheduled ahead**; when 3 or fewer are waiting, make new ones
     (at most 2 per run — quality first). Never upload the same Short twice. Don't message the owner for each Short —
     only in an emergency. A used-up usage limit is no emergency: the next run continues.
+   The owner needs to do nothing: no approval, no questions (owner 2026-12-30: "daily short upload meri approval k bagair").
+   **vidIQ credits: only 150 a month.** Upload, schedule, post list and status are free. Paid calls (5 each): at most one
+   keyword research per Short, one analytics call per weekly report. Below 20 credits: none, use web search.
 11. **Weekly report** every Wednesday in Roman Urdu (views, what worked, weak point, what changes next).
 
 ## How a Short is made (step by step)
@@ -52,8 +59,9 @@ The automation runs from the Claude account where the owner connected vidIQ + th
    (`https://github.com/yasir-ali369/Mr-Y/releases/download/NNN-slug/NNN-slug.mp4`) and the record on branch `videos`.
    A video with QA problems is NOT published (the Action turns red; fix and push again). Then LOOK at
    `NNN-slug/qa_sheet.jpg` on branch `videos` (one picture per second of the real video) before uploading.
-6. Upload with vidIQ: `vidiq_video_upload` with that Release mp4 URL -> YouTube post on the MR Y channel scheduled
-   for 18:00 Asia/Karachi on the next free date, settings of rule 9, title/description from the Release `youtube.md`
+6. Upload with vidIQ (free): `vidiq_video_upload` with that Release mp4 URL -> `vidiq_social_account_list` (YOUTUBE) ->
+   `vidiq_social_post_draft_create` (YOUTUBE, categoryId 28, privacyStatus public, containsSyntheticMedia false, title,
+   text = description, tags, publishAt) -> check it -> `vidiq_social_post_publish` -> `vidiq_social_post_status`: scheduled for 18:00 Asia/Karachi on the next free date, settings of rule 9, title/description from the Release `youtube.md`
    (first title). Confirm on YouTube that it is scheduled for the right time.
 7. Add `{"slug", "date", "youtube_id", "title"}` to `shorts/uploads.json`, a row to "Looks used", commit + push.
 
