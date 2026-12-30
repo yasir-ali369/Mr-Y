@@ -24,7 +24,7 @@ def thumbnail(vdir, video, field):
     from PIL import Image
     th = video.get("thumbnail", {})
     names = [th.get("scene", "thumb_default")] + list(th.get("alts", []))
-    SW, SH = 3840, 2160
+    SW, SH = (2160, 3840) if D.SHORT else (3840, 2160)
     for k, name in enumerate(names):
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, SW, SH)
         ctx = cairo.Context(surf)
@@ -33,7 +33,7 @@ def thumbnail(vdir, video, field):
         SCENES[name](ctx, th)
         surf.flush()
         a = np.ndarray((SH, surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :SW]
-        im = Image.fromarray(a[:, :, [2, 1, 0]].copy()).resize((1920, 1080), Image.LANCZOS)
+        im = Image.fromarray(a[:, :, [2, 1, 0]].copy()).resize((SW // 2, SH // 2), Image.LANCZOS)
         im.save(vdir / "out" / ("thumbnail.jpg" if k == 0 else f"thumbnail_{k + 1}.jpg"), quality=93)
 
 
@@ -54,7 +54,8 @@ def write_extras(vdir, video, lines, total, field):
     yt = video.get("youtube", {})
     titles = yt.get("titles", [video["title"]])
     desc = yt.get("description", "").strip()
-    desc += "\n\nChapters:\n" + "\n".join(f"{ts(t)} {c}" for t, c in chaps)
+    if not D.SHORT:                       # a Short has no chapters
+        desc += "\n\nChapters:\n" + "\n".join(f"{ts(t)} {c}" for t, c in chaps)
     # owner rule 2026-12-24: NO sources in the YouTube description (sources stay only in video.json)
     # owner rule 2026-12-28: 5 hashtags = first 3 relevant to this video's topic, last 2 always #WhatIf #MRY
     tags = [h for h in yt.get("hashtags", []) if h.lower() not in ("#whatif", "#mry")][:3]

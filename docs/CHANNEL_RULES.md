@@ -75,3 +75,8 @@
   with the narration, acting out what is being said at that moment (cue() word sync). Never let it lag or stand still.
 - **Description hashtags (5)**: the first 3 must be relevant to THAT video's topic (e.g. #Volcano #VolcanicWinter
   #RingOfFire), the last 2 are always `#WhatIf #MRY`. publish.py enforces the order.
+
+## Owner rules 2026-12-30 — PERMANENT
+- **Daily Shorts**: same automation as Infinite Uplift for MR Y — curious What-If Shorts, all rules the same, one live
+  every day at **6:00 PM Pakistan time**, uploaded via vidIQ (MR Y's own vidIQ account, in the owner's second Claude
+  account). Full rules: `docs/SHORTS_RULES.md`; setup: `docs/SHORTS_AUTOMATION.md`.

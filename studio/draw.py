@@ -5,7 +5,9 @@ import random
 
 import cairocffi as cairo
 
-W, H = 1920, 1080
+import os as _os
+SHORT = _os.environ.get("STUDIO_FORMAT") == "short"     # vertical YouTube Short
+W, H = (1080, 1920) if SHORT else (1920, 1080)
 FONT = "Poppins"
 
 # brand palette

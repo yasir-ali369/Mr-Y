@@ -2,10 +2,10 @@ name: Render video
 on:
   push:
     branches: [main]
-    paths: ["videos/*/video.json"]
+    paths: ["videos/*/video.json", "shorts/*/video.json"]
   workflow_dispatch:
     inputs:
-      video: {description: "video folder, e.g. videos/000-demo-black-hole", required: true}
+      video: {description: "video or short folder, e.g. videos/000-demo-black-hole or shorts/001-slug", required: true}
 permissions:
   contents: write
 jobs:
@@ -24,7 +24,7 @@ jobs:
         id: pick
         run: |
           if [ -n "${{ github.event.inputs.video }}" ]; then echo "list=${{ github.event.inputs.video }}" >> $GITHUB_OUTPUT;
-          else echo "list=$(git diff --name-only HEAD~1 HEAD -- 'videos/*/video.json' | xargs -r -n1 dirname | tr '\n' ' ')" >> $GITHUB_OUTPUT; fi
+          else echo "list=$(git diff --name-only HEAD~1 HEAD -- 'videos/*/video.json' 'shorts/*/video.json' | xargs -r -n1 dirname | tr '\n' ' ')" >> $GITHUB_OUTPUT; fi
       - name: Voice + QA + render + publish
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |

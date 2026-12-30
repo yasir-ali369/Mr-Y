@@ -30,7 +30,7 @@ def wav_len(p):
 
 def build_timeline(vdir, video):
     lines = video["lines"]
-    t = 0.6        # a breath of picture before the first word
+    t = 0.3 if D.SHORT else 0.6        # a breath of picture before the first word
     for i, ln in enumerate(lines):
         wavp = vdir / "voice" / f"{i:03d}.wav"
         if wavp.exists():
@@ -42,9 +42,9 @@ def build_timeline(vdir, video):
         else:
             d = len(ln["say"].split()) / 2.55 + 0.3       # estimate (silent preview)
         ln["_start"], ln["_voice"] = t, d
-        ln["_d"] = d + ln.get("pause", 0.45)
+        ln["_d"] = d + ln.get("pause", 0.22 if D.SHORT else 0.45)
         t += ln["_d"]
-    return t + 1.2
+    return t + (0.8 if D.SHORT else 1.2)
 
 
 SHOW_CAPTIONS = False   # subtitles stay only in subtitles.srt (optional upload)
@@ -238,7 +238,7 @@ def main():
     field = D.make_starfield(seed=sum(map(ord, vdir.name)))
     # mid-video subscribe: at the line boundary closest to the middle
     mids = [ln["_start"] for ln in lines]
-    frame_at.mid = min(mids, key=lambda x: abs(x - total / 2)) + 0.8 if len(lines) > 6 else None
+    frame_at.mid = min(mids, key=lambda x: abs(x - total / 2)) + 0.8 if len(lines) > 6 and not D.SHORT else None
     preview = os.environ.get("STUDIO_PREVIEW") == "1"
     scale = 0.5 if preview else 1.0
     out = vdir / "out"

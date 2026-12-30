@@ -50,7 +50,12 @@ for i, ln in enumerate(lines):
     if re.search(r"\d", ln["say"]):
         Wn.append(f"line {i}: digits in narration - write numbers as words")
 total = R.build_timeline(vdir, video)
-if total < 6 * 60:
+if D.SHORT:
+    if total > 59:
+        P.append(f"a Short must stay under 59 s (now {total:.0f} s) - cut words")
+    elif total < 25:
+        Wn.append(f"very short Short: {total:.0f} s")
+elif total < 6 * 60:
     Wn.append(f"short for a long video: {total / 60:.1f} min")
 # draw every line at 3 moments
 D.set_theme(video.get("theme", "space"))
@@ -85,13 +90,14 @@ for i, ln in enumerate(lines):
             P.append(f"line {i} ({ln['scene']}): frame too dark (would count as a black frame) - brighten the background")
             break
     thumbs.append(fr)
-per = 8
+per = 4 if D.SHORT else 8
 for s in range(0, len(thumbs), per):
     rows = thumbs[s:s + per]
-    sheet = Image.new("RGB", (480 * 3, 270 * len(rows)))
+    th_, tw_ = rows[0][0].shape[:2]
+    sheet = Image.new("RGB", (tw_ * 3, th_ * len(rows)))
     for r, fr in enumerate(rows):
         for c, f in enumerate(fr):
-            sheet.paste(Image.fromarray(f), (c * 480, r * 270))
+            sheet.paste(Image.fromarray(f), (c * tw_, r * th_))
     sheet.save(qa / f"sheet_{s // per:02d}.png")
 if D.MISSING:
     P.append(f"characters the font cannot draw (would show as boxes): {''.join(sorted(D.MISSING))}")

@@ -196,3 +196,4 @@ from . import scenes_es  # noqa: E402,F401  (video 002 scenes)
 from . import scenes_sl  # noqa: E402,F401  (video 003 scenes)
 from . import scenes_vo  # noqa: E402,F401  (video 004 scenes)
 from . import scenes_mo  # noqa: E402,F401
+from . import shorts  # noqa: E402,F401  (YouTube Shorts scenes)

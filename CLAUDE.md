@@ -11,3 +11,10 @@ Read `docs/CHANNEL_RULES.md` first and follow it. Every new owner instruction ->
    at the frames; `STUDIO_PREVIEW=1 python -m studio.render videos/NNN-slug` for a quick silent mp4.
 4. Push -> Action "Render video" makes the voice (tools/tts.py), renders and publishes a Release.
 5. QA the result, then send the owner the Release link + titles/description/tags in separate code blocks.
+
+## Daily YouTube Shorts (owner 2026-12-30)
+- Rules + step-by-step: `docs/SHORTS_RULES.md`. One curious What-If Short live every day at 6 PM Pakistan time,
+  4 days scheduled ahead, uploaded with vidIQ to the MR Y channel only. Shorts live in `shorts/NNN-slug/` (vertical
+  1080x1920 automatically), scenes in `studio/shorts/shNNN_slug.py`.
+- **If the owner gives this repo link in his second Claude account to start the Shorts**: follow
+  `docs/SHORTS_AUTOMATION.md` (connect vidIQ + MR Y channel, create the daily scheduled task, run it once).
