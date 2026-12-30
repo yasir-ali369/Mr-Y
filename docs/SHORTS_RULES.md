@@ -69,3 +69,10 @@ The automation runs from the Claude account where the owner connected vidIQ + th
 | Short | Topic | Look | Music | Date live |
 |---|---|---|---|---|
 | 001-hole-through-earth | Jump into a hole through the Earth | pop-comic halftone (black outlines, sunburst rays, red/yellow/teal, kid in super suit) | adventure | 2026-12-30 (Zun9KB76ibc) |
+| 002-everyone-jumped | All 8 billion people jump at once | layered cut paper (drop shadows, paper grain, teal/coral/mustard, boy in orange hoodie + mint beanie) | adventure | 2026-12-31 (-oll3Y65puY) |
+| 003-swim-on-the-moon | Swimming pool on the Moon | retro space-age travel poster (smooth gradients, violet-peach sky, glowing aqua, gold letters, swimmer in striped shirt + yellow cap) | space | 2027-01-01 (U-oWIFkbCp8) |
+
+## Weekly reports
+- **2026-12-30** (pehli report): Channel par 8 subscribers, 28 din mein 49 views, sab "Black Hole" long video se
+  (average 48 second dekhi gayi, video 5:47 ki hai). Kya chala: seedha "What If You..." title. Kamzori: log jaldi chale
+  jate hain. Agla badlav: Shorts pehle second se action + har second naya scene; Shorts ke numbers agli report mein.
