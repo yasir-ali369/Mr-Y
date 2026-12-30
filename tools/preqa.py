@@ -57,6 +57,34 @@ if D.SHORT:
         Wn.append(f"very short Short: {total:.0f} s")
 elif total < 6 * 60:
     Wn.append(f"short for a long video: {total / 60:.1f} min")
+if D.SHORT:                                             # extra rules for Shorts (docs/SHORTS_RULES.md)
+    if "?" not in lines[0]["say"]:
+        P.append("line 0 must be a question hook")
+    for tt in yt.get("titles", []):
+        if not tt.endswith("#whatif") or "#shorts" in tt.lower() or len(tt) > 100:
+            P.append(f"title must end with #whatif, no #shorts, max 100 characters: {tt}")
+    if len(yt.get("hashtags", [])) != 3:
+        P.append("exactly 3 topic hashtags needed")
+    if "http" in yt.get("description", "") or "source" in yt.get("description", "").lower():
+        P.append("no sources or links in the description")
+    if video.get("music") not in R.MOODS:
+        P.append(f"unknown music mood {video.get('music')}")
+    from studio.sfx import SFX
+    if sum(len(ln.get("sfx", [])) for ln in lines) < len(lines):
+        P.append("too few sound effects (at least one per line on average)")
+    for i, ln in enumerate(lines):
+        for it in ln.get("sfx", []):
+            if it[0] not in SFX:
+                P.append(f"line {i}: unknown sound {it[0]}")
+            if isinstance(it[1], str) and it[1].lower() not in ln["say"].lower():
+                P.append(f"line {i}: sfx word '{it[1]}' is not spoken in this line")
+    # words the scene waits for must really be spoken, otherwise the animation lands at a guessed moment
+    import inspect
+    for i, ln in enumerate(lines):
+        if ln["scene"] in SCENES:
+            for w in re.findall(r'cue\w*\(line, "([^"]+)"', inspect.getsource(SCENES[ln["scene"]])):
+                if w.lower() not in ln["say"].lower():
+                    P.append(f"line {i} ({ln['scene']}): waits for the word '{w}' but it is not in the sentence")
 # draw every line at 3 moments
 D.set_theme(video.get("theme", "space"))
 field = D.make_starfield(seed=sum(map(ord, vdir.name)))
@@ -90,6 +118,26 @@ for i, ln in enumerate(lines):
             P.append(f"line {i} ({ln['scene']}): frame too dark (would count as a black frame) - brighten the background")
             break
     thumbs.append(fr)
+if D.SHORT:                                             # every half second: does the picture move? is all text readable?
+    seen, prev, T = set(), None, lines[0]["_start"]
+    while T < lines[-1]["_start"] + lines[-1]["_d"]:
+        i = max(k for k, ln in enumerate(lines) if ln["_start"] <= T)
+        cut = i + 1 < len(lines) and T > lines[i + 1]["_start"] - R.XF
+        D.TEXT_LOG = []
+        f = R.frame_at(T, lines, field, 0.25, cap).astype(np.int16)
+        tx, D.TEXT_LOG = D.TEXT_LOG, None
+        if prev is not None and np.abs(f - prev).mean() < 0.6:
+            P.append(f"{T:.1f} s ({lines[i]['scene']}): picture almost stands still")
+        prev = f
+        for a, t1 in enumerate([] if cut else tx):
+            s, x0, y0, x1, y1 = t1
+            if x0 < 20 or x1 > D.W - 20 or y0 < 120 or y1 > 1560:
+                seen.add(f"{lines[i]['scene']}: text '{s}' is cut off or under YouTube's buttons (keep x 20-{D.W - 20}, y 120-1560)")
+            for s2, a0, b0, a1, b1 in tx[a + 1:]:
+                if min(x1, a1) - max(x0, a0) > 8 and min(y1, b1) - max(y0, b0) > 8:
+                    seen.add(f"{lines[i]['scene']}: text '{s}' overlaps '{s2}'")
+        T += 0.5
+    P += sorted(seen)
 per = 4 if D.SHORT else 8
 for s in range(0, len(thumbs), per):
     rows = thumbs[s:s + per]

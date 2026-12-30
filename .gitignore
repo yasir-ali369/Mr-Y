@@ -1,4 +1,6 @@
 __pycache__/
 videos/*/out/
 videos/*/voice/
+shorts/*/out/
+shorts/*/voice/
 samples/

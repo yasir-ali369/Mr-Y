@@ -1,0 +1,98 @@
+"""Original sound effects, synthesised in code (no downloads, no copyright). In video.json a line may carry
+"sfx": [["whoosh", "jump"], ["boom", "happens", -0.1], ["ding", 0.0]]
+= [sound, spoken word (or seconds from the start of the line), optional shift in seconds]."""
+import wave
+
+import numpy as np
+
+SR = 44100
+_rng = np.random.default_rng(11)
+
+
+def _t(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def _noise(n, lo, hi):
+    """Band-limited noise."""
+    f = np.fft.rfft(_rng.standard_normal(n))
+    fr = np.fft.rfftfreq(n, 1 / SR)
+    f *= np.exp(-((np.log(np.maximum(fr, 1)) - np.log((lo * hi) ** 0.5)) / (0.5 * np.log(hi / lo) + 0.2)) ** 2)
+    x = np.fft.irfft(f, n)
+    return x / np.abs(x).max()
+
+
+def _sweep(t, f0, f1):
+    d = t[-1]
+    return np.sin(2 * np.pi * (f0 * t + (f1 - f0) * t * t / (2 * d)))
+
+
+def whoosh():
+    t = _t(0.55); e = np.sin(np.pi * t / 0.55) ** 2
+    return e * (0.45 * _noise(len(t), 300, 1400) + 0.55 * _noise(len(t), 1200, 5000) * (t / 0.55))
+
+
+def pop():
+    t = _t(0.16)
+    return _sweep(t, 320, 1150) * np.exp(-t * 24) * np.clip(t / 0.003, 0, 1)
+
+
+def boom():
+    t = _t(1.1)
+    return np.sin(2 * np.pi * (42 * t + 4.5 * (1 - np.exp(-t * 14)))) * np.exp(-t * 3.6) + 0.35 * _noise(len(t), 60, 500) * np.exp(-t * 9)
+
+
+def ding():
+    t = _t(1.0)
+    return sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in ((1318, .5, 5), (2637, .3, 7), (3951, .15, 10)))
+
+
+def riser():
+    t = _t(1.3); e = (t / 1.3) ** 2 * np.clip((1.3 - t) / 0.04, 0, 1)
+    return e * (0.5 * _sweep(t, 180, 900) + 0.5 * _noise(len(t), 800, 5000))
+
+
+def sizzle():
+    t = _t(1.4); e = np.clip(t / 0.15, 0, 1) * np.clip((1.4 - t) / 0.7, 0, 1)
+    return 0.7 * e * _noise(len(t), 3000, 9000) * (0.7 + 0.3 * np.sin(2 * np.pi * 23 * t))
+
+
+def thud():
+    t = _t(0.3)
+    return np.sin(2 * np.pi * (70 * t + 2.2 * (1 - np.exp(-t * 30)))) * np.exp(-t * 14)
+
+
+def tick():
+    t = _t(0.05)
+    return 0.6 * np.sin(2 * np.pi * 2300 * t) * np.exp(-t * 110)
+
+
+def splash():
+    t = _t(0.7)
+    return _noise(len(t), 500, 4000) * np.exp(-t * 7) * np.clip(t / 0.01, 0, 1)
+
+
+SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash)}
+
+
+def track(lines, total, path, cue):
+    """Mix every line's sfx into one wav. Returns False when the video uses none."""
+    out = np.zeros(int(total * SR) + SR * 2, dtype=np.float32)
+    n = 0
+    for ln in lines:
+        for item in ln.get("sfx", []):
+            name, at, shift = item[0], item[1], (item[2] if len(item) > 2 else 0.0)
+            sec = at if isinstance(at, (int, float)) else cue(ln, at) * ln["_d"]
+            a = max(0, int((ln["_start"] + sec + shift) * SR))
+            x = SFX[name]().astype(np.float32)
+            x = x / max(1e-6, np.abs(x).max())
+            x = x[: max(0, len(out) - a)]
+            out[a:a + len(x)] += x
+            n += 1
+    if not n:
+        return False
+    out = np.tanh(out[: int(total * SR)] * 0.8)
+    with wave.open(str(path), "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((out * 32767).astype(np.int16).tobytes())
+    return True

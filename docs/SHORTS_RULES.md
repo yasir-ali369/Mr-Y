@@ -3,8 +3,8 @@
 The owner (Yasir) asked for the **same automation as the Infinite Uplift daily shorts**, for MR Y:
 curious "What if this happened / what if you did that" Shorts, **all MR Y rules the same**, one Short goes
 **live every day at 6:00 PM Pakistan time (18:00 Asia/Karachi)**, uploaded through **vidIQ**.
-MR Y runs from the owner's **second Claude account** (its own vidIQ account with only the MR Y channel), because
-the first Claude account's vidIQ is used by Infinite Uplift. NEVER upload an MR Y Short to any other channel.
+The automation runs from the Claude account where the owner connected vidIQ + the MR Y channel (owner 2026-12-30:
+"is account se"). Only ONE account may run it, never two. NEVER upload an MR Y Short to any other channel.
 
 ## Rules for every Short
 1. **Topic**: a curious What-If that is fun in under a minute ("What if you jumped into a hole through the Earth?",
@@ -20,8 +20,13 @@ the first Claude account's vidIQ is used by Infinite Uplift. NEVER upload an MR 
 6. **Look**: every Short has its **own new animation style and colours that fit its script** (see "Looks used" —
    never reuse one), detailed characters, ordinary people for Earth/body topics (astronaut only in space topics).
    Animation acts out every sentence and moves every second with the narration (`cue(line, "word")`).
+   Top quality (owner 2026-12-30: "animation kamal ki ho, har second mein"): a detailed character (moving limbs, face,
+   blinking, cloth in the wind), moving background layers, camera moves, something new at least every 2 seconds. Story
+   logic must be right (direction, side, clothes stay the same from scene to scene). All text between y 120 and 1560
+   and 20 px from the sides (YouTube's buttons cover the rest). `sh001_hole.py` is the quality bar, not a look to copy.
 7. **Sound**: Andrew voice (`edge:en-US-AndrewNeural`), music mood that fits the Short (`danger`, `mystery`,
-   `calm`, `space`, `earth`, `body`, or add a new mood in `render.music()`); no subtitles in the video; Y-in-circle
+   `calm`, `space`, `earth`, `body`, `adventure` = fast with drums, or add a new mood in `render.music()`); original **sound effects** on the
+   spoken words (`"sfx": [["whoosh", "jump"], ...]`, sounds in `studio/sfx.py`); no subtitles in the video; Y-in-circle
    watermark (automatic).
 8. **YouTube text** (video.json `youtube`): title = curiosity title + `#whatif` at the end (NEVER `#shorts`);
    short description (2-3 sentences + comment question); tags; `hashtags` = 3 topic hashtags (publish.py adds
@@ -41,10 +46,12 @@ the first Claude account's vidIQ is used by Infinite Uplift. NEVER upload an MR 
    Keep the top-left corner (watermark) clear.
 3. `shorts/NNN-slug/video.json` with `"format": "short"`, lines, voice, music, sources, thumbnail, youtube.
 4. `python tools/preqa.py shorts/NNN-slug` -> 0 PROBLEM; LOOK at every `out/qa/sheet_NN.png` and fix overlaps,
-   empty or dark frames, things too small for a phone. Delete `out/` before committing.
+   empty or dark frames, things too small for a phone. preqa also checks every half second: movement, cut-off or
+   overlapping text, cue words that are never spoken. Also watch a silent preview (`STUDIO_PREVIEW=1 python -m studio.render ...`).
 5. Commit + push to `main` -> Action **Render video** makes voice + video -> Release `NNN-slug`
    (`https://github.com/yasir-ali369/Mr-Y/releases/download/NNN-slug/NNN-slug.mp4`) and the record on branch `videos`.
-   Check its `===== VIDEO QA =====` (0 problems, -14 LUFS) and a few frames of the mp4.
+   A video with QA problems is NOT published (the Action turns red; fix and push again). Then LOOK at
+   `NNN-slug/qa_sheet.jpg` on branch `videos` (one picture per second of the real video) before uploading.
 6. Upload with vidIQ: `vidiq_video_upload` with that Release mp4 URL -> YouTube post on the MR Y channel scheduled
    for 18:00 Asia/Karachi on the next free date, settings of rule 9, title/description from the Release `youtube.md`
    (first title). Confirm on YouTube that it is scheduled for the right time.
@@ -53,4 +60,4 @@ the first Claude account's vidIQ is used by Infinite Uplift. NEVER upload an MR 
 ## Looks used (never repeat)
 | Short | Topic | Look | Music | Date live |
 |---|---|---|---|---|
-| 001-hole-through-earth | Jump into a hole through the Earth | pop-comic halftone (cream newsprint, black outlines, red/yellow/teal) | danger | (not uploaded yet) |
+| 001-hole-through-earth | Jump into a hole through the Earth | pop-comic halftone (black outlines, sunburst rays, red/yellow/teal, kid in super suit) | adventure | (not uploaded yet) |

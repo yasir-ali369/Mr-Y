@@ -1,10 +1,10 @@
-# Starting the MR Y daily Shorts automation (for the owner's second Claude account)
+# Starting the MR Y daily Shorts automation
 
-The owner opens a chat in his **second Claude account** and gives this repo link: `https://github.com/yasir-ali369/Mr-Y`.
-Claude there does this, in Roman Urdu, step by step:
+Runs from ONE Claude account: the one where the owner connects vidIQ (owner 2026-12-30). Check the scheduled tasks first
+and never create a second one. Claude does this, in Roman Urdu, step by step:
 
 1. Check vidIQ (`vidiq_user_channels`). If vidIQ is not connected, tell the owner: Settings -> Connectors -> vidIQ ->
-   connect with his NEW vidIQ account. Then `vidiq_connect_youtube_channel` -> he picks the **MR Y** channel.
+   connect. Then `vidiq_connect_youtube_channel` -> he picks the **MR Y** channel.
    Only continue when `vidiq_user_channels` shows the MR Y channel (note its channel id here: `UC...`).
 2. Create ONE scheduled task (name "MR Y daily short"), every day at about 11:40 Asia/Karachi
    (`CRON_TZ=Asia/Karachi 41 11 * * *`), with the prompt below (fill in the channel id).
@@ -25,8 +25,8 @@ wait for his approval, keep 4 days scheduled ahead, message him only in an emerg
    waiting, at most 2 in this run. Quality before number.
 3. Make each Short exactly by "How a Short is made" in docs/SHORTS_RULES.md: new curious What-If topic, researched,
    interactive question hook, new look and colours that fit the script, detailed characters matching every sentence,
-   fitting music, preqa 0 PROBLEM and every contact sheet checked by eye and fixed, push, wait for the Render video
-   Action, check its VIDEO QA. Push after every step so a cut-off run can continue.
+   fitting music and sound effects, preqa 0 PROBLEM and every contact sheet checked by eye and fixed, push, wait for the Render video
+   Action, check its VIDEO QA and look at qa_sheet.jpg. Push after every step so a cut-off run can continue.
 4. Upload with vidIQ ONLY to the MR Y channel: public at 18:00 Asia/Karachi on its date, category Science &
    Technology (28), English (US), not made for kids, altered content No (clearly cartoon drawings), title (with
    #whatif, never #shorts) and description from the Release youtube.md. Confirm on YouTube it is scheduled at the

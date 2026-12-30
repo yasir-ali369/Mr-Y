@@ -70,22 +70,42 @@ def write_extras(vdir, video, lines, total, field):
     (out / "youtube.md").write_text("\n".join(md), encoding="utf-8")
 
 
-def video_qa(mp4, total, lines):
+def video_qa(mp4, total, lines, out=None):
+    """QA of the finished mp4. Returns the problems; render.py stops (nothing is published) when there are any."""
     probs = []
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mp4), "-af", "ebur128=framelog=quiet", "-f", "null", "-"],
-                       capture_output=True, text=True).stderr
-    lufs = next((float(x.split()[1]) for x in r.splitlines() if x.strip().startswith("I:")), None)
+
+    def ff(*a):
+        return subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mp4), *a, "-f", "null", "-"], capture_output=True, text=True).stderr
+
+    lufs = next((float(x.split()[1]) for x in ff("-af", "ebur128=framelog=quiet").splitlines() if x.strip().startswith("I:")), None)
     if lufs is None or abs(lufs + 14) > 1.5:
         probs.append(f"loudness {lufs} LUFS (target -14)")
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mp4), "-vf", "blackdetect=d=0.5:pix_th=0.05", "-an",
-                        "-f", "null", "-"], capture_output=True, text=True).stderr
-    if "black_start" in r:
+    if "black_start" in ff("-vf", "blackdetect=d=0.5:pix_th=0.05", "-an"):
         probs.append("black frames found")
     missing = [i for i, ln in enumerate(lines) if "_wav" not in ln]
     if missing:
         probs.append(f"lines without voice: {missing}")
+    info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(mp4)],
+                                     capture_output=True, text=True).stdout)
+    v = next(s for s in info["streams"] if s["codec_type"] == "video")
+    if (v["width"], v["height"]) != (D.W, D.H):
+        probs.append(f"size {v['width']}x{v['height']}, must be {D.W}x{D.H}")
+    dur = float(info["format"]["duration"])
+    if abs(dur - total) > 0.7:
+        probs.append(f"file is {dur:.1f} s but the story is {total:.1f} s")
+    if D.SHORT:
+        if dur > 59:
+            probs.append(f"Short is {dur:.1f} s with the real voice (max 59)")
+        for x in ff("-vf", "freezedetect=n=0.0005:d=0.9", "-an").splitlines():
+            if "freeze_start" in x and float(x.split()[-1]) < total - 1.2:
+                probs.append(f"picture stands still at {float(x.split()[-1]):.1f} s")
+    if D.SHORT and out:                         # one picture per second of the REAL video, to look at before uploading
+        rows = -(-int(dur) // 10)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", f"fps=1,scale=216:-1,tile=10x{rows}",
+                        "-frames:v", "1", "-q:v", "4", str(out / "qa_sheet.jpg")], check=True)
     print("===== VIDEO QA =====")
     print(f"length {ts(total)}, lines {len(lines)}, loudness {lufs} LUFS, problems {len(probs)}")
     for p in probs:
         print("PROBLEM:", p)
-    print("===== END QA =====")
+    print("===== END QA =====", flush=True)
+    return probs

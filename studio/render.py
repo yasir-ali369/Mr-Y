@@ -1,12 +1,11 @@
 """MR Y renderer: video.json -> timeline (one scene per narration line) -> cairo frames -> mp4 with voice,
-original music, burned word-by-word captions, thumbnail and upload notes.
+original music + sound effects, thumbnail and upload notes.
 
 python -m studio.render videos/000-demo-black-hole            # full render (voice wavs if present)
 STUDIO_PREVIEW=1 python -m studio.render videos/...           # 0.5 scale, quick look
 python -m studio.render videos/... --frames 3,12,30           # just save a few frames (seconds) as PNG
 """
 import json
-import math
 import os
 import subprocess
 import sys
@@ -17,10 +16,11 @@ import cairocffi as cairo
 import numpy as np
 
 from . import draw as D
-from .scenes import SCENES
+from . import sfx
+from .scenes import SCENES, cue
 
 FPS = 24
-XF = 0.35          # crossfade between lines (s)
+XF = 0.22 if D.SHORT else 0.35          # crossfade between lines (s)
 
 
 def wav_len(p):
@@ -81,7 +81,10 @@ def caption_chunks(say, start, dur, wt=None):
     return words, times, chunks
 
 
-def music(total, path, seed=1, bpm=96, mood="space"):
+MOODS = ("space", "earth", "body", "danger", "mystery", "calm", "adventure")
+
+
+def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
     """Original CURIOUS score (owner rule 2026-12-24: curious background music in every video, all the way through):
     a soft plucked arpeggio (marimba-like) over a warm pad and sub, playful-mysterious chords.
     The seed (video slug) changes key, chord order and rhythm, so every video gets its own track."""
@@ -107,8 +110,11 @@ def music(total, path, seed=1, bpm=96, mood="space"):
     elif mood == "calm":                                  # gentle wonder (sleep, nature): soft and slow
         prog = [[0, 4, 7, 14], [5, 9, 12, 16], [-5, -1, 2, 7], [-3, 0, 4, 11]]
         bpm = 76
+    elif mood == "adventure":                             # fast, heroic, fun (falling, flying, racing): full beat
+        prog = [[0, 3, 7, 12], [-4, 0, 3, 8], [3, 7, 10, 15], [-2, 2, 5, 10]]
+        bpm = 126
     beat = 60.0 / bpm
-    order = rng.permutation(len(prog)).tolist()
+    order = rng.permutation(len(prog)).tolist() if mood != "adventure" else [0, 1, 2, 3]
     out = np.zeros(n, dtype=np.float32)
     bar = beat * 4
     step = beat / 2                                          # 8th-note plucks
@@ -144,6 +150,33 @@ def music(total, path, seed=1, bpm=96, mood="space"):
         for k in range(int(total / beat)):
             a = int(k * beat * sr); e = min(n, a + dl)
             out[a:e] += 0.16 * drum[: e - a] * (1.0 if k % 4 == 0 else 0.55)
+    if mood == "adventure":                               # drums + driving bass start at `drop` (second line), hook stays light
+        def hit(at, x, vol):
+            a = int(at * sr); e = min(n, a + len(x))
+            if a < n:
+                out[a:e] += (vol * x[: e - a]).astype(np.float32)
+        tk = np.arange(int(0.28 * sr)) / sr
+        kick = np.sin(2 * np.pi * (48 * tk + 3.2 * (1 - np.exp(-tk * 32)))) * np.exp(-tk * 11)
+        ns = rng.standard_normal(len(tk))
+        snare = (ns - np.convolve(ns, np.ones(12) / 12, mode="same")) * np.exp(-tk * 20) * 0.5 + np.sin(2 * np.pi * 190 * tk) * np.exp(-tk * 26) * 0.5
+        hat = np.diff(ns, prepend=0) * np.exp(-tk * 75) * 0.4
+        tb8 = np.arange(int(step * sr)) / sr
+        for k in range(int(total / step)):
+            at = k * step
+            if at > total - 1.2:
+                break
+            if at < drop:
+                if k % 4 == 0:
+                    hit(at, kick, 0.12)
+                continue
+            if k % 4 == 0 or k % 16 == 11:
+                hit(at, kick, 0.26)
+            if k % 8 == 4:
+                hit(at, snare, 0.16)
+            hit(at, hat, 0.05 if k % 2 else 0.03)
+            f = key / 4 * 2 ** (prog[order[int(at // bar) % len(prog)]][0] / 12)
+            bass = (np.sin(2 * np.pi * f * tb8) + 0.4 * np.sin(4 * np.pi * f * tb8)) * np.exp(-tb8 * 5) * np.clip(tb8 / 0.005, 0, 1)
+            hit(at, bass, 0.15)
     if mood == "space":                                   # airy high shimmer = cosmic feel
         sh = rng.standard_normal(n).astype(np.float32)
         sh = np.convolve(sh, np.ones(8) / 8, mode="same")
@@ -175,6 +208,12 @@ def voice_track(lines, total, path):
     return have
 
 
+def to_rgb(surf):
+    surf.flush()
+    a = np.ndarray((surf.get_height(), surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :surf.get_width()]
+    return a[:, :, [2, 1, 0]].copy()      # BGRA -> RGB
+
+
 def frame_at(T, lines, field, scale, cap):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(D.W * scale), int(D.H * scale))
     ctx = cairo.Context(surf)
@@ -196,9 +235,22 @@ def frame_at(T, lines, field, scale, cap):
     nxt = idx + 1
     if nxt < len(lines) and T > lines[nxt]["_start"] - XF:
         k = (T - (lines[nxt]["_start"] - XF)) / XF
-        draw_line(idx, 1 - k)
+        if not D.SHORT:
+            draw_line(idx, 1 - k)
         # next line drawn at u=0 during the crossfade
         ln = lines[nxt]
+        if D.SHORT:                                   # Shorts: clean fast panel wipe (a crossfade looks muddy on a phone)
+            e = k * k * (3 - 2 * k)
+            dx, dy = ((0, 1), (1, 0), (0, -1), (-1, 0))[nxt % 4]
+            draw_line(idx, 1.0)
+            ctx.save()
+            ctx.translate(dx * (1 - e) * D.W, dy * (1 - e) * D.H)
+            ctx.rectangle(0, 0, D.W, D.H)
+            ctx.clip()
+            SCENES[ln["scene"]](ctx, 0.0, 0.0, ln)
+            ctx.restore()
+            D.watermark(ctx)
+            return to_rgb(surf)
         ctx.push_group()
         SCENES[ln["scene"]](ctx, 0.0, 0.0, ln)
         ctx.pop_group_to_source()
@@ -220,9 +272,7 @@ def frame_at(T, lines, field, scale, cap):
             ch = next(c for c in chunks if active in c)
             D.caption(ctx, [words[i] for i in ch], ch.index(active))
             break
-    surf.flush()
-    a = np.ndarray((surf.get_height(), surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :surf.get_width()]
-    return a[:, :, [2, 1, 0]].copy()      # BGRA -> RGB
+    return to_rgb(surf)
 
 
 def main():
@@ -252,8 +302,16 @@ def main():
         return
     print(f"{vdir.name}: {len(lines)} lines, {total:.1f}s")
     mpath, vpath = out / "music.wav", out / "voice.wav"
-    music(total, mpath, seed=sum(map(ord, vdir.name)), mood=video.get("music", "space"))
+    music(total, mpath, seed=sum(map(ord, vdir.name)), mood=video.get("music", "space"),
+          drop=lines[1]["_start"] if len(lines) > 1 else 0.0)
     has_voice = voice_track(lines, total, vpath)
+    spath = out / "sfx.wav"
+    has_sfx = sfx.track(lines, total, spath, cue)
+    if has_sfx:                                          # effects ride on the music stem, so both duck under the voice
+        mixed = out / "bed.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mpath), "-i", str(spath), "-filter_complex",
+                        "[0:a][1:a]amix=inputs=2:normalize=0:weights=1 0.55,alimiter=limit=0.95", str(mixed)], check=True)
+        mpath = mixed
     w, h = int(D.W * scale), int(D.H * scale)
     silent = out / "silent.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -266,7 +324,8 @@ def main():
         if f % (FPS * 10) == 0:
             print(f"  {f / FPS:5.1f}s / {total:.1f}s", flush=True)
     p.stdin.close()
-    p.wait()
+    if p.wait():
+        sys.exit("ffmpeg could not encode the picture")
     final = out / f"{vdir.name}.mp4"
     if has_voice:
         flt = ("[1:a]volume=0.42[m];[2:a]asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.06:ratio=1.8:release=500[md];"
@@ -283,7 +342,8 @@ def main():
     write_extras(vdir, video, lines, total, field)
     print("done ->", final, "(voice)" if has_voice else "(no voice: preview)")
     if has_voice:
-        video_qa(final, total, lines)
+        if video_qa(final, total, lines, out):
+            sys.exit(1)                                  # a video with problems is never published
 
 
 if __name__ == "__main__":

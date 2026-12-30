@@ -16,5 +16,5 @@ Read `docs/CHANNEL_RULES.md` first and follow it. Every new owner instruction ->
 - Rules + step-by-step: `docs/SHORTS_RULES.md`. One curious What-If Short live every day at 6 PM Pakistan time,
   4 days scheduled ahead, uploaded with vidIQ to the MR Y channel only. Shorts live in `shorts/NNN-slug/` (vertical
   1080x1920 automatically), scenes in `studio/shorts/shNNN_slug.py`.
-- **If the owner gives this repo link in his second Claude account to start the Shorts**: follow
+- **To start the Shorts automation** (one Claude account only): follow
   `docs/SHORTS_AUTOMATION.md` (connect vidIQ + MR Y channel, create the daily scheduled task, run it once).

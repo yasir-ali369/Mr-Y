@@ -24,6 +24,19 @@ _CMAP = None
 MISSING = set()          # characters the font can't draw -> tools/preqa.py reports them (no tofu boxes on screen)
 
 
+TEXT_LOG = None          # preqa sets this to a list: every (text, x0, y0, x1, y1) drawn, in canvas pixels
+
+
+def note_text(ctx, s, x0, y0, x1, y1, alpha=1.0):
+    """Shorts scenes report their lettering here so preqa can find cut-off, hidden or overlapping text."""
+    _chk(s)
+    if TEXT_LOG is None or alpha < 0.6:
+        return
+    p = [ctx.user_to_device(x, y) for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))]
+    k = ctx.get_target().get_width() / W
+    TEXT_LOG.append((s, min(a for a, _ in p) / k, min(b for _, b in p) / k, max(a for a, _ in p) / k, max(b for _, b in p) / k))
+
+
 def _chk(s):
     global _CMAP
     if _CMAP is None:

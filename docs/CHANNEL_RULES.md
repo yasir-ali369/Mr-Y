@@ -78,5 +78,6 @@
 
 ## Owner rules 2026-12-30 — PERMANENT
 - **Daily Shorts**: same automation as Infinite Uplift for MR Y — curious What-If Shorts, all rules the same, one live
-  every day at **6:00 PM Pakistan time**, uploaded via vidIQ (MR Y's own vidIQ account, in the owner's second Claude
-  account). Full rules: `docs/SHORTS_RULES.md`; setup: `docs/SHORTS_AUTOMATION.md`.
+  every day at **6:00 PM Pakistan time**, uploaded via vidIQ from the Claude account where the owner connects it. Full rules: `docs/SHORTS_RULES.md`; setup: `docs/SHORTS_AUTOMATION.md`.
+- **Shorts get the same solid QA as long videos**, excellent animation in every second, music and sound effects that fit
+  the topic. Major mistakes are fixed right away. Long videos 001-004 stay as they are (old logo, already uploaded).
