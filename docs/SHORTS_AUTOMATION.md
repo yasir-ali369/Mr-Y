@@ -1,5 +1,8 @@
 # Starting the MR Y daily Shorts automation
 
+**RUNNING since 2026-12-30** (scheduled task "MR Y daily short", 11:41 Asia/Karachi). Channel: Mr Y, @mr-y36,
+`UCDtfwODaCWZssMdVU8X_tYw`. vidIQ free plan: max 3 YouTube uploads a day. Do not create a second task.
+
 Runs from ONE Claude account: the one where the owner connects vidIQ (owner 2026-12-30). Check the scheduled tasks first
 and never create a second one. Claude does this, in Roman Urdu, step by step:
 

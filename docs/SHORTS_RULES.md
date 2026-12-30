@@ -68,4 +68,4 @@ The automation runs from the Claude account where the owner connected vidIQ + th
 ## Looks used (never repeat)
 | Short | Topic | Look | Music | Date live |
 |---|---|---|---|---|
-| 001-hole-through-earth | Jump into a hole through the Earth | pop-comic halftone (black outlines, sunburst rays, red/yellow/teal, kid in super suit) | adventure | (not uploaded yet) |
+| 001-hole-through-earth | Jump into a hole through the Earth | pop-comic halftone (black outlines, sunburst rays, red/yellow/teal, kid in super suit) | adventure | 2026-12-30 (Zun9KB76ibc) |
