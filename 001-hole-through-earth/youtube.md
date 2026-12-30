@@ -28,4 +28,4 @@ what if, hole through the earth, fall through the earth, center of the earth, gr
 Short • Audience: not made for kids • Category: Science & Technology • Language: English (United States) • Altered content: No
 ```
 
-Video length: 0:44
+Video length: 0:45
