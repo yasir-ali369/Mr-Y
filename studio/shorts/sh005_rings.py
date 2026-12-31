@@ -750,9 +750,9 @@ def sh5_alaska(sc, u, t, line):
     for i in range(60):                                                               # snowfall
         x0, y0, v = r.randrange(PW), r.randrange(PH), r.uniform(18, 44)
         sc.rect((x0 + 8 * math.sin(t + i)) % PW, (y0 + t * v) % PH, 1 + i % 2, 1 + i % 2, WHITE)
-    card(sc, 6, 128 - 20, pop(u, k0) * (1 - seg(u, k1 - .1, k1 - .02)), 64.5, -165, t)
+    card(sc, 6, 128 - 20, pop(u, min(k0, .08)) * (1 - seg(u, k1 - .06, k1)), 64.5, -165, t)
     if u < k1 - .02:
-        sc.text("ALASKA", 30, GOLD, 4, pop(u, k0))
+        sc.text("ALASKA", 30, GOLD, 4, pop(u, min(k0, .06)))
     else:
         sc.text("BARELY THERE!", 30, GOLD, 2, pop(u, k1))
         sc.text("PEEK-A-BOO", 50, CREAM, 2, pop(u, k2))
@@ -874,13 +874,14 @@ def sh5_rock(sc, u, t, line):
                 sc.disc(x + 5 * math.sin(i + q) + 16 * e, y - 26 * e, 3.4 * (1 - e), mix(PALE, INDIGO, e))
         if new > 0:
             chunk(sc, x, y, rr * new * (1 + .25 * math.sin(new * PI)), ROCK, i, t * (1 + i % 3) * (.5 if i % 2 else -.5))
-    if u < k1 - .1:
+    kc = min(cue(line, "close", .5), k1 - .08)
+    if u < kc - .02:
         sc.text("SATURN: ICE", 30, PALE, 2, pop(u, min(k0, .12)))
-    elif u < k2 - .05:
-        sc.text("TOO CLOSE TO", 28, CREAM, 2, pop(u, k1 - .08))
-        sc.text("THE SUN!", 47, GOLD, 3, pop(u, k1))
+    elif u < k2 - .03:
+        sc.text("TOO CLOSE TO", 28, CREAM, 2, pop(u, kc, .06))
+        sc.text("THE SUN!", 47, GOLD, 3, pop(u, k1 - .02, .05))
     else:
-        sc.text("EARTH: ROCK!", 30, PEACH, 2, pop(u, k2 - .03))
+        sc.text("EARTH: ROCK!", 30, PEACH, 2, pop(u, k2 - .01, .05))
 
 
 @scene
