@@ -1,0 +1,3 @@
+===== VIDEO QA =====
+length 0:49, lines 10, loudness -15.1 LUFS, problems 0
+===== END QA =====
