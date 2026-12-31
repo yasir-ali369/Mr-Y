@@ -35,3 +35,4 @@
   {"scene": "sh5_end", "say": "Would you want rings in your sky? Comment below, and subscribe for more!", "sfx": [["blip", 0.05], ["coin", "rings"], ["pop", "comment"], ["ding", "subscribe"]]}
  ]
 }
+
