@@ -81,7 +81,7 @@ def caption_chunks(say, start, dur, wt=None):
     return words, times, chunks
 
 
-MOODS = ("space", "earth", "body", "danger", "mystery", "calm", "adventure")
+MOODS = ("space", "earth", "body", "danger", "mystery", "calm", "adventure", "arcade")
 
 
 def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
@@ -113,8 +113,11 @@ def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
     elif mood == "adventure":                             # fast, heroic, fun (falling, flying, racing): full beat
         prog = [[0, 3, 7, 12], [-4, 0, 3, 8], [3, 7, 10, 15], [-2, 2, 5, 10]]
         bpm = 126
+    elif mood == "arcade":                                # retro video game: bouncy, bright chip-tune
+        prog = [[0, 4, 7, 12], [-3, 0, 4, 9], [5, 9, 12, 17], [7, 11, 14, 19]]
+        bpm = 128
     beat = 60.0 / bpm
-    order = rng.permutation(len(prog)).tolist() if mood != "adventure" else [0, 1, 2, 3]
+    order = rng.permutation(len(prog)).tolist() if mood not in ("adventure", "arcade") else [0, 1, 2, 3]
     out = np.zeros(n, dtype=np.float32)
     bar = beat * 4
     step = beat / 2                                          # 8th-note plucks
@@ -129,6 +132,8 @@ def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
         f = key * 2 ** ((ch[pattern[k % 8]] + 12 * (k % 16 >= 8)) / 12)
         env = np.exp(-tt * 6.5) * np.clip(tt / 0.004, 0, 1)
         tone = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * 4 * f * tt) * np.exp(-tt * 18)) * env
+        if mood == "arcade":                              # soft square wave instead of the marimba
+            tone = np.tanh(2.2 * np.sin(2 * np.pi * f * tt)) * np.exp(-tt * 9) * np.clip(tt / 0.003, 0, 1) * 0.55
         vel = 0.10 if k % 2 == 0 else 0.07
         a = int(start * sr)
         e = min(n, a + pl_len)
@@ -177,6 +182,22 @@ def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
             f = key / 4 * 2 ** (prog[order[int(at // bar) % len(prog)]][0] / 12)
             bass = (np.sin(2 * np.pi * f * tb8) + 0.4 * np.sin(4 * np.pi * f * tb8)) * np.exp(-tb8 * 5) * np.clip(tb8 / 0.005, 0, 1)
             hit(at, bass, 0.15)
+    if mood == "arcade":                                  # triangle bass + light noise beat, from the second line on
+        tb8 = np.arange(int(step * sr)) / sr
+        ns = rng.standard_normal(len(tb8))
+        for k in range(int(total / step)):
+            at = k * step
+            if at > total - 1.2:
+                break
+            a = int(at * sr); e = min(n, a + len(tb8))
+            f = key / 2 * 2 ** (prog[order[int(at // bar) % len(prog)]][0] / 12) * (2 if k % 4 == 3 else 1)
+            tri = 2 / np.pi * np.arcsin(np.sin(2 * np.pi * f / 2 * tb8)) * np.exp(-tb8 * 4) * np.clip(tb8 / 0.004, 0, 1)
+            out[a:e] += (0.15 * tri[: e - a]).astype(np.float32)
+            if at >= drop:
+                hit = np.diff(ns, prepend=0) * np.exp(-tb8 * (22 if k % 4 == 2 else 80))
+                out[a:e] += ((0.05 if k % 4 == 2 else 0.02) * hit[: e - a]).astype(np.float32)
+                if k % 4 == 0:
+                    out[a:e] += (0.2 * np.sin(2 * np.pi * (50 * tb8 + 2.6 * (1 - np.exp(-tb8 * 30)))) * np.exp(-tb8 * 12))[: e - a].astype(np.float32)
     if mood == "space":                                   # airy high shimmer = cosmic feel
         sh = rng.standard_normal(n).astype(np.float32)
         sh = np.convolve(sh, np.ones(8) / 8, mode="same")

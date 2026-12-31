@@ -25,7 +25,7 @@ The automation runs from the Claude account where the owner connected vidIQ + th
    logic must be right (direction, side, clothes stay the same from scene to scene). All text between y 120 and 1560
    and 20 px from the sides (YouTube's buttons cover the rest). `sh001_hole.py` is the quality bar, not a look to copy.
 7. **Sound**: Andrew voice (`edge:en-US-AndrewNeural`), music mood that fits the Short (`danger`, `mystery`,
-   `calm`, `space`, `earth`, `body`, `adventure` = fast with drums, or add a new mood in `render.music()`); original **sound effects** on the
+   `calm`, `space`, `earth`, `body`, `adventure` = fast with drums, `arcade` = retro video game, or add a new mood in `render.music()`); original **sound effects** on the
    spoken words (`"sfx": [["whoosh", "jump"], ...]`, sounds in `studio/sfx.py`); no subtitles in the video; Y-in-circle
    watermark (automatic).
 8. **YouTube text** (video.json `youtube`): title = curiosity title + `#whatif` at the end (NEVER `#shorts`);

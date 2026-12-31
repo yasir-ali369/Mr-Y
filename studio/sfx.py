@@ -81,7 +81,19 @@ def bubbles():
     return out
 
 
-SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash, bubbles)}
+def blip():
+    """Retro game menu blip."""
+    t = _t(0.12)
+    return np.tanh(3 * _sweep(t, 520, 780)) * np.exp(-t * 22) * np.clip(t / 0.003, 0, 1)
+
+
+def coin():
+    """Retro game two-note pick-up."""
+    t = _t(0.55); f = np.where(t < 0.08, 988.0, 1319.0)
+    return np.tanh(2.5 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-np.clip(t - 0.08, 0, None) * 8) * np.clip(t / 0.003, 0, 1)
+
+
+SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash, bubbles, blip, coin)}
 
 
 def track(lines, total, path, cue):

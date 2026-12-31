@@ -1,0 +1,37 @@
+{
+ "title": "What If Earth Had Rings Like Saturn?",
+ "format": "short", "category": "space", "theme": "space", "music": "arcade",
+ "voice": "edge:en-US-AndrewNeural", "speed": 1.0,
+ "sources": [
+  "Live Science 'What if Earth had rings?' - thin line rising straight up from the horizon at Quito; giant arch at temperate latitudes; a hump on the horizon near the Arctic Circle; rings neither rise nor set; no ice, it would sublime away; rings cast shadows on the winter hemisphere, winters might be colder: https://www.livescience.com/what-if-earth-had-rings.html",
+  "HowStuffWorks - rings would reflect so much sunlight that nights would be a gentle twilight: https://science.howstuffworks.com/science-vs-myth/what-if/what-if-earth-had-rings.htm",
+  "Gizmodo / Ron Miller - views from Quito, Guatemala, Washington DC and Nome, Alaska: https://gizmodo.com/if-earth-had-a-ring-like-saturn-508750253",
+  "Monash University 2024 (Tomkins et al., Earth and Planetary Science Letters) - Earth may have had a ring 466 million years ago after an asteroid broke up inside the Roche limit; 21 craters, all within 30 degrees of the equator (hypothesis): https://www.monash.edu/science/news-events/news/2024/earth-may-have-had-a-ring-system-466-million-years-ago",
+  "Smithsonian Magazine - same study, other scientists say more data is needed: https://www.smithsonianmag.com/smart-news/did-earth-once-have-a-ring-like-saturn-geologists-find-evidence-for-a-halo-of-orbiting-space-rocks-466-million-years-ago-180985098/",
+  "Own calculation: every sky view is ray-traced from the latitude (0, 40.7, 64.5 degrees) to a ring of 1.75-2.75 Earth radii above the equator, with Earth's shadow"
+ ],
+ "thumbnail": {"scene": "thumb_sh5", "alts": []},
+ "youtube": {
+  "titles": [
+   "What If Earth Had Rings Like Saturn? #whatif",
+   "What If Earth Had Rings? The View From Your Street #whatif",
+   "Did Earth Once Have Rings Like Saturn? #whatif"
+  ],
+  "description": "What if Earth had rings like Saturn? See them from Ecuador, New York and Alaska, find out why midnight would glow like twilight and winters could get colder, and why scientists think Earth may have already had a ring 466 million years ago.\n\nWould you want rings in your sky? Tell us in the comments!",
+  "tags": ["what if earth had rings", "what if earth had rings like saturn", "earth with rings", "earth with rings like saturn", "saturn rings", "earth ring 466 million years ago", "planetary rings", "saturn", "what if", "space facts", "space shorts", "solar system", "astronomy", "science facts"],
+  "hashtags": ["#Earth", "#Saturn", "#Space"],
+  "settings": "Short • Audience: not made for kids • Category: Science & Technology • Language: English (United States) • Altered content: No"
+ },
+ "lines": [
+  {"scene": "sh5_hook", "say": "Look up! Earth just got rings, like Saturn. What would you see from your street?", "sfx": [["blip", 0.05], ["riser", "rings", -0.9], ["coin", "rings"], ["whoosh", "saturn"], ["blip", "what"], ["boom", "street"]]},
+  {"scene": "sh5_line", "say": "In Ecuador, on the equator, just one thin line, straight up the sky.", "sfx": [["blip", "ecuador"], ["riser", "thin", -0.4], ["whoosh", "straight"], ["coin", "sky"]]},
+  {"scene": "sh5_newyork", "say": "From New York? A giant arch, from one side of the sky to the other!", "sfx": [["blip", "york"], ["whoosh", "arch"], ["whoosh", "side"], ["coin", "other"]]},
+  {"scene": "sh5_alaska", "say": "But up in Alaska, they barely peek over the horizon.", "sfx": [["blip", "alaska"], ["pop", "barely"], ["tick", "peek"], ["tick", "peek", 0.2], ["ding", "horizon"]]},
+  {"scene": "sh5_midnight", "say": "And they never set. So even midnight glows like twilight!", "sfx": [["tick", 0.1], ["tick", 0.35], ["tick", 0.6], ["tick", 0.85], ["ding", "midnight"], ["coin", "twilight"]]},
+  {"scene": "sh5_rock", "say": "Saturn's rings are mostly ice. But we're too close to the Sun. Ours would be rock!", "sfx": [["ding", "ice"], ["riser", "close", -0.4], ["sizzle", "sun"], ["thud", "rock"], ["boom", "rock", 0.1]]},
+  {"scene": "sh5_winter", "say": "Bad news? In winter, they'd block the Sun, so winters could get colder.", "sfx": [["blip", 0.05], ["whoosh", "winter"], ["thud", "block"], ["whoosh", "colder"]]},
+  {"scene": "sh5_ancient", "say": "And get this. Earth may have already had a ring, four hundred sixty six million years ago!", "sfx": [["riser", 0.0], ["boom", "already"], ["coin", "ring"], ["tick", "four"], ["tick", "four", 0.2], ["tick", "four", 0.4], ["blip", "years"]]},
+  {"scene": "sh5_craters", "say": "The clue? Twenty one craters, all near the equator.", "sfx": [["blip", 0.05], ["thud", "twenty"], ["thud", "twenty", 0.3], ["thud", "craters"], ["thud", "craters", 0.35], ["coin", "equator"]]},
+  {"scene": "sh5_end", "say": "Would you want rings in your sky? Comment below, and subscribe for more!", "sfx": [["blip", 0.05], ["coin", "rings"], ["pop", "comment"], ["ding", "subscribe"]]}
+ ]
+}
