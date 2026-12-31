@@ -1,0 +1,371 @@
+{
+  "title": "What If You Stopped Drinking Water?",
+  "category": "body",
+  "theme": "body",
+  "music": "body",
+  "voice": "edge:en-US-AndrewNeural",
+  "speed": 1.0,
+  "sources": [
+    "USGS Water Science School - adult body ~60% water; brain and heart 73%, lungs 83%, bones 31%: https://www.usgs.gov/special-topics/water-science-school/science/water-you-water-and-human-body",
+    "NPR / USGS - newborn babies ~75% water: https://www.npr.org/blogs/krulwich/2013/11/25/247212488/born-wet-human-babies-are-75-percent-water-then-comes-drying",
+    "NIDDK - kidneys filter about 150 quarts of blood a day, only 1-2 quarts become urine: https://www.niddk.nih.gov/health-information/healthy-moments/episodes/the-role-your-kidneys",
+    "Quartz review / Wikipedia (Dehydration) - thirst appears at ~1-2% body water loss; 1-2% impairs cognition: https://qz.com/dehydration-effects-body-performance and https://en.wikipedia.org/wiki/Dehydration",
+    "Georgia Tech meta-analysis (Medicine & Science in Sports & Exercise) - attention, coordination, problem solving impaired from 2% loss: https://medicalxpress.com/news/2018-07-parched-cognition-easily-sputter-dehydration.html",
+    "EarthDate (UT Austin) - 2% cognition declines; 3-4% headaches; 5-8% dizzy and fatigued; 10% severe confusion, seizure; 15-25% unconscious; brain cells shrink: https://www.earthdate.org/episodes/water-of-life",
+    "Scientific American (Randall Packer) - up to 1-1.5 L sweat per hour in extreme heat; child in hot car or athlete can die within hours; sweating can stop, temperature soars, blood pressure falls; a week or more in comfortable surroundings: https://www.scientificamerican.com/article/how-long-can-the-average/",
+    "Big Think - blood thickens, the body has to work harder; 2% drop impairs performance: https://bigthink.com/surprising-science/gruesome-death-macabre-science-dehydration",
+    "Medical News Today - rule of thumb about 3 days; cells shrink as water leaves them: https://www.medicalnewstoday.com/articles/325174",
+    "Live Science - no reliable predictor; two days to a week rough estimate: https://www.livescience.com/32320-how-long-can-a-person-survive-without-water.html",
+    "Guinness World Records - longest survival without food and water: 18 days, Andreas Mihavecz (Austria), 1979, aged 18: https://guinnessworldrecords.com/world-records/67607-longest-survival-without-food-and-water",
+    "Healthline - weeks without food, only days without water: https://www.healthline.com/health/food-nutrition/how-long-can-you-live-without-water",
+    "Mayo Clinic Health System - older adults' thirst sense less acute; ~20% of daily fluid from food: https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/tips-for-drinking-more-water",
+    "NOAA - kidneys can only make urine less salty than seawater; you'd urinate more water than you drank: https://oceanservice.noaa.gov/facts/drinksw.html",
+    "FWS / NPS - kangaroo rats get water from seeds, cool burrows, very concentrated urine; can live without drinking: https://www.fws.gov/story/2023-10/capturing-kangaroo-rats and https://www.nps.gov/orpi/learn/nature/kangaroo-rat.htm",
+    "National Geographic / San Diego Zoo - camels a week or more without water; 30 gallons in 13 minutes; humps store fat: https://www.nationalgeographic.com/animals/mammals/facts/arabian-camel and https://animals.sandiegozoo.org/node/173",
+    "Mayo Clinic - about 15.5 cups (3.7 L) of fluids a day for men, 11.5 cups (2.7 L) for women; other drinks count: https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/water/art-20044256",
+    "Middlesex Health (Mayo content) - 8 glasses is easy to remember and a reasonable goal: https://middlesexhealth.org/learning-center/articles/water-how-much-should-you-drink-every-day",
+    "Penn State Extension - check urine color; your body is good at asking for what it needs: https://extension.psu.edu/water-water-everywhere-1",
+    "Harvard Health - it's possible to take in too much water with certain conditions: https://www.health.harvard.edu/diet-and-weight-loss/how-much-water-should-you-drink"
+  ],
+  "thumbnail": {
+    "scene": "thumb_wa",
+    "alts": [
+      "thumb_wa_b"
+    ]
+  },
+  "youtube": {
+    "titles": [
+      "What If You Stopped Drinking Water? (Hour by Hour, Day by Day)",
+      "What Happens to Your Body When You Stop Drinking Water?",
+      "No Water for 3 Days... Here's What Happens to Your Body | MR Y"
+    ],
+    "description": "What would happen if you pushed your water bottle away right now and never took another sip? How long until your mouth feels like sandpaper, when does your brain slow down, and which organ is in the most trouble first?\n\nIn this animated science adventure, MR Y follows your body hour by hour and day by day without water: the hidden thirst alarm in your brain, why you're already dehydrated by the time you feel thirsty, how your blood thickens and your heart races, and why day three is the danger zone. We look at the 18-day survival record, why you can't drink seawater, the kangaroo rat that never drinks at all, the truth about camel humps, and finally how much water you really need.\n\nHow many glasses of water have you had today? Tell us in the comments, and subscribe to MR Y for a new What If adventure every week.",
+    "tags": [
+      "what if you stopped drinking water",
+      "what happens if you stop drinking water",
+      "how long can you live without water",
+      "dehydration",
+      "dehydration symptoms",
+      "what happens to your body without water",
+      "how much water should i drink",
+      "human body",
+      "body facts",
+      "kidneys",
+      "thirst",
+      "camel",
+      "kangaroo rat",
+      "seawater",
+      "what if",
+      "science explained",
+      "MR Y"
+    ],
+    "hashtags": [
+      "#Water",
+      "#HumanBody",
+      "#Dehydration",
+      "#WhatIf",
+      "#MRY"
+    ]
+  },
+  "lines": [
+    {
+      "scene": "wa_hook_push",
+      "chapter": "Intro",
+      "say": "Let's try a little experiment. Look at the water bottle next to you. Now push it away, and promise you'll never take another sip. Ever."
+    },
+    {
+      "scene": "wa_hook_qs",
+      "say": "Hour one? Easy. But how long until your mouth feels like sandpaper? When does your brain start to slow down? And which part of you gives up first?"
+    },
+    {
+      "scene": "wa_hook_days",
+      "say": "And here's the biggest question of all. How many days could you actually last? Three? Seven? Eighteen?"
+    },
+    {
+      "scene": "wa_hook_go",
+      "say": "Keep a glass of water close, just in case. Let's find out, hour by hour, and day by day."
+    },
+    {
+      "scene": "wa_you_60",
+      "chapter": "You are made of water",
+      "say": "First, a quick look inside you. About sixty percent of your body is water. You're basically a walking water balloon with legs."
+    },
+    {
+      "scene": "wa_you_organs",
+      "say": "Your brain and heart are about seventy three percent water. Your lungs? About eighty three percent. Even your bones are almost one third water."
+    },
+    {
+      "scene": "wa_you_baby",
+      "say": "Fun fact: a newborn baby is about seventy five percent water. As we grow up, we slowly dry out."
+    },
+    {
+      "scene": "wa_you_jobs",
+      "say": "All that water is busy. It carries food and oxygen in your blood, cools you down with sweat, and cushions your brain and spine."
+    },
+    {
+      "scene": "wa_you_sweat",
+      "say": "Sweat is your built in air conditioner. As it evaporates from your skin, it carries heat away and cools your blood."
+    },
+    {
+      "scene": "wa_you_leak",
+      "say": "And you're leaking it all day long. You lose water when you sweat, when you go to the bathroom, and even every time you breathe out."
+    },
+    {
+      "scene": "wa_you_breath",
+      "say": "Want proof? Breathe onto a cold window. That fog is water leaving your body, right in front of your eyes."
+    },
+    {
+      "scene": "wa_you_kidneys",
+      "say": "Meanwhile, your kidneys filter about a hundred fifty quarts of blood every single day, and turn only one or two quarts into urine."
+    },
+    {
+      "scene": "wa_you_question",
+      "say": "So what happens when the water coming in suddenly drops to zero?"
+    },
+    {
+      "scene": "wa_hr_start",
+      "chapter": "The first hours",
+      "say": "The clock starts. For the first few hours, honestly, you feel totally normal."
+    },
+    {
+      "scene": "wa_hr_alarm",
+      "say": "But deep in your brain, tiny sensors are already watching your blood. As it gets a little saltier, they flip a switch. Thirst."
+    },
+    {
+      "scene": "wa_hr_you",
+      "say": "Quick question: when was the last time you drank some water? This morning? Yesterday? Keep that in mind."
+    },
+    {
+      "scene": "wa_hr_late",
+      "say": "Here's the tricky part. By the time you actually feel thirsty, you've already lost about one to two percent of your body's water."
+    },
+    {
+      "scene": "wa_hr_save",
+      "say": "Your body fights back right away. Your kidneys start holding on to every drop they can, so you go to the bathroom less and less."
+    },
+    {
+      "scene": "wa_hr_color",
+      "say": "And what does come out gets darker. Pale yellow turns to deep amber, like your body's own warning light."
+    },
+    {
+      "scene": "wa_hr_focus",
+      "say": "At around two percent, your focus starts to slip. Studies show attention and problem solving get worse, and simple tasks suddenly feel hard."
+    },
+    {
+      "scene": "wa_d1_mouth",
+      "chapter": "Day one",
+      "say": "By the end of day one, your mouth is sticky and dry. You can barely make enough spit to swallow."
+    },
+    {
+      "scene": "wa_d1_headache",
+      "say": "Then the headache kicks in. At three to four percent water loss, it starts to pound."
+    },
+    {
+      "scene": "wa_d1_tired",
+      "say": "You feel weak and tired, and strangely, you're not even hungry anymore."
+    },
+    {
+      "scene": "wa_d1_night",
+      "say": "That night, sleep doesn't come easy. Your lips crack, and every swallow feels like sandpaper."
+    },
+    {
+      "scene": "wa_d1_hot",
+      "say": "And on a hot day, all of this happens way faster. In extreme heat, you can sweat out up to one and a half liters every hour."
+    },
+    {
+      "scene": "wa_d1_car",
+      "say": "That's why a child left in a hot car, or an athlete training hard in the heat, can get into deadly trouble in just a few hours."
+    },
+    {
+      "scene": "wa_mid_sub",
+      "say": "Quick check: are you still holding out? If this is making you thirsty for more science, tap subscribe, so you never miss the next What If."
+    },
+    {
+      "scene": "wa_d2_blood",
+      "chapter": "Day two",
+      "say": "Day two. Now your blood starts to get thicker, more like a smoothie than juice."
+    },
+    {
+      "scene": "wa_d2_heart",
+      "say": "Thick blood is harder to push around, so your heart has to work harder and beat faster, just to keep oxygen moving."
+    },
+    {
+      "scene": "wa_d2_dizzy",
+      "say": "Stand up too fast, and the room spins. At five to eight percent water loss, dizziness and exhaustion take over."
+    },
+    {
+      "scene": "wa_d2_mood",
+      "say": "You get cranky and irritable. Even tiny things feel annoying."
+    },
+    {
+      "scene": "wa_d2_cells",
+      "say": "Inside you, your cells are shrinking, as water is pulled out of them to keep your blood going."
+    },
+    {
+      "scene": "wa_d2_brain",
+      "say": "Even your brain cells shrink. That's one reason your thinking gets foggy and slow."
+    },
+    {
+      "scene": "wa_d2_guess",
+      "say": "Now take a guess. By day three, which organ do you think is in the most trouble? Your heart? Your brain? Your kidneys? Hold that thought."
+    },
+    {
+      "scene": "wa_d3_kidneys",
+      "chapter": "Day three",
+      "say": "Day three is the danger zone. With almost nothing left to work with, your kidneys start to struggle."
+    },
+    {
+      "scene": "wa_d3_confused",
+      "say": "At around ten percent water loss, you could become seriously confused, and even have a seizure."
+    },
+    {
+      "scene": "wa_d3_sweat",
+      "say": "Your body is so low on water that sweating can stop, and your temperature can climb dangerously high."
+    },
+    {
+      "scene": "wa_d3_pressure",
+      "say": "Your blood pressure drops, because there's simply not enough blood left in your vessels."
+    },
+    {
+      "scene": "wa_d3_organs",
+      "say": "Organs start shutting down, one by one. Somewhere between fifteen and twenty five percent water loss, the body can't keep going."
+    },
+    {
+      "scene": "wa_d3_rule",
+      "say": "That's where the famous rule comes from: about three days without water. But it really depends on heat, health, and how active you are."
+    },
+    {
+      "scene": "wa_long_range",
+      "chapter": "How long could you last?",
+      "say": "In fact, scientists say there's no exact number. It could be anywhere from about two days to a week, depending on the conditions."
+    },
+    {
+      "scene": "wa_long_guess",
+      "say": "Before I tell you the record, take a guess. What's the longest anyone has ever survived without water?"
+    },
+    {
+      "scene": "wa_long_record",
+      "say": "The longest known case? In nineteen seventy nine, an eighteen year old in Austria was forgotten in a police cell. He survived eighteen days without food or water."
+    },
+    {
+      "scene": "wa_long_outlier",
+      "say": "But that's a rare exception, not a target. He was in a cool cell, barely moving, and most people would never make it that far."
+    },
+    {
+      "scene": "wa_long_food",
+      "say": "Here's a twist. You can survive weeks without food, but only days without water. Water is the real emergency."
+    },
+    {
+      "scene": "wa_long_why",
+      "say": "Why the difference? Your body stores lots of energy as fat, but it has no backup tank for water."
+    },
+    {
+      "scene": "wa_long_risk",
+      "say": "Babies and older adults are at even higher risk. As we age, our sense of thirst gets weaker, so we may not notice in time."
+    },
+    {
+      "scene": "wa_sea_q",
+      "chapter": "What about seawater?",
+      "say": "Now, what if you're lost at sea, surrounded by water? Why not just drink the ocean?"
+    },
+    {
+      "scene": "wa_sea_salt",
+      "say": "Because seawater is way too salty. Your kidneys can only make urine that's less salty than seawater."
+    },
+    {
+      "scene": "wa_sea_worse",
+      "say": "So to flush out all that salt, you'd have to pee out more water than you drank. You'd only get thirstier and thirstier."
+    },
+    {
+      "scene": "wa_champ_rat",
+      "chapter": "The water champions",
+      "say": "Some animals are way better at this than us. Meet the kangaroo rat. It can live its whole life without ever drinking water."
+    },
+    {
+      "scene": "wa_champ_seeds",
+      "say": "It gets water from the seeds it eats, hides in a cool burrow during the day, and its kidneys make super concentrated urine."
+    },
+    {
+      "scene": "wa_champ_camel",
+      "say": "And the famous camel? It can go a week or more without water, and then drink up to thirty gallons in about thirteen minutes!"
+    },
+    {
+      "scene": "wa_champ_hump",
+      "say": "And no, the hump isn't a water tank. It's full of fat."
+    },
+    {
+      "scene": "wa_champ_us",
+      "say": "We humans? We need a refill every single day."
+    },
+    {
+      "scene": "wa_much_q",
+      "chapter": "So how much should you drink?",
+      "say": "So how much water do you really need?"
+    },
+    {
+      "scene": "wa_much_mayo",
+      "say": "According to Mayo Clinic, men need about fifteen and a half cups of fluid a day, and women about eleven and a half. That includes water from food and other drinks."
+    },
+    {
+      "scene": "wa_much_food",
+      "say": "In fact, about twenty percent of the water you take in every day comes from food, like watermelon, cucumbers, and soup."
+    },
+    {
+      "scene": "wa_much_eight",
+      "say": "What about the famous eight glasses a day? It's easy to remember and a reasonable goal, but your real number depends on you."
+    },
+    {
+      "scene": "wa_much_more",
+      "say": "You need more when it's hot, when you exercise, or when you're sick."
+    },
+    {
+      "scene": "wa_much_coffee",
+      "say": "And yes, milk, juice, tea, and even coffee count toward your fluids, though plain water is still the best choice."
+    },
+    {
+      "scene": "wa_much_color",
+      "say": "An easy check? Look at your urine. Pale yellow means you're doing great. Dark yellow means drink up."
+    },
+    {
+      "scene": "wa_much_thirst",
+      "say": "And listen to your thirst. Your body is pretty good at asking for what it needs."
+    },
+    {
+      "scene": "wa_much_toomuch",
+      "say": "But don't go crazy and chug gallons at once. For some people, too much water can be a problem too."
+    },
+    {
+      "scene": "wa_recap1",
+      "chapter": "Recap",
+      "say": "Let's recap. In the first hours, you feel fine, but your brain is already sounding the thirst alarm."
+    },
+    {
+      "scene": "wa_recap2",
+      "say": "By day one, your mouth dries up, your head pounds, and your focus slips."
+    },
+    {
+      "scene": "wa_recap3",
+      "say": "On day two, your blood thickens, your heart races, and your cells shrink."
+    },
+    {
+      "scene": "wa_recap4",
+      "say": "By day three, it's confusion, overheating, and failing organs. And in extreme heat, it can happen in just hours."
+    },
+    {
+      "scene": "wa_recap_lesson",
+      "say": "So that boring glass of water? It's quietly keeping every part of you alive."
+    },
+    {
+      "scene": "wa_end_drink",
+      "say": "Now go grab that water bottle you pushed away, and take a big sip. You earned it."
+    },
+    {
+      "scene": "wa_end_q",
+      "say": "Tell me in the comments: how many glasses of water have you had today? Be honest."
+    },
+    {
+      "scene": "wa_end_sub",
+      "say": "And subscribe to MR Y for a new What If adventure every week. See you on the next one!"
+    }
+  ]
+}
