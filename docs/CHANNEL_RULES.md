@@ -81,3 +81,9 @@
   every day at **6:00 PM Pakistan time**, uploaded via vidIQ from the Claude account where the owner connects it. Full rules: `docs/SHORTS_RULES.md`; setup: `docs/SHORTS_AUTOMATION.md`.
 - **Shorts get the same solid QA as long videos**, excellent animation in every second, music and sound effects that fit
   the topic. Major mistakes are fixed right away. Long videos 001-004 stay as they are (old logo, already uploaded).
+
+## Owner rule 2026-12-31 — PERMANENT
+- **Every video's hook must be very strong**: packed with engaging questions, built on human curiosity, and
+  interactive with the viewer (talk to "you", give them something to do or imagine, e.g. "push your water bottle
+  away and promise you'll never take another sip"). Keep asking the viewer questions through the video too
+  ("take a guess...", "when did YOU last drink water?").
