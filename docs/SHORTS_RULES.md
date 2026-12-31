@@ -44,6 +44,8 @@ The automation runs from the Claude account where the owner connected vidIQ + th
    The owner needs to do nothing: no approval, no questions (owner 2026-12-30: "daily short upload meri approval k bagair").
    **vidIQ credits: only 150 a month.** Upload, schedule, post list and status are free. Paid calls (5 each): at most one
    keyword research per Short, one analytics call per weekly report. Below 20 credits: none, use web search.
+   **vidIQ free plan: at most 3 YouTube uploads a day** (counted when a draft is published; resets at midnight Pacific =
+   1:00 PM Pakistan time). If refused, keep the draft (vidIQ keeps it) and publish it after the reset; never make a second draft.
 11. **Weekly report** every Wednesday in Roman Urdu (views, what worked, weak point, what changes next).
 
 ## How a Short is made (step by step)
@@ -71,6 +73,8 @@ The automation runs from the Claude account where the owner connected vidIQ + th
 | 001-hole-through-earth | Jump into a hole through the Earth | pop-comic halftone (black outlines, sunburst rays, red/yellow/teal, kid in super suit) | adventure | 2026-12-30 (Zun9KB76ibc) |
 | 002-everyone-jumped | All 8 billion people jump at once | layered cut paper (drop shadows, paper grain, teal/coral/mustard, boy in orange hoodie + mint beanie) | adventure | 2026-12-31 (-oll3Y65puY) |
 | 003-swim-on-the-moon | Swimming pool on the Moon | retro space-age travel poster (smooth gradients, violet-peach sky, glowing aqua, gold letters, swimmer in striped shirt + yellow cap) | space | 2027-01-01 (U-oWIFkbCp8) |
+| 004-size-of-an-ant | Shrinking to the size of an ant | claymation stop motion (puffy plasticine, 12 pictures a second, macro kitchen, pistachio/raspberry/tangerine, girl with top bun + blue overalls) | body | 2027-01-02 (Release ready, upload pending) |
+| 005-earth-had-rings | Earth with rings like Saturn | 16-bit pixel art (180x320 pixel screen, dithered skies, real ring geometry, kid with red cap + corgi) | arcade | 2027-01-03 (Release ready, upload pending) |
 
 ## Weekly reports
 - **2026-12-30** (pehli report): Channel par 8 subscribers, 28 din mein 49 views, sab "Black Hole" long video se
