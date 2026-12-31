@@ -10,4 +10,4 @@
 | 005 | What If the Moon Disappeared? | space | What If… Space | done 2026-12-28 (8:22), uploaded to YouTube by the owner | [005-moon-disappeared](https://github.com/yasir-ali369/Mr-Y/releases/tag/005-moon-disappeared) |
 
 Owner 2026-12-30: long videos 001-005 are already on YouTube. 001-004 have the old MR Y logo and subtitles - leave them, no re-render.
-| 006 | What If You Stopped Drinking Water? | body | What If… Human Body | rendering 2026-12-31 | [006-stopped-drinking-water](https://github.com/yasir-ali369/Mr-Y/releases/tag/006-stopped-drinking-water) |
+| 006 | What If You Stopped Drinking Water? | body | What If… Human Body | done 2026-12-31 (8:10) | [006-stopped-drinking-water](https://github.com/yasir-ali369/Mr-Y/releases/tag/006-stopped-drinking-water) |
