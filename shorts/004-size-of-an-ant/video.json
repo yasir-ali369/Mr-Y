@@ -1,0 +1,322 @@
+{
+ "title": "What If You Shrank to the Size of an Ant?",
+ "format": "short",
+ "category": "body",
+ "theme": "body",
+ "music": "body",
+ "voice": "edge:en-US-AndrewNeural",
+ "speed": 1.0,
+ "sources": [
+  "Michael LaBarbera, University of Chicago Magazine 'It's Alive! The biology of B-movie monsters' - shrunk to about 1 inch: relative strength up about 70 fold (an ant is smaller still, so more), small animals land safely from any height, surface tension comparable to gravity, must eat about his own weight daily to stay warm: https://magazine.uchicago.edu/9612/9612LaBarbera2.html",
+  "J.B.S. Haldane, 'On Being the Right Size' - a wet mouse carries about its own weight of water, a wet fly many times its own weight; an insect going for a drink is in great danger: https://www.marxists.org/archive/haldane/works/1920s/right-size.htm",
+  "University of Illinois Physics Van - an ant dropped off the Empire State Building falls no faster than about 2 m/s (rough estimate) and survives: https://van.physics.illinois.edu/ask/listing/2099",
+  "A-Z Animals - ants survive falls from skyscrapers: https://a-z-animals.com/articles/why-ants-can-fall-from-skyscrapers-and-walk-away/",
+  "Science News Explores - shrunken vocal cords: very high-pitched and very quiet voice: https://www.snexplores.org/article/tech-shrinking-people-possible",
+  "ScienceABC - ant-size voice possibly 12-26 kHz, mostly inaudible; would eat entire body weight every day: https://www.scienceabc.com/humans/movies/can-you-shrink-and-grow-like-ant-man-without-any-real-consequences.html"
+ ],
+ "thumbnail": {
+  "scene": "thumb_sh4",
+  "alts": []
+ },
+ "youtube": {
+  "titles": [
+   "What If You Shrank to the Size of an Ant? #whatif",
+   "Could You Survive One Day at Ant Size? #whatif",
+   "What If You Were the Size of an Ant? #whatif"
+  ],
+  "description": "What if you shrank to the size of an ant? You could fall off a skyscraper and walk away, lift things many times your own weight... and get trapped by a single drop of water. Could you survive one day as a tiny human?\n\nHow long would you last? Tell us in the comments!",
+  "tags": [
+   "what if you shrunk to the size of an ant",
+   "what if you were the size of an ant",
+   "what if you shrank",
+   "size of an ant",
+   "tiny human",
+   "shrinking",
+   "ants",
+   "surface tension",
+   "terminal velocity",
+   "square cube law",
+   "what if",
+   "what if science",
+   "science facts",
+   "science explained"
+  ],
+  "hashtags": [
+   "#Ants",
+   "#TinyHuman",
+   "#Science"
+  ],
+  "settings": "Short • Audience: not made for kids • Category: Science & Technology • Language: English (United States) • Altered content: No"
+ },
+ "lines": [
+  {
+   "scene": "sh4_hook",
+   "say": "Quick, hold on! You just shrank to the size of an ant. Could you survive a day?",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ],
+    [
+     "whoosh",
+     "shrank"
+    ],
+    [
+     "pop",
+     "shrank",
+     0.35
+    ],
+    [
+     "ding",
+     "ant"
+    ],
+    [
+     "riser",
+     "could",
+     -0.4
+    ],
+    [
+     "boom",
+     "day"
+    ]
+   ]
+  },
+  {
+   "scene": "sh4_fall",
+   "say": "Uh oh. You slip off the table. Splat? Nope! You just walk away.",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ],
+    [
+     "whoosh",
+     "slip"
+    ],
+    [
+     "whoosh",
+     "slip",
+     0.5
+    ],
+    [
+     "thud",
+     "splat"
+    ],
+    [
+     "ding",
+     "nope"
+    ],
+    [
+     "tick",
+     "walk"
+    ],
+    [
+     "tick",
+     "walk",
+     0.25
+    ]
+   ]
+  },
+  {
+   "scene": "sh4_air",
+   "say": "You're so light, air slows you down. Even a skyscraper fall wouldn't hurt!",
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ],
+    [
+     "whoosh",
+     "air"
+    ],
+    [
+     "pop",
+     "skyscraper"
+    ],
+    [
+     "thud",
+     "hurt"
+    ],
+    [
+     "ding",
+     "hurt",
+     0.1
+    ]
+   ]
+  },
+  {
+   "scene": "sh4_strong",
+   "say": "And you're super strong. Seventy times stronger, for your size!",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ],
+    [
+     "thud",
+     "super"
+    ],
+    [
+     "whoosh",
+     "seventy"
+    ],
+    [
+     "tick",
+     "seventy",
+     0.15
+    ],
+    [
+     "tick",
+     "seventy",
+     0.3
+    ],
+    [
+     "ding",
+     "stronger"
+    ]
+   ]
+  },
+  {
+   "scene": "sh4_voice",
+   "say": "So call for help! But your voice is so high and tiny, nobody hears you.",
+   "sfx": [
+    [
+     "pop",
+     "help"
+    ],
+    [
+     "ding",
+     "high"
+    ],
+    [
+     "tick",
+     "tiny"
+    ],
+    [
+     "thud",
+     "nobody"
+    ]
+   ]
+  },
+  {
+   "scene": "sh4_drop",
+   "say": "Thirsty? Careful! One drop of water is as big as you.",
+   "sfx": [
+    [
+     "tick",
+     0.1
+    ],
+    [
+     "pop",
+     "careful"
+    ],
+    [
+     "splash",
+     "drop"
+    ],
+    [
+     "bubbles",
+     "water"
+    ],
+    [
+     "ding",
+     "big"
+    ]
+   ]
+  },
+  {
+   "scene": "sh4_glue",
+   "say": "Touch it, and it grabs you like glue. That water weighs more than you do!",
+   "sfx": [
+    [
+     "splash",
+     "grabs"
+    ],
+    [
+     "bubbles",
+     "glue"
+    ],
+    [
+     "thud",
+     "weighs",
+     0.15
+    ],
+    [
+     "boom",
+     "more"
+    ]
+   ]
+  },
+  {
+   "scene": "sh4_cold",
+   "say": "You're freezing! Tiny bodies lose heat fast, so you eat your own weight every day.",
+   "sfx": [
+    [
+     "whoosh",
+     "freezing"
+    ],
+    [
+     "sizzle",
+     "heat"
+    ],
+    [
+     "pop", "own"
+    ],
+    ["tick", "weight"],
+    [
+     "ding",
+     "every"
+    ]
+   ]
+  },
+  {
+   "scene": "sh4_ants",
+   "say": "And look who's coming to lunch. Ants! As big as you.",
+   "sfx": [
+    [
+     "riser",
+     0.0
+    ],
+    [
+     "tick",
+     "coming"
+    ],
+    [
+     "tick",
+     "coming",
+     0.2
+    ],
+    [
+     "boom",
+     "ants"
+    ],
+    [
+     "ding",
+     "big"
+    ]
+   ]
+  },
+  {
+   "scene": "sh4_end",
+   "say": "So, how long would you last? Comment below, and subscribe for more!",
+   "sfx": [
+    [
+     "pop",
+     0.05
+    ],
+    [
+     "whoosh",
+     "last"
+    ],
+    [
+     "pop",
+     "comment"
+    ],
+    [
+     "ding",
+     "subscribe"
+    ]
+   ]
+  }
+ ]
+}
