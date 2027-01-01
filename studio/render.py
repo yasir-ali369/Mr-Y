@@ -81,7 +81,7 @@ def caption_chunks(say, start, dur, wt=None):
     return words, times, chunks
 
 
-MOODS = ("space", "earth", "body", "danger", "mystery", "calm", "adventure", "arcade")
+MOODS = ("space", "earth", "body", "danger", "mystery", "calm", "adventure", "arcade", "taiko")
 
 
 def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
@@ -116,6 +116,9 @@ def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
     elif mood == "arcade":                                # retro video game: bouncy, bright chip-tune
         prog = [[0, 4, 7, 12], [-3, 0, 4, 9], [5, 9, 12, 17], [7, 11, 14, 19]]
         bpm = 128
+    elif mood == "taiko":                                 # old sea legend: plucked strings on a five-note scale + big drums
+        prog = [[0, 5, 7, 12], [-4, 0, 3, 8], [0, 7, 8, 12], [-5, 2, 3, 7]]
+        bpm = 104
     beat = 60.0 / bpm
     order = rng.permutation(len(prog)).tolist() if mood not in ("adventure", "arcade") else [0, 1, 2, 3]
     out = np.zeros(n, dtype=np.float32)
@@ -134,6 +137,10 @@ def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
         tone = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * 4 * f * tt) * np.exp(-tt * 18)) * env
         if mood == "arcade":                              # soft square wave instead of the marimba
             tone = np.tanh(2.2 * np.sin(2 * np.pi * f * tt)) * np.exp(-tt * 9) * np.clip(tt / 0.003, 0, 1) * 0.55
+        if mood == "taiko":                               # bright string pluck with a tiny bend instead of the marimba
+            fb = f * (1 + 0.012 * np.exp(-tt * 30))
+            ph = 2 * np.pi * np.cumsum(fb) / sr
+            tone = sum(np.sin(h * ph) * np.exp(-tt * (3.5 + 2.2 * h)) / h for h in (1, 2, 3, 4, 5)) * np.clip(tt / 0.002, 0, 1) * 0.8
         vel = 0.10 if k % 2 == 0 else 0.07
         a = int(start * sr)
         e = min(n, a + pl_len)
@@ -198,6 +205,18 @@ def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
                 out[a:e] += ((0.05 if k % 4 == 2 else 0.02) * hit[: e - a]).astype(np.float32)
                 if k % 4 == 0:
                     out[a:e] += (0.2 * np.sin(2 * np.pi * (50 * tb8 + 2.6 * (1 - np.exp(-tb8 * 30)))) * np.exp(-tb8 * 12))[: e - a].astype(np.float32)
+    if mood == "taiko":                                   # don - don - doko - don, starts at `drop`
+        dl = int(0.5 * sr); td = np.arange(dl) / sr
+        nz = np.convolve(rng.standard_normal(dl), np.ones(20) / 20, mode="same")
+        for k in range(int(total / step)):
+            v = {0: 1.0, 3: 0.55, 4: 0.8, 6: 0.45, 7: 0.45}.get(k % 8, 0)
+            at = k * step
+            if not v or at > total - 1.2 or (at < drop and k % 8):
+                continue
+            f0 = 62 if k % 8 in (0, 4) else 88
+            x = np.sin(2 * np.pi * (f0 * td + 2.4 * (1 - np.exp(-td * 28)))) * np.exp(-td * 8) + 0.6 * nz * np.exp(-td * 45)
+            a = int(at * sr); e = min(n, a + dl)
+            out[a:e] += (0.24 * v * x[: e - a]).astype(np.float32)
     if mood == "space":                                   # airy high shimmer = cosmic feel
         sh = rng.standard_normal(n).astype(np.float32)
         sh = np.convolve(sh, np.ones(8) / 8, mode="same")

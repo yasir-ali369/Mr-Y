@@ -93,7 +93,20 @@ def coin():
     return np.tanh(2.5 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-np.clip(t - 0.08, 0, None) * 8) * np.clip(t / 0.003, 0, 1)
 
 
-SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash, bubbles, blip, coin)}
+def whale():
+    """Long low whale song that glides down and up."""
+    t = _t(1.7); f = 150 - 55 * np.sin(np.pi * t / 1.7) + 9 * np.sin(2 * np.pi * 5 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) + 0.45 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)) * np.sin(np.pi * t / 1.7) ** 1.3
+
+
+def gulp():
+    """Big swallow: low blob that drops, then pops up."""
+    t = _t(0.42); f = np.where(t < 0.2, 260 - 800 * t, 100 + 1500 * (t - 0.2))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * (np.exp(-t * 7) + 0.9 * np.exp(-((t - 0.28) / 0.05) ** 2)) * np.clip(t / 0.006, 0, 1) * np.clip((0.42 - t) / 0.05, 0, 1)
+
+
+SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash, bubbles, blip, coin, whale, gulp)}
 
 
 def track(lines, total, path, cue):
