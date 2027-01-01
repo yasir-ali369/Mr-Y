@@ -75,6 +75,7 @@ The automation runs from the Claude account where the owner connected vidIQ + th
 | 003-swim-on-the-moon | Swimming pool on the Moon | retro space-age travel poster (smooth gradients, violet-peach sky, glowing aqua, gold letters, swimmer in striped shirt + yellow cap) | space | 2027-01-01 (U-oWIFkbCp8) |
 | 004-size-of-an-ant | Shrinking to the size of an ant | claymation stop motion (puffy plasticine, 12 pictures a second, macro kitchen, pistachio/raspberry/tangerine, girl with top bun + blue overalls) | body | 2027-01-02 (bUhRKWCty4c) |
 | 005-earth-had-rings | Earth with rings like Saturn | 16-bit pixel art (180x320 pixel screen, dithered skies, real ring geometry, kid with red cap + corgi) | arcade | 2027-01-03 (Os6FZyIjIus) |
+| 006-swallowed-by-whale | Swallowed by a whale (humpback vs sperm whale) | Japanese woodblock print (ink key-lines, bokashi blues, foam waves, wood grain, paper title plates, girl with long ponytail + ochre mask + vermilion wetsuit) | taiko | 2027-01-04 (emYWhZ1yLxM) |
 
 ## Weekly reports
 - **2026-12-30** (pehli report): Channel par 8 subscribers, 28 din mein 49 views, sab "Black Hole" long video se
