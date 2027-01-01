@@ -1,0 +1,40 @@
+{
+ "title": "What If a Whale Swallowed You?",
+ "format": "short",
+ "category": "animals",
+ "theme": "earth",
+ "music": "taiko",
+ "voice": "edge:en-US-AndrewNeural",
+ "speed": 1.0,
+ "sources": [
+  "National Geographic - most whales can't swallow a human: humpback mouth about 10 feet, throat about the size of a human fist (stretches to about 15 inches); sperm whales are the only species with throats large enough, sometimes swallow giant squid whole; article: 'a billion to one thing' for a sperm whale to swallow a human: https://www.nationalgeographic.com/animals/article/most-whales-cant-really-swallow-a-human-heres-why",
+  "Popular Science - sperm whale stomach has four chambers, the first is lined with thick muscle and mashes the food; Shane Gero: no one known to have ever been eaten by a sperm whale: https://www.popsci.com/science/could-a-whale-swallow-a-human-whalefall/",
+  "NPR, June 2021 - lobster diver Michael Packard, off Provincetown, Cape Cod, about 30 to 40 seconds in a humpback's mouth, spat out at the surface, no broken bones: https://www.npr.org/2021/06/12/1005918788/humpback-whale-swallowed-lobster-diver-cape-cod-michael-packard",
+  "ScienceABC - no breathable air or light in a whale's stomach, first chamber has no glands and squeezes the prey, main stomach makes hydrochloric acid and pepsin, a person would suffocate within minutes: https://www.scienceabc.com/humans/can-a-whale-swallow-you-whole",
+  "Smithsonian Magazine - sperm whales swallow squid whole, four stomach chambers, no air inside: https://www.smithsonianmag.com/smart-news/could-a-whale-accidentally-swallow-you-it-is-possible-26353362/"
+ ],
+ "thumbnail": {"scene": "thumb_sh6", "alts": []},
+ "youtube": {
+  "titles": [
+   "What If a Whale Swallowed You? #whatif",
+   "Can a Whale Really Swallow You? #whatif",
+   "What's Inside a Whale If It Swallowed You? #whatif"
+  ],
+  "description": "What if a whale swallowed you? A humpback can't do it: its throat is about the size of your fist. But a sperm whale gulps down giant squid whole... so what would happen inside a whale with four stomachs, and how long would you last?\n\nWould you still swim with whales? Tell us in the comments!",
+  "tags": ["what if a whale swallowed you", "swallowed by a whale", "swallowed by whale", "what if you get swallowed by a whale", "can a whale swallow a human", "inside a whale", "sperm whale", "humpback whale", "giant squid", "whale facts", "ocean facts", "animal facts", "cape cod whale diver", "what if", "what if science"],
+  "hashtags": ["#Whale", "#SpermWhale", "#OceanFacts"],
+  "settings": "Short • Audience: not made for kids • Category: Science & Technology • Language: English (United States) • Altered content: No"
+ },
+ "lines": [
+  {"scene": "sh6_hook", "say": "Hold your breath! A giant whale just opened its mouth, right under you. Could it swallow you?", "sfx": [["bubbles", 0.1], ["whale", "giant"], ["riser", "opened", -0.5], ["whoosh", "mouth"], ["boom", "swallow"]]},
+  {"scene": "sh6_fist", "say": "A humpback? Relax. Its mouth opens ten feet, but its throat is the size of your fist!", "sfx": [["whale", 0.1], ["pop", "relax"], ["whoosh", "ten", -0.2], ["thud", "throat"], ["pop", "fist"], ["ding", "fist", 0.15]]},
+  {"scene": "sh6_capecod", "say": "A lobster diver got scooped up off Cape Cod. Thirty seconds later? Spat right out!", "sfx": [["bubbles", 0.1], ["riser", "scooped", -0.9], ["gulp", "scooped", 0.15], ["tick", "thirty"], ["tick", "thirty", 0.2], ["tick", "thirty", 0.4], ["splash", "spat"], ["whoosh", "spat", 0.1]]},
+  {"scene": "sh6_sperm", "say": "But one whale could. The sperm whale. It gulps giant squid whole!", "sfx": [["riser", 0.0], ["boom", "sperm"], ["whale", "sperm", 0.2], ["gulp", "gulps"], ["splash", "giant"], ["gulp", "whole"]]},
+  {"scene": "sh6_slide", "say": "So down you slide. It's pitch black, and there's no air!", "sfx": [["whoosh", "down"], ["whoosh", "slide", 0.2], ["boom", "pitch"], ["bubbles", "air", -0.2], ["thud", "air", 0.2]]},
+  {"scene": "sh6_mash", "say": "Stomach one, out of four. Thick muscle walls mash you like dough!", "sfx": [["gulp", 0.05], ["pop", "one"], ["tick", "four"], ["tick", "four", 0.12], ["tick", "four", 0.24], ["thud", "muscle"], ["thud", "mash"], ["boom", "dough"]]},
+  {"scene": "sh6_acid", "say": "Stomach two? Acid. Strong enough to melt a whole squid.", "sfx": [["gulp", 0.05], ["pop", "two"], ["sizzle", "acid"], ["splash", "strong"], ["bubbles", "melt"], ["ding", "squid"]]},
+  {"scene": "sh6_time", "say": "How long would you last? Take a guess. Without air, just minutes.", "sfx": [["tick", 0.1], ["tick", 0.5], ["tick", 0.9], ["pop", "guess"], ["whoosh", "without"], ["whoosh", "air", 0.1], ["boom", "minutes"]]},
+  {"scene": "sh6_never", "say": "Good news? Scientists know of no real case, ever. The odds? A billion to one!", "sfx": [["ding", "good"], ["whoosh", "scientists"], ["thud", "no"], ["ding", "no", 0.1], ["whoosh", "odds"], ["ding", "billion"]]},
+  {"scene": "sh6_end", "say": "Would you still swim with whales? Comment below, and subscribe for more!", "sfx": [["splash", 0.05], ["whale", "swim"], ["pop", "comment"], ["ding", "subscribe"]]}
+ ]
+}
