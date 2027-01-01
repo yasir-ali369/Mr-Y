@@ -843,7 +843,7 @@ def sh6_capecod(ctx, u, t, line):
             cut(ctx, ell(lerp(520, 830, g) + 9 * math.sin(i * 3), 600 - 95 * math.sin(g * PI * .85) + 60 * g + 7 * math.cos(i * 5), 17 - i * 1.5), PAPER, 4)
         you(ctx, dx, dy, 92, t, diver=True, face="scared", rot=p * 5.2, hands=[(-90, -130), (90, -120)], feet=[(-70, 150), (70, 150)])
     if u < k1 - .06:
-        plate(ctx, "CAPE COD, 2021", W / 2, 235, 124, seg(u, .0, .09), rot=-.015)
+        plate(ctx, "CAPE COD, 2021", W / 2, 235, 124, seg(u, -.06, .04), rot=-.015)
     elif u < k2 - .03:
         plate(ctx, "SCOOPED UP!", W / 2, 235, 150, pop(u, k1 - .03, .06), True, rot=.02)
     elif u < k3 - .03:
