@@ -1,0 +1,40 @@
+{
+ "title": "What If Gravity Kept Getting Stronger?",
+ "format": "short",
+ "category": "body",
+ "theme": "space",
+ "music": "synthwave",
+ "voice": "edge:en-US-AndrewNeural",
+ "speed": 1.0,
+ "sources": [
+  "Physics World (Poljak, Klindzic, Kruljac, University of Zagreb, 2018) - upper limit 4.6 g for walking (strongman with the 650 kg log), above 5 g a trained athlete can no longer get up, 10 g before bones begin to break from running, blood sinks to the legs and the heart must pump harder: https://physicsworld.com/a/humans-can-withstand-stronger-gravity-found-on-distant-exoplanets-say-physicists/",
+  "Discover Magazine - a standing skeleton could support more than 90 times Earth gravity, running raises bone stress tenfold so cracking starts near 10 g; strongman walked five steps with a 1,430 pound log; 3 to 4 g for an average person with rigorous training: https://www.discovermagazine.com/whats-the-maximum-gravity-we-could-survive-197",
+  "ScienceAlert - heart can barely cope with around 5 g, above which we would start to pass out; 1,430 pound log, five steps, 2015; 3 to 4 g realistic with training: https://www.sciencealert.com/limits-gravity-human-body-endurance-exoplanets",
+  "Smithsonian National Air and Space Museum - John Paul Stapp, December 10, 1954, rocket sled, 632 mph, 46.2 g, survived without permanent injury: https://airandspace.si.edu/stories/editorial/man-behind-high-speed-safety-standards",
+  "US Air Force - Stapp, 632 mph, sudden 1.4 second stop, bruising, blisters, temporary blindness: https://www.af.mil/News/Article-Display/Article/555822/60-years-later-earning-the-title-the-fastest-man-on-earth/",
+  "Two g = double weight by definition (weight = mass x gravity)"
+ ],
+ "thumbnail": {"scene": "thumb_sh8", "alts": []},
+ "youtube": {
+  "titles": [
+   "What If Gravity Kept Getting Stronger? #whatif",
+   "How Many Gs Can a Human Survive? #whatif",
+   "What If Gravity Was 10x Stronger? #whatif"
+  ],
+  "description": "What if gravity kept getting stronger? From 2 Gs to 10 Gs and beyond: when could you no longer walk, when would you pass out, and when would your bones crack? Plus the man who felt 46 Gs on a rocket sled and lived.\n\nHow many Gs could you handle? Tell us in the comments!",
+  "tags": ["what if gravity was stronger", "how many gs can a human survive", "10x gravity", "what if gravity doubled", "100x gravity", "g force", "g force explained", "high gravity", "human body limits", "john stapp rocket sled", "strongest man log carry", "gravity facts", "physics facts", "what if", "what if science"],
+  "hashtags": ["#Gravity", "#GForce", "#HumanBody"],
+  "settings": "Short • Audience: not made for kids • Category: Science & Technology • Language: English (United States) • Altered content: No"
+ },
+ "lines": [
+  {"scene": "sh8_hook", "say": "Stand up! You're at one G. What if I keep turning gravity up? When would you break?", "sfx": [["zap", 0.0], ["ding", "one"], ["riser", "turning", -0.4], ["tick", "turning"], ["tick", "gravity"], ["tick", "up"], ["boom", "break"]]},
+  {"scene": "sh8_two", "say": "Two Gs. You weigh double, like carrying your own twin!", "sfx": [["zap", "two"], ["thud", "double"], ["whoosh", "carrying"], ["boom", "twin"]]},
+  {"scene": "sh8_four", "say": "Three? Four? With serious training, you could still walk.", "sfx": [["zap", "three"], ["zap", "four"], ["thud", "serious"], ["thud", "training"], ["thud", "still"], ["thud", "walk"]]},
+  {"scene": "sh8_log", "say": "One of the strongest men alive took five steps with a fourteen hundred pound log. That's like four point six Gs!", "sfx": [["whoosh", "strongest"], ["thud", "five"], ["thud", "steps"], ["thud", "fourteen"], ["thud", "pound"], ["boom", "log"], ["zap", "four point"]]},
+  {"scene": "sh8_blood", "say": "Five Gs? Your heart can barely push blood to your brain. You start to black out.", "sfx": [["zap", "five"], ["heartbeat", "heart"], ["heartbeat", "push"], ["heartbeat", "brain"], ["riser", "start", -0.6], ["thud", "black"]]},
+  {"scene": "sh8_crack", "say": "Ten? Take one running step, and your bones can start to crack!", "sfx": [["zap", "ten"], ["whoosh", "running"], ["boom", "step"], ["crack", "crack"], ["thud", "crack", 0.1]]},
+  {"scene": "sh8_sled", "say": "But for a split second? In nineteen fifty four, John Stapp's rocket sled stopped so hard, he felt forty six Gs. And he lived!", "sfx": [["tick", "split"], ["whoosh", "nineteen"], ["riser", "john", -0.3], ["whoosh", "rocket"], ["boom", "stopped"], ["splash", "stopped", 0.05], ["zap", "forty"], ["ding", "lived"]]},
+  {"scene": "sh8_ninety", "say": "And your skeleton? Standing perfectly still, it might hold up to ninety!", "sfx": [["pop", "skeleton"], ["thud", "standing"], ["thud", "perfectly"], ["thud", "still"], ["boom", "ninety"], ["zap", "ninety", 0.1]]},
+  {"scene": "sh8_end", "say": "So how many Gs could you handle? Comment below, and subscribe for more!", "sfx": [["zap", 0.05], ["tick", "many"], ["ding", "handle"], ["pop", "comment"], ["ding", "subscribe"]]}
+ ]
+}
