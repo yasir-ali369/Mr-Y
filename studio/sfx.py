@@ -106,7 +106,30 @@ def gulp():
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * (np.exp(-t * 7) + 0.9 * np.exp(-((t - 0.28) / 0.05) ** 2)) * np.clip(t / 0.006, 0, 1) * np.clip((0.42 - t) / 0.05, 0, 1)
 
 
-SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash, bubbles, blip, coin, whale, gulp)}
+def boing():
+    """Springy jump: a wobbling note that climbs."""
+    t = _t(0.6); f = 170 + 260 * t + 45 * np.sin(2 * np.pi * 15 * t) * np.exp(-t * 4)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph)) * np.exp(-t * 5.5) * np.clip(t / 0.004, 0, 1)
+
+
+def twinkle():
+    """Five music-box notes running up."""
+    t = _t(1.1); out = np.zeros(len(t))
+    for i, f in enumerate((1047, 1319, 1568, 2093, 2637)):
+        a = int(i * 0.075 * SR); q = t[: len(t) - a]
+        out[a:] += (np.sin(2 * np.pi * f * q) + 0.3 * np.sin(2 * np.pi * 3.01 * f * q) * np.exp(-q * 20)) * np.exp(-q * 7) * np.clip(q / 0.002, 0, 1)
+    return out
+
+
+def ring():
+    """Soft old telephone: two quick trills."""
+    t = _t(0.75); on = ((t < 0.3) | ((t > 0.4) & (t < 0.7))).astype(float)
+    on = np.convolve(on, np.ones(300) / 300, mode="same")
+    return on * (np.sin(2 * np.pi * 880 * t) + np.sin(2 * np.pi * 1109 * t)) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 22 * t)))
+
+
+SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash, bubbles, blip, coin, whale, gulp, boing, twinkle, ring)}
 
 
 def track(lines, total, path, cue):

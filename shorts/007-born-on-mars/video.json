@@ -1,0 +1,42 @@
+{
+ "title": "What If You Were Born on Mars?",
+ "format": "short",
+ "category": "space",
+ "theme": "earth",
+ "music": "lullaby",
+ "voice": "edge:en-US-AndrewNeural",
+ "speed": 1.0,
+ "sources": [
+  "ESA, Facts about Mars - gravity 3.711 m/s2 (about one third of Earth's; 3.711 / 9.81 = 0.38, so a person weighs 2.6 times more on Earth than on Mars), Martian year 687 Earth days (18 Earth years = 6,575 days = 9.6 Mars years = 9 birthdays), average temperature -55 C = -67 F, air pressure less than one hundredth of Earth's: https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Facts_about_Mars",
+  "NASA, Mars Facts - year 668.6 sols = 687 Earth days, thin atmosphere, sky hazy and red because of dust: https://science.nasa.gov/mars/facts/",
+  "Live Science - Robert Zubrin has theorized that children born in low gravity would grow taller by a few inches (a theory, said so in the video): https://www.livescience.com/33082-would-humans-born-on-mars-grow-taller-than-earthlings-.html",
+  "Scott Solomon, biologist, book 'Becoming Martian' - bones may not get as hard and strong, no natural defenses against harmless Earth microbes, might not be able to handle coming to Earth (Live Science disagrees about bone problems on Mars itself, so the video says 'may'): https://nextbigideaclub.com/magazine/space-babies-martian-bones-leaving-earth-will-change-bodies-bookbite/59127/becoming-martian_bbinline_solo/",
+  "BBC Sky at Night Magazine, review of Becoming Martian - weaker muscles and bones, visiting Earth difficult or even impossible, still speculative: https://www.skyatnightmagazine.com/news/becoming-martian-scott-solomon",
+  "NASA Scientific Visualization Studio - Curiosity saw a blue sunset on Mars; fine dust lets blue light through more efficiently: https://svs.gsfc.nasa.gov/11875",
+  "NASA technical paper (ASCEND 2022) - communication delay up to 22 minutes with a crew at Mars: https://ntrs.nasa.gov/citations/20220013418"
+ ],
+ "thumbnail": {"scene": "thumb_sh7", "alts": []},
+ "youtube": {
+  "titles": [
+   "What If You Were Born on Mars? #whatif",
+   "Could a Baby Born on Mars Ever Visit Earth? #whatif",
+   "Born on Mars: What Would Your Life Be Like? #whatif"
+  ],
+  "description": "What if you were born on Mars? You'd bounce in one third of Earth's gravity, maybe grow taller, get only nine birthdays by age eighteen, and watch blue sunsets. But could a Mars baby ever come to Earth?\n\nEarth or Mars: where would you want to be born? Tell us in the comments!",
+  "tags": ["what if you were born on mars", "born on mars", "what if you were born", "baby born on mars", "life on mars", "living on mars", "humans on mars", "mars gravity", "mars facts", "blue sunset on mars", "how long is a year on mars", "mars colony", "space facts", "what if", "what if science"],
+  "hashtags": ["#Mars", "#LifeOnMars", "#SpaceFacts"],
+  "settings": "Short • Audience: not made for kids • Category: Science & Technology • Language: English (United States) • Altered content: No"
+ },
+ "lines": [
+  {"scene": "sh7_hook", "say": "Surprise! You were just born on Mars. What's your life like? And could you visit Earth?", "sfx": [["whoosh", 0.0], ["boing", "born"], ["twinkle", "mars"], ["pop", "life"], ["riser", "could", -0.6], ["twinkle", "earth"]]},
+  {"scene": "sh7_bounce", "say": "You're light! Gravity is about one third of Earth's. Bounce!", "sfx": [["pop", "light"], ["tick", "gravity"], ["tick", "gravity", 0.15], ["ding", "third"], ["boing", "bounce"], ["whoosh", "bounce", 0.1]]},
+  {"scene": "sh7_taller", "say": "One theory says you'd grow a few inches taller.", "sfx": [["pop", "theory"], ["riser", "grow", -0.4], ["boing", "inches"], ["ding", "taller"]]},
+  {"scene": "sh7_birthday", "say": "Birthdays? Bad news. A Mars year is six hundred eighty seven days. By eighteen, you've had nine!", "sfx": [["pop", "birthdays"], ["thud", "bad"], ["whoosh", "year"], ["ding", "seven"], ["boing", "eighteen"], ["twinkle", "nine"]]},
+  {"scene": "sh7_call", "say": "Call Grandma on Earth. Your hi can take twenty two minutes to arrive!", "sfx": [["ring", 0.05], ["pop", "hi"], ["whoosh", "hi", 0.15], ["tick", "take"], ["tick", "take", 0.2], ["tick", "twenty"], ["tick", "two"], ["ring", "minutes"], ["pop", "arrive"]]},
+  {"scene": "sh7_sunset", "say": "Your sky is dusty red. But at sunset? It turns blue!", "sfx": [["whoosh", "dusty"], ["riser", "sunset", -0.3], ["twinkle", "turns"], ["ding", "blue"]]},
+  {"scene": "sh7_outside", "say": "Play outside? Spacesuit on! Almost no air, and sixty seven below zero.", "sfx": [["pop", "outside"], ["thud", "spacesuit"], ["boing", "on"], ["whoosh", "air"], ["riser", "sixty", -0.5], ["thud", "zero"]]},
+  {"scene": "sh7_visit", "say": "Visit Earth? Careful. You'd weigh over two and a half times as much!", "sfx": [["whoosh", "visit"], ["thud", "careful"], ["thud", "weigh"], ["thud", "two"], ["boom", "half"], ["boing", "much"]]},
+  {"scene": "sh7_germs", "say": "Your bones may be too weak. Harmless germs could make you sick. Mars might be home, forever.", "sfx": [["thud", "bones"], ["tick", "weak"], ["bubbles", "germs"], ["pop", "sick"], ["whoosh", "mars"], ["twinkle", "home"]]},
+  {"scene": "sh7_end", "say": "So, Earth or Mars? Where would you be born? Comment below, and subscribe for more!", "sfx": [["pop", "born"], ["ding", "earth"], ["ding", "mars"], ["pop", "comment"], ["twinkle", "subscribe"]]}
+ ]
+}
