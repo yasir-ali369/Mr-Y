@@ -25,7 +25,7 @@ The automation runs from the Claude account where the owner connected vidIQ + th
    logic must be right (direction, side, clothes stay the same from scene to scene). All text between y 120 and 1560
    and 20 px from the sides (YouTube's buttons cover the rest). `sh001_hole.py` is the quality bar, not a look to copy.
 7. **Sound**: Andrew voice (`edge:en-US-AndrewNeural`), music mood that fits the Short (`danger`, `mystery`,
-   `calm`, `space`, `earth`, `body`, `adventure` = fast with drums, `arcade` = retro video game, `taiko` = sea legend with big drums, or add a new mood in `render.music()`); original **sound effects** on the
+   `calm`, `space`, `earth`, `body`, `adventure` = fast with drums, `arcade` = retro video game, `taiko` = sea legend with big drums, `lullaby` = music box, `synthwave` = neon night drive, or add a new mood in `render.music()`); original **sound effects** on the
    spoken words (`"sfx": [["whoosh", "jump"], ...]`, sounds in `studio/sfx.py`); no subtitles in the video; Y-in-circle
    watermark (automatic).
 8. **YouTube text** (video.json `youtube`): title = curiosity title + `#whatif` at the end (NEVER `#shorts`);
@@ -76,6 +76,8 @@ The automation runs from the Claude account where the owner connected vidIQ + th
 | 004-size-of-an-ant | Shrinking to the size of an ant | claymation stop motion (puffy plasticine, 12 pictures a second, macro kitchen, pistachio/raspberry/tangerine, girl with top bun + blue overalls) | body | 2027-01-02 (bUhRKWCty4c) |
 | 005-earth-had-rings | Earth with rings like Saturn | 16-bit pixel art (180x320 pixel screen, dithered skies, real ring geometry, kid with red cap + corgi) | arcade | 2027-01-03 (Os6FZyIjIus) |
 | 006-swallowed-by-whale | Swallowed by a whale (humpback vs sperm whale) | Japanese woodblock print (ink key-lines, bokashi blues, foam waves, wood grain, paper title plates, girl with long ponytail + ochre mask + vermilion wetsuit) | taiko | 2027-01-04 (emYWhZ1yLxM) |
+| 007-born-on-mars | Born and raised on Mars | felt and stitch (fuzzy felt, running stitches, patchwork quilt skies, buttons as planets, rust/butterscotch/teal, curly-haired kid in teal jumpsuit with a star) | lullaby | 2027-01-05 (S12Tywatw_Q) |
+| 008-gravity-turned-up | Gravity from 1 G to 90 G | neon synthwave (glowing glass tubes, light-grid floor that sags, striped sun, pink/cyan/lime/amber, spiky-haired kid in pink tank top) | synthwave | 2027-01-06 (QEYKkSS2ynU) |
 
 ## Weekly reports
 - **2026-12-30** (pehli report): Channel par 8 subscribers, 28 din mein 49 views, sab "Black Hole" long video se
