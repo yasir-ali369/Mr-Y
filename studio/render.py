@@ -81,7 +81,7 @@ def caption_chunks(say, start, dur, wt=None):
     return words, times, chunks
 
 
-MOODS = ("space", "earth", "body", "danger", "mystery", "calm", "adventure", "arcade", "taiko", "lullaby")
+MOODS = ("space", "earth", "body", "danger", "mystery", "calm", "adventure", "arcade", "taiko", "lullaby", "synthwave")
 
 
 def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
@@ -123,6 +123,9 @@ def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
         prog = [[0, 4, 7, 12], [-3, 0, 4, 9], [5, 9, 12, 16], [-5, 2, 7, 11]]
         bpm = 112
         key = 261.6 * 2 ** (rng.integers(-2, 3) / 12)
+    elif mood == "synthwave":                             # neon night drive: pulsing saw bass, gated snare, minor chords
+        prog = [[0, 3, 7, 12], [-4, 0, 3, 8], [-2, 2, 5, 10], [-5, 0, 3, 7]]
+        bpm = 110
     beat = 60.0 / bpm
     order = rng.permutation(len(prog)).tolist() if mood not in ("adventure", "arcade") else [0, 1, 2, 3]
     out = np.zeros(n, dtype=np.float32)
@@ -147,6 +150,8 @@ def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
             tone = sum(np.sin(h * ph) * np.exp(-tt * (3.5 + 2.2 * h)) / h for h in (1, 2, 3, 4, 5)) * np.clip(tt / 0.002, 0, 1) * 0.8
         if mood == "lullaby":                             # music-box tine: clear bell with a metallic tick
             tone = (np.sin(2 * np.pi * 2 * f * tt) + 0.28 * np.sin(2 * np.pi * 5.4 * f * tt) * np.exp(-tt * 14) + 0.3 * np.sin(2 * np.pi * f * tt)) * np.exp(-tt * 4.2) * np.clip(tt / 0.002, 0, 1)
+        if mood == "synthwave":                           # soft detuned saw lead
+            tone = sum(np.sin(2 * np.pi * h * f * dt * tt) / h for h in (1, 2, 3, 4) for dt in (0.997, 1.003)) * np.exp(-tt * 7) * np.clip(tt / 0.006, 0, 1) * 0.5
         vel = 0.10 if k % 2 == 0 else 0.07
         a = int(start * sr)
         e = min(n, a + pl_len)
@@ -224,6 +229,26 @@ def music(total, path, seed=1, bpm=96, mood="space", drop=0.0):
                 f = f / 2 if f > 200 else f
                 out[a:e] += (0.15 * (np.sin(2 * np.pi * f * tb) + 0.35 * np.sin(4 * np.pi * f * tb)) * np.exp(-tb * 6) * np.clip(tb / 0.006, 0, 1))[: e - a].astype(np.float32)
             out[a:e] += ((0.022 if k % 2 else 0.010) * ns * np.exp(-tb * 60) * np.clip(tb / 0.008, 0, 1))[: e - a].astype(np.float32)
+    if mood == "synthwave":                               # rolling bass from the start, drums from the second line on
+        tb = np.arange(int(step * sr)) / sr
+        tk = np.arange(int(0.34 * sr)) / sr
+        ns = rng.standard_normal(len(tk))
+        kick = np.sin(2 * np.pi * (46 * tk + 3.0 * (1 - np.exp(-tk * 30)))) * np.exp(-tk * 10)
+        snare = (0.55 * np.diff(ns, prepend=0) * np.where(tk < 0.22, 1, np.exp(-(tk - 0.22) * 90)) * np.exp(-tk * 6) + 0.5 * np.sin(2 * np.pi * 185 * tk) * np.exp(-tk * 22))
+        for k in range(int(total / step)):
+            at = k * step
+            if at > total - 1.2:
+                break
+            f = key / 4 * 2 ** (prog[order[int(at // bar) % len(prog)]][0] / 12) * (2 if k % 8 == 7 else 1)
+            bass = sum(np.sin(2 * np.pi * h * f * tb) / h for h in (1, 2, 3, 4, 5)) * np.exp(-tb * 6) * np.clip(tb / 0.005, 0, 1)
+            parts = [(0.12 if at >= drop else 0.07, bass)]
+            if at >= drop:
+                parts += [(0.25, kick)] if k % 4 == 0 else []
+                parts += [(0.13, snare)] if k % 8 == 4 else []
+                parts += [(0.03, np.diff(ns, prepend=0) * np.exp(-tk * 80))] if k % 2 else []
+            for v, x in parts:
+                a = int(at * sr); e = min(n, a + len(x))
+                out[a:e] += (v * x[: e - a]).astype(np.float32)
     if mood == "taiko":                                   # don - don - doko - don, starts at `drop`
         dl = int(0.5 * sr); td = np.arange(dl) / sr
         nz = np.convolve(rng.standard_normal(dl), np.ones(20) / 20, mode="same")

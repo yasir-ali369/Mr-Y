@@ -129,7 +129,32 @@ def ring():
     return on * (np.sin(2 * np.pi * 880 * t) + np.sin(2 * np.pi * 1109 * t)) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 22 * t)))
 
 
-SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash, bubbles, blip, coin, whale, gulp, boing, twinkle, ring)}
+def zap():
+    """Neon tube switching on: a buzzy flicker that settles."""
+    t = _t(0.5); on = np.where(t < 0.05, 1, np.where(t < 0.09, 0, np.where(t < 0.15, 1, np.where(t < 0.18, 0, 1))))
+    on = np.convolve(on, np.ones(120) / 120, mode="same")
+    return on * np.tanh(3 * np.sin(2 * np.pi * 120 * t) + 1.2 * np.sin(2 * np.pi * 1440 * t)) * np.exp(-t * 7) + 0.3 * _noise(len(t), 3000, 9000) * np.exp(-t * 30)
+
+
+def heartbeat():
+    """Lub-dub."""
+    t = _t(0.55)
+    def b(at, f):
+        q = np.clip(t - at, 0, None)
+        return (t >= at) * np.sin(2 * np.pi * (f * q + 1.4 * (1 - np.exp(-q * 40)))) * np.exp(-q * 17)
+    return b(0, 58) + 0.75 * b(0.2, 70)
+
+
+def crack():
+    """Dry snap: three sharp clicks."""
+    t = _t(0.3); out = np.zeros(len(t))
+    for a0, v in ((0, 1), (0.045, 0.6), (0.11, 0.8)):
+        q = np.clip(t - a0, 0, None)
+        out += v * (t >= a0) * np.exp(-q * 90) * (_noise(len(t), 900, 6000) + 0.6 * np.sin(2 * np.pi * 700 * q))
+    return out
+
+
+SFX = {f.__name__: f for f in (whoosh, pop, boom, ding, riser, sizzle, thud, tick, splash, bubbles, blip, coin, whale, gulp, boing, twinkle, ring, zap, heartbeat, crack)}
 
 
 def track(lines, total, path, cue):
